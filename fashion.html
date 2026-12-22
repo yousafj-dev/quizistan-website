@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:,">
-<title>MANTO — Autumn / Winter 2026</title>
+<title>MY CHOICE — Autumn / Winter 2026</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -46,7 +46,7 @@
     border-bottom:1px solid var(--line);
     font-size:11.5px;letter-spacing:.26em;
   }
-  .logo{font-family:var(--serif);font-weight:700;font-size:30px;letter-spacing:.34em;line-height:1;padding-left:.34em}
+  .logo{font-family:var(--serif);font-weight:700;font-size:26px;letter-spacing:.22em;line-height:1;padding-left:.22em;white-space:nowrap}
   .logo em{font-style:normal;color:var(--accent)}
   .season{color:var(--ink2)}
   .season b{color:var(--accent);font-weight:600}
@@ -195,7 +195,7 @@
     bottom:calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
     transform:translate(-50%,195%);
     display:grid;place-items:center;align-content:center;gap:2px;
-    font-family:var(--serif);font-weight:700;letter-spacing:.3em;font-size:19px;padding-left:.3em;
+    font-family:var(--serif);font-weight:700;letter-spacing:.15em;font-size:16px;padding-left:.15em;text-align:center;
     box-shadow:0 34px 70px -16px rgba(43,32,18,.45);
     transition:transform .55s cubic-bezier(.2,.9,.25,1.15),visibility 0s linear .6s;
     pointer-events:none;visibility:hidden;
@@ -265,7 +265,7 @@
     display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center;
     font-size:10.5px;letter-spacing:.3em;color:var(--muted);
   }
-  footer .flogo{font-family:var(--serif);font-size:22px;font-weight:700;letter-spacing:.34em;color:var(--ink)}
+  footer .flogo{font-family:var(--serif);font-size:20px;font-weight:700;letter-spacing:.22em;color:var(--ink)}
   footer .flogo em{font-style:normal;color:var(--accent)}
 
   /* ---------- detail view ---------- */
@@ -319,7 +319,7 @@
   /* ---------- phone ---------- */
   @media(max-width:600px){
     header{padding:12px 16px}
-    .logo{font-size:22px}
+    .logo{font-size:18px;letter-spacing:.16em}
     .season{display:none}
     .bagbtn{min-height:40px;padding:9px 16px;font-size:10.5px}
     .hero{padding:16px 14px 30px;gap:18px}
@@ -342,7 +342,7 @@
     .railsec{padding:56px 16px 52px}
     .garments{grid-template-columns:repeat(2,1fr);row-gap:44px;margin-top:52px}
     .railsec h2{font-size:64px;margin-top:48px}
-    .shoppingbag{width:128px;height:128px;font-size:16px}
+    .shoppingbag{width:128px;height:128px;font-size:13.5px}
     .detail{padding:70px 18px 34px}
     .detail img.main{height:50vh;border-radius:22px}
     footer{padding-left:16px;padding-right:16px}
@@ -357,7 +357,7 @@
 <body>
 
 <header>
-  <div class="logo">MANTO<em>.</em></div>
+  <div class="logo">MY CHOICE<em>.</em></div>
   <div class="season">AUTUMN / WINTER <b>2026</b></div>
   <button class="bagbtn" id="bagBtn" aria-label="View bag">BAG<span id="count">0</span></button>
 </header>
@@ -389,7 +389,7 @@
 </section>
 
 <footer>
-  <span class="flogo">MANTO<em>.</em></span>
+  <span class="flogo">MY CHOICE<em>.</em></span>
   <span>AUTUMN / WINTER 2026</span>
   <span>THE RAIL COLLECTION</span>
 </footer>
@@ -409,7 +409,7 @@
   </div>
 </div>
 
-<div class="shoppingbag" id="shopBag" aria-hidden="true">MANTO<small>PARIS · AW26</small></div>
+<div class="shoppingbag" id="shopBag" aria-hidden="true">MY CHOICE<small>PARIS · AW26</small></div>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -445,7 +445,7 @@ var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* marquee strip (duplicated once for a seamless loop) */
 (function(){
   var words = ['Autumn — Winter 2026','<b>THE RAIL COLLECTION</b>','Soft Tailoring',
-               '<b>MANTO</b>','The Long Coat','<b>EST. AW26</b>','Evening Slip','<b>NEW SEASON</b>'];
+               '<b>MY CHOICE</b>','The Long Coat','<b>EST. AW26</b>','Evening Slip','<b>NEW SEASON</b>'];
   var html = '';
   for (var r = 0; r < 2; r++)
     words.forEach(function(w){ html += '<span>' + w + ' &nbsp;·</span>'; });
