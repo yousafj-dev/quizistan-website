@@ -955,6 +955,123 @@
     .homeBadge{white-space:normal;max-width:100%;line-height:1.3;text-align:center;}
     .diffHead .dMeta{white-space:nowrap;}
   }
+
+  /* ============================================================
+     GLASS CONTROLS + PLAY-ONLY HOME
+     Bottom bar floats over the game like glass: the world stays
+     visible underneath. The voice meter only opens while the mic
+     is actually live in-game; touch buttons stay as glass.
+     Home is just one big PLAY button on the neon backdrop.
+     ============================================================ */
+  #controls{
+    position:absolute;left:0;right:0;bottom:0;z-index:7;
+    background:transparent;border-top:none;box-shadow:none;
+    justify-content:space-between;align-items:flex-end;
+    padding:10px 14px calc(12px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+    pointer-events:none;display:none;
+  }
+  #controls.inGame{display:flex;animation:controlsIn .3s cubic-bezier(.2,1.2,.35,1) backwards;}
+  @keyframes controlsIn{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:none;}}
+  #moveBtns,#btnJumpWrap{pointer-events:none;}
+  .touchBtn{pointer-events:auto;}
+  #voicePanel{
+    display:none;pointer-events:none;
+    max-width:660px;margin:0 auto;
+    background:linear-gradient(165deg,rgba(53,216,242,.14),rgba(16,19,34,.38) 55%,rgba(124,77,255,.16));
+    border:1px solid rgba(53,216,242,.42);border-radius:20px;
+    padding:9px 16px 8px;
+    -webkit-backdrop-filter:blur(14px) saturate(1.5);
+    backdrop-filter:blur(14px) saturate(1.5);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 14px 34px rgba(0,0,0,.38);
+    text-shadow:0 1px 6px rgba(0,0,0,.65);
+  }
+  #controls.voiceOn #voicePanel{display:block;animation:voiceGlassIn .34s cubic-bezier(.2,1.3,.35,1) backwards;}
+  @keyframes voiceGlassIn{from{opacity:0;transform:translateY(16px) scale(.97);}to{opacity:1;transform:none;}}
+  .bar{background:rgba(255,255,255,.20);}
+  #meterLabels{color:rgba(220,238,255,.92);}
+  #micReadout{color:rgba(233,244,255,.95);}
+  .touchBtn{
+    background:radial-gradient(circle at 32% 28%,rgba(183,156,255,.55),rgba(124,77,255,.42) 58%,rgba(94,53,214,.40));
+    border:1.5px solid rgba(160,235,255,.55);
+    -webkit-backdrop-filter:blur(12px) saturate(1.5);
+    backdrop-filter:blur(12px) saturate(1.5);
+    box-shadow:inset 0 1.5px 0 rgba(255,255,255,.5),0 10px 24px rgba(0,0,0,.38),0 0 16px rgba(124,77,255,.30);
+    text-shadow:0 1px 6px rgba(0,0,0,.6);
+    transition:opacity .25s ease,transform .08s ease,box-shadow .08s ease;
+  }
+  .touchBtn.pressed,.touchBtn:active{
+    transform:translateY(3px) scale(.97);opacity:1;
+    box-shadow:inset 0 1.5px 0 rgba(255,255,255,.55),0 4px 12px rgba(0,0,0,.4),0 0 20px rgba(124,77,255,.5);
+  }
+  #btnJump{
+    background:radial-gradient(circle at 32% 28%,rgba(255,227,163,.78),rgba(255,200,87,.62) 58%,rgba(240,154,31,.58));
+    border-color:rgba(255,232,180,.75);color:#2A1A00;text-shadow:none;
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.65),0 10px 24px rgba(0,0,0,.38),0 0 18px rgba(255,200,87,.38);
+  }
+  #btnJump.pressed,#btnJump:active{
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.65),0 4px 12px rgba(0,0,0,.4),0 0 22px rgba(255,200,87,.55);
+  }
+  /* voice mode: touch buttons stay, but quiet and glassy */
+  #controls.voiceOn .touchBtn{opacity:.58;}
+  #controls.voiceOn .touchBtn.pressed,#controls.voiceOn .touchBtn:active{opacity:1;}
+  @media (orientation: portrait) and (max-width: 640px){
+    #controls{flex-wrap:wrap;row-gap:9px;padding-left:10px;padding-right:10px;}
+    #voicePanel{order:-1;flex:1 1 100%;max-width:none;padding:8px 13px 7px;}
+    #moveBtns{order:1;} #btnJumpWrap{order:2;margin-left:auto;}
+    #rotateHint{bottom:104px;}
+  }
+  @media (max-height: 500px){
+    #voicePanel{padding:7px 14px 6px;border-radius:17px;}
+    #meter{height:14px;}
+    #meterLabels{font-size:10px;margin-top:3px;}
+    #micReadout{font-size:10.5px;margin-top:2px;}
+    #voiceStatus{font-size:13px;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    #controls.inGame{animation:none;}
+    #controls.voiceOn #voicePanel{animation:none;}
+  }
+  body.reducedMotion #controls.inGame{animation:none;}
+  body.reducedMotion #controls.voiceOn #voicePanel{animation:none;}
+
+  /* Play-only home */
+  .homeOnly{
+    position:relative;z-index:1;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:14px;width:100%;
+  }
+  #startOverlay #micBtn{
+    flex:0 0 auto;width:min(440px,86vw);min-height:118px;margin-top:0;
+    flex-direction:row;gap:14px;border-radius:30px;
+    font-size:clamp(36px,7vw,52px);letter-spacing:.08em;padding:22px 30px;
+  }
+  #startOverlay #micBtn svg{width:44px;height:44px;flex:0 0 auto;}
+  #startOverlay #micError{
+    max-width:min(520px,90vw);margin-top:0;text-align:center;
+    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  }
+  .homeTouchFallback{display:none;width:min(440px,86vw);margin-top:0;}
+  .homeTouchFallback.show{display:flex;}
+  @media (orientation: portrait) and (max-width: 640px){
+    #startOverlay #micBtn{min-height:104px;border-radius:26px;}
+    #startOverlay #micBtn svg{width:36px;height:36px;}
+  }
+  @media (max-height: 500px){
+    #startOverlay #micBtn{min-height:88px;padding:16px 26px;}
+  }
+  /* pause / win info + nav */
+  .pauseInfo{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:12px;}
+  .optionsRow.three .bigBtn{font-size:14.5px;padding:12px 4px;}
+  .optionsRow{flex-direction:row;}
+  .optionsRow .bigBtn{min-height:50px;font-size:15px;}
+  @media (max-height: 500px){
+    .panel{padding:12px 20px;}
+    .panel h2{font-size:24px;}
+    .panel .bigBtn{margin-top:8px;min-height:42px;padding:8px 14px;font-size:15.5px;}
+    .optionsRow{margin-top:8px;}
+    .optionsRow .bigBtn{min-height:42px;}
+    .pauseInfo{margin-top:8px;}
+    .winStars{font-size:36px;}
+  }
 </style>
 </head>
 <body>
@@ -997,104 +1114,16 @@
     <div id="caption">Oops! Again?</div>
     <div id="rotateHint">Tip: turn your phone sideways for the full view</div>
 
-    <!-- Start overlay: premium home screen -->
+    <!-- Start overlay: just PLAY on the neon backdrop.
+         Everything else lives in Pause / Settings. -->
     <div class="overlay" id="startOverlay">
-      <div class="panel homePanel">
-        <div class="homeTop rise" style="--d:.02s">
-          <button class="playerChip" id="playerNameBtn" aria-label="Edit your player name" title="Tap to edit your name">
-            <span>Hi, <span class="pName" id="homePlayerName">Player</span></span>
-            <svg viewBox="0 0 24 24"><path d="M3 17.3V21h3.7L17.9 9.8l-3.7-3.7L3 17.3zM20.7 7a1 1 0 0 0 0-1.4l-2.3-2.3a1 1 0 0 0-1.4 0l-1.8 1.8 3.7 3.7 1.8-1.8z"/></svg>
-          </button>
-          <div class="homeTopRight">
-            <span class="statPill coinsPill" title="Coins earned by playing"><span class="coinIco">★</span> Coins <span class="gold" id="homeCoins">0</span></span>
-            <span class="statPill" id="netPill"><span class="netDot"></span><span id="netStatus">Online</span></span>
-            <button class="gearBtn" id="navSettings" aria-label="Settings and options" title="Settings">
-              <svg viewBox="0 0 24 24"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.7 7.7 0 0 0-1.7-1L14.9 3h-4l-.4 2.6a7.7 7.7 0 0 0-1.7 1l-2.4-1-2 3.4L6.4 11a7.6 7.6 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7.7 7.7 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.7 7.7 0 0 0 1.7-1l2.4 1 2-3.4zM12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7z"/></svg>
-            </button>
-          </div>
-        </div>
-        <div class="homeMain">
-        <div class="homeLeft">
-        <div class="homeHero">
-          <div class="heroChar" aria-hidden="true">
-            <svg viewBox="0 0 160 196" role="img" aria-label="Trap Level hero">
-              <!-- scarf tail -->
-              <path d="M52 104 q-30 8 -34 34 q16 4 24 -4 q-6 12 2 20 q14 -16 14 -38 z" fill="#FFC857"/>
-              <path d="M30 128 q10 3 18 -2" stroke="#F09A1F" stroke-width="5" fill="none" stroke-linecap="round"/>
-              <!-- legs + shoes -->
-              <rect x="58" y="150" width="17" height="26" rx="7" fill="#2A3358"/>
-              <rect x="86" y="150" width="17" height="26" rx="7" fill="#2A3358"/>
-              <rect x="47" y="173" width="35" height="15" rx="7" fill="#35D8F2"/>
-              <rect x="84" y="173" width="35" height="15" rx="7" fill="#35D8F2"/>
-              <rect x="47" y="185" width="35" height="7" rx="3.5" fill="#ffffff"/>
-              <rect x="84" y="185" width="35" height="7" rx="3.5" fill="#ffffff"/>
-              <!-- left arm -->
-              <path d="M56 112 q-20 8 -18 30" stroke="#7C4DFF" stroke-width="17" fill="none" stroke-linecap="round"/>
-              <circle cx="39" cy="146" r="10" fill="#ffd9b3"/>
-              <!-- body -->
-              <path d="M52 104 h56 a10 10 0 0 1 10 10 v34 a12 12 0 0 1 -12 12 H54 a12 12 0 0 1 -12 -12 v-34 a10 10 0 0 1 10 -10z" fill="#7C4DFF"/>
-              <path d="M42 128 h76 v20 a12 12 0 0 1 -12 12 H54 a12 12 0 0 1 -12 -12z" fill="#5E35D6" opacity=".55"/>
-              <path d="M80 108 l7 12 l-7 12 l-7 -12z" fill="#FFC857"/>
-              <!-- waving right arm -->
-              <g class="waveArm">
-                <path d="M106 110 q24 -8 28 -34" stroke="#7C4DFF" stroke-width="17" fill="none" stroke-linecap="round"/>
-                <circle cx="136" cy="70" r="11" fill="#ffd9b3"/>
-                <path d="M130 60 q-3 -9 3 -12 M139 59 q1 -10 8 -11 M146 65 q6 -7 11 -4" stroke="#ffd9b3" stroke-width="6" fill="none" stroke-linecap="round"/>
-              </g>
-              <!-- ears + head -->
-              <circle cx="41" cy="66" r="10" fill="#ffd9b3"/>
-              <circle cx="119" cy="66" r="10" fill="#ffd9b3"/>
-              <circle cx="80" cy="64" r="41" fill="#ffe3c2"/>
-              <!-- hair peeking under cap -->
-              <path d="M45 52 q6 -14 18 -16 q-4 8 -2 14 q-9 -4 -16 2zM115 52 q-6 -14 -18 -16 q4 8 2 14 q9 -4 16 2z" fill="#6b4226"/>
-              <!-- cap -->
-              <path d="M40 48 a40 34 0 0 1 80 0 z" fill="#35D8F2"/>
-              <path d="M48 34 a34 26 0 0 1 26 -16 q-16 6 -22 20z" fill="#A5EEFF" opacity=".8"/>
-              <ellipse cx="80" cy="50" rx="47" ry="10" fill="#0E8FB8"/>
-              <ellipse cx="80" cy="47" rx="47" ry="9" fill="#35D8F2"/>
-              <circle cx="80" cy="15" r="7" fill="#FFC857"/>
-              <!-- face -->
-              <path d="M56 58 q7 -5 14 -1 M90 57 q7 -4 14 1" stroke="#6b4226" stroke-width="4" fill="none" stroke-linecap="round"/>
-              <ellipse cx="63" cy="70" rx="8.5" ry="10.5" fill="#ffffff"/>
-              <ellipse cx="97" cy="70" rx="8.5" ry="10.5" fill="#ffffff"/>
-              <circle cx="64" cy="72" r="5" fill="#26324a"/>
-              <circle cx="98" cy="72" r="5" fill="#26324a"/>
-              <circle cx="66" cy="69" r="1.9" fill="#ffffff"/>
-              <circle cx="100" cy="69" r="1.9" fill="#ffffff"/>
-              <path d="M80 76 q4 5 0 8" stroke="#e8a06a" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-              <path d="M66 90 q14 13 28 0 q-3 14 -14 14 q-11 0 -14 -14z" fill="#8f3b2c"/>
-              <path d="M72 100 q8 5 16 0 q-2 5 -8 5 q-6 0 -8 -5z" fill="#ff8fa3"/>
-              <ellipse cx="51" cy="86" rx="8" ry="5.5" fill="#ffb3c1"/>
-              <ellipse cx="109" cy="86" rx="8" ry="5.5" fill="#ffb3c1"/>
-              <!-- scarf -->
-              <path d="M48 102 q32 14 64 0 l-3 15 q-29 11 -58 0z" fill="#FFC857"/>
-              <path d="M52 108 q28 11 56 0" stroke="#FFC857" stroke-width="5" fill="none" stroke-linecap="round"/>
-            </svg>
-            <div class="charShadow"></div>
-          </div>
-          <div class="heroText">
-            <span class="homeBadge rise" style="--d:.08s"><span class="starIco">★</span> NEON ARCADE · 15 LEVELS</span>
-            <h1 class="gameTitle rise" style="--d:.16s"><span class="trap">TRAP</span> <span class="blue">LEVEL</span></h1>
-            <p class="tagline rise" style="--d:.24s">Speak to walk. Shout to jump. <span class="warn">Trust nothing.</span></p>
-            <div class="statPills rise" style="--d:.32s">
-              <span class="statPill"><span class="ico gold">★</span> Stars <span class="gold" id="homeStars">0 / 45</span></span>
-              <span class="statPill">Tricked <span class="gold" id="homeDeaths">0</span></span>
-              <span class="statPill" id="homeMicPill"><span class="micDot"></span><span id="homeMicStatus">Mic Off</span></span>
-            </div>
-          </div>
-        </div>
-        </div>
-        <div class="homeRight">
-          <button class="bigBtn rise" id="micBtn" style="--d:.4s">
-            <svg viewBox="0 0 24 24"><path d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-5a3.5 3.5 0 1 0-7 0v5A3.5 3.5 0 0 0 12 15zm6-3.5a6 6 0 0 1-12 0H4a8 8 0 0 0 7 7.9V22h2v-2.6A8 8 0 0 0 20 11.5h-2z"/></svg>
-            <span id="micBtnText">▶ PLAY NOW</span>
-            <span class="playSub">Speak to walk · Shout to jump</span>
-          </button>
-          <button class="bigBtn secondary rise" id="touchBtn" style="--d:.5s">Play with Touch / Keys</button>
-          <div id="micError"></div>
-        </div>
-        </div>
-        <p class="finePrint rise" style="--d:.72s">PLAY asks for the microphone, then stay quiet 2 seconds while room noise is measured. Loudness only — nothing is recorded. Earn coins for stars and finished levels!</p>
+      <div class="homeOnly">
+        <button class="bigBtn rise" id="micBtn" style="--d:.1s" aria-label="Play Trap Level">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15c0 .8.9 1.3 1.6.9l12-7.5c.6-.4.6-1.4 0-1.8l-12-7.5C7.9 3.2 7 3.7 7 4.5z"/></svg>
+          <span id="micBtnText">PLAY</span>
+        </button>
+        <div id="micError"></div>
+        <button class="bigBtn secondary homeTouchFallback" id="touchBtn">Play with Touch / Keys</button>
       </div>
     </div>
 
@@ -1143,13 +1172,14 @@
     <div class="overlay hidden" id="settingsOverlay">
       <div class="panel">
         <h2>Settings</h2>
+        <p class="panelSub"><span class="coinIco">★</span> Coins <span id="settingsCoins" style="color:var(--gold);font-weight:900">0</span></p>
         <div class="optionsRow">
           <button class="bigBtn secondary" id="settingsLevelsBtn">Level Select</button>
           <button class="bigBtn secondary" id="settingsHowBtn">How to Play</button>
         </div>
         <div class="setBlock">
           <h3>Player name</h3>
-          <p>Shown on the home screen and when you finish a level. Saved on this device only.</p>
+          <p>Shown in the pause menu and when you finish a level. Saved on this device only.</p>
           <div class="nameInputRow">
             <input class="nameInput" id="settingsNameInput" type="text" maxlength="20" placeholder="Your name" autocomplete="off" aria-label="Player name" />
             <button class="bigBtn gold nameSaveBtn" id="settingsNameSave">Save</button>
@@ -1220,6 +1250,11 @@
         <div><span class="winCoins" id="winCoins">+0 coins</span></div>
         <button class="bigBtn gold" id="nextBtn">Next Level ▶</button>
         <button class="bigBtn secondary" id="replayBtn">Replay This Level</button>
+        <div class="optionsRow three">
+          <button class="bigBtn secondary" id="winLevelsBtn">Level Select</button>
+          <button class="bigBtn secondary" id="winHowBtn">How to Play</button>
+          <button class="bigBtn secondary" id="winSettingsBtn">Settings</button>
+        </div>
         <button class="bigBtn secondary" id="winMenuBtn">Main Menu</button>
       </div>
     </div>
@@ -1229,17 +1264,29 @@
       <div class="panel">
         <h2>Paused</h2>
         <p class="panelSub" id="pauseSub">Take a breath — the traps are frozen.</p>
+        <div class="pauseInfo">
+          <button class="playerChip" id="pausePlayerBtn" aria-label="Edit your player name" title="Tap to edit your name">
+            <span>Hi, <span class="pName" id="pausePlayerName">Player</span></span>
+            <svg viewBox="0 0 24 24"><path d="M3 17.3V21h3.7L17.9 9.8l-3.7-3.7L3 17.3zM20.7 7a1 1 0 0 0 0-1.4l-2.3-2.3a1 1 0 0 0-1.4 0l-1.8 1.8 3.7 3.7 1.8-1.8z"/></svg>
+          </button>
+          <span class="statPill coinsPill" title="Coins earned by playing"><span class="coinIco">★</span> Coins <span class="gold" id="pauseCoins">0</span></span>
+          <span class="statPill" id="netPill"><span class="netDot"></span><span id="netStatus">Online</span></span>
+        </div>
         <button class="bigBtn gold" id="resumeBtn">▶ Resume</button>
         <button class="bigBtn secondary" id="restartBtn">Restart Level</button>
+        <div class="optionsRow">
+          <button class="bigBtn secondary" id="pauseLevelsBtn">Level Select</button>
+          <button class="bigBtn secondary" id="pauseHowBtn">How to Play</button>
+        </div>
         <button class="bigBtn secondary" id="pauseSettingsBtn">Settings</button>
         <button class="bigBtn secondary" id="pauseMenuBtn">Main Menu</button>
       </div>
     </div>
-  </div>
 
-  <!-- Bottom bar: move buttons left, voice meter centre, JUMP right -->
-  <div id="controls">
-    <div id="moveBtns">
+    <!-- Glass controls floating over the game: arrows left, JUMP right.
+         The voice meter only opens while the mic is live in-game. -->
+    <div id="controls">
+      <div id="moveBtns">
       <button class="touchBtn" id="btnLeft" aria-label="Walk left (hold)">◀</button>
       <button class="touchBtn" id="btnRight" aria-label="Walk right (hold)">▶</button>
     </div>
@@ -1263,6 +1310,8 @@
       <button class="touchBtn" id="btnJump" aria-label="Jump">JUMP</button>
     </div>
   </div>
+  </div>
+
 </div>
 
 <script>
@@ -1841,7 +1890,7 @@ function enableMic() {
       syncMicStatus();
       document.getElementById("menuMicBtn").textContent = "Microphone On ✓";
       var mbt = document.getElementById("micBtnText");
-      if (mbt) mbt.textContent = "▶ PLAY NOW";
+      if (mbt) mbt.textContent = "PLAY";
       return true;
     });
   });
@@ -2015,15 +2064,25 @@ var el = {};
 ["levelNum","levelName","progressFill","progressPct","starCount","deathCount","caption","toast",
  "voiceStatus","startOverlay","winOverlay","menuOverlay","levelOverlay","howOverlay","settingsOverlay",
  "winTitle","winStats","winStars","nextBtn","levelSelectGrid","levelSelectStars","pauseSub",
- "micError","micBtn","micBtnText","homeStars","homeDeaths","homeMicPill","homeMicStatus",
- "settingsMicStatus","homeCoins","homePlayerName","winCoins","nameOverlay"].forEach(function (id) { el[id] = document.getElementById(id); });
+ "micError","micBtn","micBtnText","pauseCoins","pausePlayerName","settingsCoins",
+ "settingsMicStatus","winCoins","nameOverlay"].forEach(function (id) { el[id] = document.getElementById(id); });
 var ALL_OVERLAYS = ["startOverlay","winOverlay","menuOverlay","levelOverlay","howOverlay","settingsOverlay","nameOverlay"];
 function hideAllOverlays() { ALL_OVERLAYS.forEach(function (id) { if (el[id]) el[id].classList.add("hidden"); }); }
 function showOverlay(id) { hideAllOverlays(); if (el[id]) el[id].classList.remove("hidden"); }
+/* Glass controls: touch buttons float over the game while playing;
+   the voice meter bar only opens when the mic is actually live
+   in-game (voice play). Touch/keys play or mic off = no voice bar. */
+var controlsEl = document.getElementById("controls");
+function syncControls() {
+  if (!controlsEl) return;
+  var inGame = state === "playing" || state === "dead";
+  var voiceOn = inGame && !!voice.analyser;
+  if (controlsEl.classList.contains("inGame") !== inGame) controlsEl.classList.toggle("inGame", inGame);
+  if (controlsEl.classList.contains("voiceOn") !== voiceOn) controlsEl.classList.toggle("voiceOn", voiceOn);
+}
 function syncMicStatus() {
   var on = !!voice.analyser;
-  if (el.homeMicStatus) el.homeMicStatus.textContent = on ? "Mic On" : "Mic Off";
-  if (el.homeMicPill) el.homeMicPill.classList.toggle("micOn", on);
+  syncControls();
   if (el.settingsMicStatus) el.settingsMicStatus.textContent = on
     ? "Mic On — listening for loudness only. Speak to walk, shout to jump."
     : "Mic Off — it is only requested when you choose voice play.";
@@ -2047,10 +2106,9 @@ function updateHud() {
   el.levelName.textContent = level ? level.name + " · " + levelDifficulty(levelIndex) : "";
   el.starCount.textContent = totalStars() + " / " + (LEVELS.length * 3);
   el.deathCount.textContent = deaths;
-  if (el.homeStars) el.homeStars.textContent = totalStars() + " / " + (LEVELS.length * 3);
-  if (el.homeDeaths) el.homeDeaths.textContent = deaths;
-  if (el.homeCoins) el.homeCoins.textContent = coins;
-  if (el.homePlayerName) el.homePlayerName.textContent = playerName;
+  if (el.pauseCoins) el.pauseCoins.textContent = coins;
+  if (el.settingsCoins) el.settingsCoins.textContent = coins;
+  if (el.pausePlayerName) el.pausePlayerName.textContent = playerName;
   if (el.levelSelectStars) el.levelSelectStars.textContent = "★ " + totalStars() + " / " + (LEVELS.length * 3);
   if (el.pauseSub && level) el.pauseSub.textContent = "Level " + (levelIndex + 1) + " — " + level.name + " · traps frozen.";
   syncMicStatus();
@@ -2116,6 +2174,9 @@ function startPlaying() {
 function goHome() {
   hideAllOverlays();
   el.startOverlay.classList.remove("hidden");
+  el.micError.style.display = "none";
+  document.getElementById("touchBtn").classList.remove("show");
+  if (!voice.calibrating) el.micBtnText.textContent = "PLAY";
   state = "menu";
   input.left = input.right = false;
   loadLevel(levelIndex, false);
@@ -3097,6 +3158,7 @@ function meterFrac(value, th) {
   return Math.min(1, Math.sqrt(Math.max(0, value) / (th.jump * 1.9)));
 }
 function updateMeter() {
+  syncControls();
   var th = voiceThresholds();
   var vol = voice.level;
   var frac = meterFrac(vol, th);
@@ -3284,9 +3346,10 @@ el.micBtn.addEventListener("click", function () {
   el.micBtn.disabled = true;
   el.micBtnText.textContent = "Asking for microphone…";
   el.micError.style.display = "none";
+  document.getElementById("touchBtn").classList.remove("show");
   enableMic().then(function () {
     el.micBtn.disabled = false;
-    el.micBtnText.textContent = "▶ PLAY NOW";
+    el.micBtnText.textContent = "PLAY";
     startPlaying();
     showToast("Ready! Speak clearly near the phone to walk — shout to jump!", 2800);
   }).catch(function (err) {
@@ -3294,6 +3357,7 @@ el.micBtn.addEventListener("click", function () {
     el.micBtnText.textContent = "Try Microphone Again";
     el.micError.textContent = micBlockedMessage(err);
     el.micError.style.display = "block";
+    document.getElementById("touchBtn").classList.add("show");
   });
 });
 document.getElementById("touchBtn").addEventListener("click", function () {
@@ -3381,7 +3445,10 @@ function openSettings(from) {
   showOverlay("settingsOverlay");
 }
 function closeSettings() {
-  if (settingsReturn === "menuOverlay") showOverlay("menuOverlay");
+  if (settingsReturn === "menuOverlay" || settingsReturn === "winOverlay") {
+    updateHud();
+    showOverlay(settingsReturn);
+  }
   else if (settingsReturn === "playing") hideAllOverlays();
   else showOverlay("startOverlay");
 }
@@ -3420,7 +3487,19 @@ document.getElementById("howPlayBtn").addEventListener("click", function () {
   startPlaying();
   showToast("Hold ▶ to walk · JUMP to leap — watch for traps!", 2600);
 });
-document.getElementById("navSettings").addEventListener("click", function () { ensureAudio(); openSettings("startOverlay"); });
+document.getElementById("pauseLevelsBtn").addEventListener("click", function () {
+  ensureAudio(); optionsReturn = "menuOverlay"; buildLevelGrid(); showOverlay("levelOverlay");
+});
+document.getElementById("pauseHowBtn").addEventListener("click", function () {
+  ensureAudio(); optionsReturn = "menuOverlay"; showOverlay("howOverlay");
+});
+document.getElementById("winLevelsBtn").addEventListener("click", function () {
+  ensureAudio(); optionsReturn = "winOverlay"; buildLevelGrid(); showOverlay("levelOverlay");
+});
+document.getElementById("winHowBtn").addEventListener("click", function () {
+  ensureAudio(); optionsReturn = "winOverlay"; showOverlay("howOverlay");
+});
+document.getElementById("winSettingsBtn").addEventListener("click", function () { ensureAudio(); openSettings("winOverlay"); });
 document.getElementById("settingsBackBtn").addEventListener("click", closeSettings);
 
 document.getElementById("menuMicBtn").addEventListener("click", function () {
@@ -3445,8 +3524,10 @@ function setPlayerName(raw) {
   saveGame();
   return playerName;
 }
-document.getElementById("playerNameBtn").addEventListener("click", function () {
+var nameReturn = "menuOverlay";
+document.getElementById("pausePlayerBtn").addEventListener("click", function () {
   ensureAudio();
+  nameReturn = "menuOverlay";
   var input = document.getElementById("nameInput");
   if (input) input.value = playerName;
   showOverlay("nameOverlay");
@@ -3455,10 +3536,10 @@ document.getElementById("playerNameBtn").addEventListener("click", function () {
 document.getElementById("nameSaveBtn").addEventListener("click", function () {
   var input = document.getElementById("nameInput");
   setPlayerName(input ? input.value : "");
-  showOverlay("startOverlay");
+  showOverlay(nameReturn);
   showToast("Hi, " + playerName + "!", 1600);
 });
-document.getElementById("nameCancelBtn").addEventListener("click", function () { showOverlay("startOverlay"); });
+document.getElementById("nameCancelBtn").addEventListener("click", function () { showOverlay(nameReturn); });
 document.getElementById("nameInput").addEventListener("keydown", function (e) {
   if (e.key === "Enter") document.getElementById("nameSaveBtn").click();
 });
@@ -3595,7 +3676,7 @@ function syncNetStatus(announce) {
   var on = navigator.onLine !== false;
   var pill = document.getElementById("netPill");
   var label = document.getElementById("netStatus");
-  if (label) label.textContent = on ? "Online" : "Offline mode — game still works";
+  if (label) label.textContent = on ? "Online" : "Offline";
   if (pill) pill.classList.toggle("netOff", !on);
   if (announce && (state === "playing" || state === "paused")) {
     showToast(on ? "Back online" : "Offline mode — game still works", 2200);
@@ -3643,7 +3724,9 @@ window.__trapLevel = {
   get splashVisible() { return splashVisible(); },
   get online() { return navigator.onLine !== false; },
   get coins() { return coins; },
-  get playerName() { return playerName; }
+  get playerName() { return playerName; },
+  get voiceBarVisible() { return !!controlsEl && controlsEl.classList.contains("voiceOn"); },
+  get controlsVisible() { return !!controlsEl && controlsEl.classList.contains("inGame"); }
 };
 </script>
 </body>
