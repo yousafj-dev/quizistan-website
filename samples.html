@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sample Websites by Shahzada Yousaf — Restaurant, Clinic, Shop</title>
+<meta name="description" content="Sample small-business websites by Shahzada Yousaf (Developer Team): restaurant, dental clinic and clothing shop.">
+<meta name="author" content="Shahzada Yousaf">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Figtree:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;color-scheme:light dark;--bg:#fff;--ink:#17202a;--card:#f1f3f5;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14181d;--ink:#eef1f4;--card:#222931}}
+:root[data-theme="dark"]{--bg:#14181d;--ink:#eef1f4;--card:#222931}
+*{box-sizing:inherit;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Figtree,system-ui,sans-serif}
+nav{display:flex;gap:8px;justify-content:center;padding:10px;flex-wrap:wrap}
+nav a{color:inherit;padding:6px 14px;border-radius:20px;background:var(--card);text-decoration:none}
+nav a[aria-current]{background:var(--ink);color:var(--bg)}
+section{display:none}section.on{display:block}
+header{color:#fff;padding:64px max(20px,calc(50% - 450px));background:var(--c)}
+h1{font:600 clamp(2.2rem,8vw,4rem)/1.05 Fraunces,Georgia,serif;margin-bottom:14px;max-width:14ch}
+h2{font:600 1.7rem Fraunces,Georgia,serif;margin-bottom:14px}
+.wrap{max-width:940px;margin:auto;padding:36px 20px}
+.btn{display:inline-block;margin-top:20px;padding:11px 22px;border:0;border-radius:8px;background:#fff;color:#17202a;font:700 1rem Figtree,sans-serif;cursor:pointer}
+ul{list-style:none;padding:0}
+li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--card)}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.box{background:var(--card);padding:20px;border-radius:12px}
+.swatch{height:130px;border-radius:8px;margin-bottom:10px}
+input{width:100%;padding:11px;margin-bottom:10px;border-radius:8px;border:1px solid #8894;background:var(--bg);color:var(--ink);font:inherit}
+form .btn{background:var(--c);color:#fff;margin:0}
+#food{--c:#8a2f1d}#clinic{--c:#0f6e70}#shop{--c:#3b2a78}
+footer{padding:20px;text-align:center;font-size:.85rem;opacity:.7}
+
+body{overflow-x:hidden}
+nav{position:sticky;top:env(safe-area-inset-top,0);z-index:5;background:var(--bg)}
+header{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:30px;align-items:center;min-height:460px;background:var(--hero)}
+h1{font-size:clamp(3rem,11vw,5.4rem)}
+header p{font-size:1.2rem}
+.btn{border-radius:40px;box-shadow:0 10px 24px #0004;transition:transform .2s}
+.btn:hover,.box:hover{transform:translateY(-4px) scale(1.02)}
+.box{transition:transform .25s;box-shadow:0 8px 24px #0002;border-top:5px solid var(--c)}
+.art{justify-self:center;width:min(320px,80vw);aspect-ratio:1;display:grid;place-items:center;font-size:clamp(7rem,30vw,10rem);animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-16px)}}
+#food{--c:#c2410c;--hero:radial-gradient(circle at 75% 45%,#ff7a18,#7c1d0a 35%,#160907 70%)}
+#food h1{color:#ffd29d}
+#food .art{border-radius:50%;background:radial-gradient(#3a241c 55%,#0d0705 57%,#5a3a2a 66%,#0000 68%)}
+#clinic{--c:#0d9488;--hero:linear-gradient(135deg,#064e5c,#0d9488 55%,#5eead4)}
+#clinic .art{border-radius:42% 58% 55% 45%;background:#fff3;border:2px solid #fff8;backdrop-filter:blur(8px)}
+#shop{--c:#db2777;--hero:linear-gradient(120deg,#3b0a75,#db2777 55%,#f59e0b)}
+#shop .art{background:#fff;border-radius:160px 160px 16px 16px;box-shadow:18px 18px 0 #1e0a3c;transform:rotate(3deg)}
+.add{margin-top:10px;padding:8px 16px;border:0;border-radius:30px;background:var(--c);color:#fff;font:700 .9rem Figtree,sans-serif;cursor:pointer}
+.add[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.total{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom,0px));margin-top:18px;padding:14px 20px;border-radius:14px;background:var(--c);color:#fff;font-weight:700}
+.emo{font-size:4rem;text-align:center;border-radius:10px;padding:16px;background:linear-gradient(135deg,var(--a),var(--b))}
+@media(prefers-reduced-motion:reduce){.art{animation:none}}
+</style>
+
+<style>
+/* Premium upgrade */
+body{background:#0b0b0f;color:#f5efe4}
+nav{background:rgba(11,11,15,.82);backdrop-filter:blur(16px);border-bottom:1px solid #c9a45c33;padding:14px}
+nav a{background:#ffffff10;color:#f5efe4;border:1px solid #c9a45c44;letter-spacing:.08em;text-transform:uppercase;font-size:.78rem;font-weight:700;padding:9px 18px}
+nav a[aria-current]{background:linear-gradient(135deg,#e8c87a,#b8862f);color:#171106;border-color:#e8c87a}
+header{min-height:560px;position:relative}
+header:after{content:"";position:absolute;inset:18px;border:1px solid #ffffff2e;border-radius:28px;pointer-events:none}
+h1{letter-spacing:-.02em;text-shadow:0 18px 50px #0009}
+header p{color:#fffdf6;max-width:34ch}
+.btn{background:linear-gradient(135deg,#f0d48a,#b8862f);color:#171106;letter-spacing:.06em;text-transform:uppercase;font-size:.85rem;padding:15px 30px;box-shadow:0 18px 38px #0008}
+.wrap{padding:56px 20px}
+h2{font-size:2.2rem;color:#f0d48a}
+.box{background:linear-gradient(160deg,#1b1b22,#111116);color:#f5efe4;border:1px solid #c9a45c2e;border-top:1px solid #c9a45c66;border-radius:22px;padding:24px;box-shadow:0 24px 50px #0007}
+.box h3{font-family:Fraunces,Georgia,serif;font-size:1.35rem;margin:14px 0 4px}
+.box p{color:#d8cfba}
+.emo{border-radius:16px;padding:26px;border:1px solid #ffffff22}
+.add{background:transparent;border:1px solid #e8c87a;color:#f0d48a;letter-spacing:.05em;text-transform:uppercase;font-size:.78rem;padding:10px 18px}
+.add[aria-pressed=true]{background:linear-gradient(135deg,#e8c87a,#b8862f);color:#171106}
+.total{background:linear-gradient(135deg,#2a2113,#171106);border:1px solid #c9a45c88;color:#f0d48a;border-radius:18px;box-shadow:0 20px 44px #0009}
+#order{background:#0b0b0f}
+input{background:#15151c;color:#f5efe4;border:1px solid #c9a45c44;border-radius:14px;padding:15px}
+form .btn{background:linear-gradient(135deg,#f0d48a,#b8862f);color:#171106}
+footer{background:#08080b;color:#cbbd97;border-top:1px solid #c9a45c33;padding:34px 20px;letter-spacing:.04em}
+</style>
+</head>
+<body>
+<nav><a href="#food">Restaurant</a><a href="#clinic">Dental clinic</a><a href="#shop">Clothing shop</a></nav>
+
+<section id="food"><header><div><h1>Taste the fire</h1><p>Charcoal House: BBQ and karahi, cooked when you order.</p><a class="btn" data-go="order">Reserve a table</a></div><div class="art" aria-hidden="true">🥘</div></header><div class="wrap"><h2>Build your order</h2><div class="grid"><div class="box"><div class="emo" style="--a:#ffb347;--b:#c2410c">🍗</div><h3>Chicken tikka</h3><p>Rs 550</p><button class="add" aria-pressed="false" data-p="550">Add to order</button></div><div class="box"><div class="emo" style="--a:#f87171;--b:#7f1d1d">🥘</div><h3>Mutton karahi</h3><p>Rs 1,900</p><button class="add" aria-pressed="false" data-p="1900">Add to order</button></div><div class="box"><div class="emo" style="--a:#fbbf24;--b:#92400e">🍢</div><h3>Seekh kebab</h3><p>Rs 700</p><button class="add" aria-pressed="false" data-p="700">Add to order</button></div><div class="box"><div class="emo" style="--a:#fde68a;--b:#d97706">🫓</div><h3>Garlic naan</h3><p>Rs 120</p><button class="add" aria-pressed="false" data-p="120">Add to order</button></div></div><div class="total" role="status">Tap a dish to see your total</div></div></section>
+<section id="clinic"><header><div><h1>Smile with confidence</h1><p>Bright Smile Dental: gentle care for the whole family.</p><a class="btn" data-go="order">Book a visit</a></div><div class="art" aria-hidden="true">🦷</div></header><div class="wrap"><h2>What do you need?</h2><div class="grid"><div class="box"><div class="emo" style="--a:#a5f3fc;--b:#0891b2">🔍</div><h3>Check-up</h3><p>Full exam and advice</p><button class="add" aria-pressed="false" data-p="0">Choose</button></div><div class="box"><div class="emo" style="--a:#99f6e4;--b:#0d9488">✨</div><h3>Cleaning</h3><p>Removes plaque and stains</p><button class="add" aria-pressed="false" data-p="0">Choose</button></div><div class="box"><div class="emo" style="--a:#bfdbfe;--b:#2563eb">🦷</div><h3>Fillings</h3><p>Tooth-coloured repair</p><button class="add" aria-pressed="false" data-p="0">Choose</button></div></div><div class="total" role="status">Choose a service</div></div></section>
+<section id="shop"><header><div><h1>Wear your colour</h1><p>Thread &amp; Loom: everyday cotton, made to last.</p><a class="btn" data-go="order">Order now</a></div><div class="art" aria-hidden="true">🛍️</div></header><div class="wrap"><h2>New arrivals</h2><div class="grid"><div class="box"><div class="emo" style="--a:#fde047;--b:#c2710c">👘</div><h3>Mustard kurta</h3><p>Rs 2,400</p><button class="add" aria-pressed="false" data-p="2400">Add to cart</button></div><div class="box"><div class="emo" style="--a:#86efac;--b:#166534">🧣</div><h3>Green shawl</h3><p>Rs 1,800</p><button class="add" aria-pressed="false" data-p="1800">Add to cart</button></div><div class="box"><div class="emo" style="--a:#a5b4fc;--b:#3730a3">👔</div><h3>Indigo shirt</h3><p>Rs 2,100</p><button class="add" aria-pressed="false" data-p="2100">Add to cart</button></div></div><div class="total" role="status">Your cart is empty</div></div></section>
+<div class="wrap" id="order"><h2>Get in touch</h2><form><input required placeholder="Your name" aria-label="Your name"><input required placeholder="Phone number" aria-label="Phone number"><button class="btn">Send request</button><p role="status"></p></form></div>
+<footer>Sample websites by <strong>Shahzada Yousaf</strong> · Developer Team<br>The businesses and prices shown are fictional samples.</footer>
+
+<script>
+const f=document.querySelector('form');
+function show(){
+const id=['clinic','shop'].includes(location.hash.slice(1))?location.hash.slice(1):'food';
+document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===id));
+document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+document.getElementById('order').style.setProperty('--c',getComputedStyle(document.getElementById(id)).getPropertyValue('--c'));
+f.reset();f.querySelector('[role=status]').textContent='';
+}
+document.querySelectorAll('[data-go]').forEach(b=>{b.href='javascript:void 0';b.onclick=e=>{e.preventDefault();document.getElementById('order').scrollIntoView({behavior:'smooth'})}});
+f.onsubmit=e=>{e.preventDefault();f.querySelector('[role=status]').textContent='This is a demo, so nothing was sent.'};
+document.querySelectorAll('.add').forEach(b=>b.onclick=()=>{
+const sec=b.closest('section');
+b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');
+const on=[...sec.querySelectorAll('[aria-pressed=true]')],sum=on.reduce((t,x)=>t+Number(x.dataset.p),0);
+sec.querySelector('.total').textContent=!on.length?'Nothing selected':sum?on.length+' item(s), total Rs '+sum.toLocaleString('en-US'):on.length+' service(s) selected';
+});
+addEventListener('hashchange',show);show();
+</script>
+</body>
+</html>
