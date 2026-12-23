@@ -131,6 +131,8 @@
   #meterLabels span { flex: 1 1 0; white-space: nowrap; }
   #meterLabels span:nth-child(2) { text-align: center; }
   #meterLabels span:nth-child(3) { text-align: right; }
+  #micReadout { font-size: 11.5px; font-weight: 800; color: #cfe6ff; margin-top: 3px; letter-spacing: .02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #micReadout b { color: #ffd23f; }
   #moveBtns { display: flex; gap: 10px; align-items: center; flex: 0 0 auto; }
   #btnJumpWrap { display: flex; align-items: center; flex: 0 0 auto; }
   .touchBtn {
@@ -627,11 +629,11 @@
           <div class="levelGrid" id="homeLevelGrid"></div>
         </div>
         <div class="sensRow rise" style="--d:.72s">
-          <label for="sensSlider"><span>Voice sensitivity</span><span id="sensVal">Normal</span></label>
-          <input type="range" id="sensSlider" min="0.6" max="2.4" step="0.1" value="0.9" />
-          <div class="sensEnds"><span>Needs louder voice</span><span>Reacts to whispers</span></div>
+          <label for="sensSlider"><span>Voice sensitivity</span><span id="sensVal">Strict (recommended)</span></label>
+          <input type="range" id="sensSlider" min="0.6" max="2.4" step="0.1" value="0.6" />
+          <div class="sensEnds"><span>Strict · clear voice only</span><span>Sensitive · reacts to whispers</span></div>
         </div>
-        <p class="finePrint rise" style="--d:.8s">Tap PLAY, then stay quiet for a second while room noise is measured — background noise won't move him. Mic measures loudness only, nothing recorded.</p>
+        <p class="finePrint rise" style="--d:.8s">Tap PLAY, then stay quiet for 2 seconds while room noise is measured. After that, only clear speaking close to the phone walks him — background noise won't. Mic measures loudness only, nothing recorded.</p>
       </div>
     </div>
 
@@ -652,9 +654,9 @@
         <p class="menuLabel">Choose a level</p>
         <div class="levelGrid" id="levelGrid"></div>
         <div class="sensRow">
-          <label for="sensSlider2"><span>Voice sensitivity</span><span id="sensVal2">Normal</span></label>
-          <input type="range" id="sensSlider2" min="0.6" max="2.4" step="0.1" value="0.9" />
-          <div class="sensEnds"><span>Needs louder voice</span><span>Reacts to whispers</span></div>
+          <label for="sensSlider2"><span>Voice sensitivity</span><span id="sensVal2">Strict (recommended)</span></label>
+          <input type="range" id="sensSlider2" min="0.6" max="2.4" step="0.1" value="0.6" />
+          <div class="sensEnds"><span>Strict · clear voice only</span><span>Sensitive · reacts to whispers</span></div>
         </div>
         <button class="bigBtn secondary" id="menuMicBtn">Enable Microphone</button>
         <button class="bigBtn" id="resumeBtn">Back to Game</button>
@@ -683,6 +685,7 @@
         <div class="meterMark" id="jumpMark" title="Jump threshold — shout louder than the red line to jump"></div>
       </div>
       <div id="meterLabels"><span>Quiet · Stop</span><span>Speaking · Walk</span><span>Shouting · Jump!</span></div>
+      <div id="micReadout">Mic off · Walk needs <b>11%</b> · Jump needs <b>32%</b></div>
     </div>
     <div id="btnJumpWrap">
       <button class="touchBtn" id="btnJump" aria-label="Jump">JUMP</button>
@@ -832,11 +835,18 @@ var timeNow = 0;
 
 var input = { left: false, right: false, jumpQueued: false };
 var voice = {
-  stream: null, analyser: null, level: 0, raw: 0, sensitivity: 0.9,
+  stream: null, analyser: null, level: 0, raw: 0, sensitivity: 0.6,
   lastJumpAt: 0, zone: "off",
-  samples: [], noiseFloor: 0, calibrating: false, calSamples: [], calStartedAt: 0,
-  walking: false, walkHold: 0, releaseHold: 0, jumpReady: false, jumpHold: 0
+  samples: [], noiseFloor: 0, prevLevel: 0,
+  calibrating: false, calSamples: [], calStartedAt: 0, calFirstStartedAt: 0,
+  calRestarts: 0, calRestartMsgUntil: 0, calResolve: null,
+  walking: false, walkHold: 0, releaseHold: 0, jumpReady: false, jumpHold: 0,
+  duckUntil: 0
 };
+function resetVoiceMotion() {
+  voice.walking = false; voice.jumpReady = false;
+  voice.walkHold = 0; voice.releaseHold = 0; voice.jumpHold = 0;
+}
 
 function clone(o) { return JSON.parse(JSON.stringify(o)); }
 
@@ -861,6 +871,7 @@ function loadLevel(idx, announce) {
   };
   cameraX = 0;
   particles = [];
+  resetVoiceMotion();
   updateHud();
   if (announce) showToast("LEVEL " + (idx + 1) + " — " + level.name);
 }
@@ -889,8 +900,17 @@ function ensureAudio() {
   if (audioCtx.state === "suspended") audioCtx.resume();
   return audioCtx;
 }
+function duckMicForSfx(dur, delay, vol) {
+  /* The game's own speaker sounds must never walk/jump him: while a
+     sound effect plays (plus a short tail) the mic cannot START a walk
+     or a jump. Quiet step sounds are excluded so walking isn't cut. */
+  if ((vol || 0) < 0.1) return;
+  var until = performance.now() + (((delay || 0) + dur + 0.18) * 1000);
+  if (until > voice.duckUntil) voice.duckUntil = until;
+}
 function tone(freqFrom, freqTo, dur, type, vol, delay, curve) {
   if (!audioCtx || muted) return;
+  duckMicForSfx(dur, delay, vol);
   var t0 = audioCtx.currentTime + (delay || 0);
   var osc = audioCtx.createOscillator(), g = audioCtx.createGain();
   osc.type = type || "sine";
@@ -905,6 +925,7 @@ function tone(freqFrom, freqTo, dur, type, vol, delay, curve) {
 }
 function noiseBurst(dur, vol, filterFreq, delay) {
   if (!audioCtx || muted) return;
+  duckMicForSfx(dur, delay, vol);
   var t0 = audioCtx.currentTime + (delay || 0);
   var len = Math.max(1, Math.floor(audioCtx.sampleRate * dur));
   var buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
@@ -977,7 +998,7 @@ function enableMic() {
   }
   function requestStream() {
     return navigator.mediaDevices.getUserMedia({
-      audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false }
+      audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: false }
     }).catch(function (err) {
       /* Some phones reject the detailed constraints — retry plain. */
       var name = micErrorName(err);
@@ -1015,9 +1036,8 @@ function enableMic() {
         if (voice.stream === stream) {
           voice.stream = null;
           voice.analyser = null;
-          voice.calibrating = false;
-          voice.walking = false;
-          voice.jumpReady = false;
+          finishCalibration();
+          resetVoiceMotion();
           voice.level = 0;
           document.getElementById("voiceTitle").classList.remove("live");
           document.getElementById("menuMicBtn").textContent = "Enable Microphone";
@@ -1034,18 +1054,21 @@ function enableMic() {
   });
 }
 
-/* Ambient-noise calibration: for about a second after the mic opens we
-   measure the room's noise floor while the player stays quiet, then set
-   the walk threshold safely above it. This is what stops fans, traffic,
-   TV and other background noise from walking the character. */
+/* Ambient-noise calibration + strict voice gating.
+   The character must NEVER move on his own: background noise, fans, TV
+   and the game's own speaker sounds stay below the walk line, and only
+   clear, deliberate speaking close to the phone crosses it. */
+var CAL_MS = 2000;        // 2 seconds of quiet measurement, with countdown
+var CAL_LOUD = 0.10;      // louder than this during calibration = restart it
 function calibrateNoise() {
   voice.calibrating = true;
   voice.calSamples = [];
   voice.calStartedAt = performance.now();
-  voice.walking = false;
-  voice.jumpReady = false;
-  voice.walkHold = 0; voice.releaseHold = 0; voice.jumpHold = 0;
-  var msg = "🤫 Stay quiet… measuring room noise";
+  voice.calFirstStartedAt = voice.calStartedAt;
+  voice.calRestarts = 0;
+  voice.calRestartMsgUntil = 0;
+  resetVoiceMotion();
+  var msg = "🤫 Stay quiet… measuring room noise 2";
   var mbt = document.getElementById("micBtnText");
   if (mbt) mbt.textContent = msg;
   document.getElementById("menuMicBtn").textContent = msg;
@@ -1053,31 +1076,36 @@ function calibrateNoise() {
   if (vs) { vs.textContent = msg; vs.className = ""; }
   lastZone = "calibrating";
   return new Promise(function (resolve) {
-    setTimeout(function () {
-      var samples = voice.calSamples.slice().sort(function (a, b) { return a - b; });
-      if (samples.length) {
-        /* 70th percentile: safely above the typical noise, but a brief
-           cough or word during calibration cannot push it sky-high. */
-        voice.noiseFloor = samples[Math.min(samples.length - 1, Math.floor(samples.length * 0.7))];
-      } else {
-        voice.noiseFloor = 0;
-      }
-      voice.calibrating = false;
-      voice.calSamples = [];
-      voice.samples = [];
-      voice.level = 0;
-      voice.walking = false;
-      voice.jumpReady = false;
-      lastZone = "";
-      resolve(true);
-    }, 1400);
+    voice.calResolve = resolve;
+    /* Safety net: calibration always finishes, even if frames stall. */
+    setTimeout(function () { finishCalibration(); }, 9000);
   });
+}
+function finishCalibration() {
+  if (!voice.calibrating) return;
+  var samples = voice.calSamples.slice().sort(function (a, b) { return a - b; });
+  if (samples.length) {
+    /* 60th percentile of the quiet room, capped so a genuinely loud room
+       raises the bar a lot but never makes speech impossible. */
+    voice.noiseFloor = Math.min(0.09,
+      samples[Math.min(samples.length - 1, Math.floor(samples.length * 0.6))]);
+  } else {
+    voice.noiseFloor = 0;
+  }
+  voice.calibrating = false;
+  voice.calSamples = [];
+  voice.samples = [];
+  voice.level = 0;
+  voice.prevLevel = 0;
+  resetVoiceMotion();
+  lastZone = "";
+  if (voice.calResolve) { var r = voice.calResolve; voice.calResolve = null; r(true); }
 }
 var micBuffer = null;
 function readVoiceLevel(dt) {
   if (!voice.analyser) {
     voice.raw = 0; voice.level = 0;
-    voice.walking = false; voice.jumpReady = false;
+    resetVoiceMotion();
     return 0;
   }
   dt = dt || 1 / 60;
@@ -1085,78 +1113,108 @@ function readVoiceLevel(dt) {
   voice.analyser.getFloatTimeDomainData(micBuffer);
   var sum = 0;
   for (var i = 0; i < micBuffer.length; i++) sum += micBuffer[i] * micBuffer[i];
-  var rms = Math.sqrt(sum / micBuffer.length);
+  return processVoiceLevel(Math.sqrt(sum / micBuffer.length), dt);
+}
+/* All gating decisions live here so they can be simulated with synthetic
+   levels: constant background, game-sound bursts and faint voice must
+   never walk him; clear speech walks; a shout jumps. */
+function processVoiceLevel(rms, dt) {
+  dt = dt || 1 / 60;
   voice.raw = rms;
+  var now = performance.now();
 
   if (voice.calibrating) {
-    /* skip the first 300ms (mic pop / gain settling), then sample the room */
-    if (performance.now() - voice.calStartedAt > 300) voice.calSamples.push(rms);
+    var elapsed = now - voice.calStartedAt;
+    if (elapsed > 250) {           /* skip mic pop / gain settling */
+      if (rms > CAL_LOUD && voice.calRestarts < 2 && now - voice.calFirstStartedAt < 6000) {
+        /* Someone spoke or a loud sound hit: measure again from scratch
+           (at most twice, so a loud room still finishes). */
+        voice.calRestarts++;
+        voice.calStartedAt = now;
+        voice.calSamples = [];
+        voice.calRestartMsgUntil = now + 1100;
+      } else {
+        voice.calSamples.push(rms);
+      }
+    }
     voice.level = rms;
-    voice.walking = false;
-    voice.jumpReady = false;
+    resetVoiceMotion();
+    if (now - voice.calStartedAt >= CAL_MS) finishCalibration();
     return voice.level;
   }
 
-  /* Moving average over the last ~6 frames (~100ms): one-frame noise
-     spikes (a click, a clap, a door) are averaged down instead of
-     instantly crossing the threshold. */
+  /* Short moving average (~5 frames): one-frame clicks/claps are averaged
+     down, but the level still falls fast when the voice stops. */
   voice.samples.push(rms);
-  if (voice.samples.length > 6) voice.samples.shift();
+  if (voice.samples.length > 5) voice.samples.shift();
   var avg = 0;
   for (var j = 0; j < voice.samples.length; j++) avg += voice.samples[j];
   voice.level = avg / voice.samples.length;
 
   var th = voiceThresholds();
-  /* Walk gating with hysteresis: the smoothed level must stay above the
-     walk threshold briefly before he starts, and must fall below a lower
-     release threshold before he stops — so short noise bursts never move
-     him and normal speech gaps don't stutter the walk. */
+  var ducked = now < voice.duckUntil;
+
+  /* Continuous adaptive noise floor: while he is NOT walking and the
+     sound is steady and below the walk line, it is background — track it
+     slowly (up over ~8s, down over ~4s) so the walk threshold always
+     stays well above the room, even if a fan or TV starts later. */
+  if (!voice.walking && !voice.jumpReady && !ducked && voice.level < th.walk * 0.9) {
+    var steady = Math.abs(voice.level - voice.prevLevel) < 0.006 + voice.level * 0.25;
+    if (steady) {
+      var rate = voice.level > voice.noiseFloor ? 0.12 : 0.25;
+      voice.noiseFloor += (voice.level - voice.noiseFloor) * (1 - Math.exp(-rate * dt));
+      if (voice.noiseFloor < 0) voice.noiseFloor = 0;
+      if (voice.noiseFloor > 0.09) voice.noiseFloor = 0.09;
+      th = voiceThresholds();
+    }
+  }
+
+  /* Walk gating: clear voice must stay above the walk line for a full
+     250ms before he starts (short noise bursts never move him), and he
+     stops within ~60ms of the voice dropping below the release line.
+     While a game sound plays, a walk cannot start at all. */
   if (!voice.walking) {
-    if (voice.level > th.walk) {
+    if (ducked) {
+      voice.walkHold = 0;
+    } else if (voice.level > th.walk && rms > th.release) {
       voice.walkHold += dt;
-      if (voice.walkHold >= 0.12) { voice.walking = true; voice.releaseHold = 0; }
+      if (voice.walkHold >= 0.25) { voice.walking = true; voice.releaseHold = 0; }
+    } else if (voice.level > th.release) {
+      voice.walkHold = Math.max(0, voice.walkHold - dt * 0.5);
     } else {
       voice.walkHold = 0;
     }
   } else if (voice.level < th.release) {
     voice.releaseHold += dt;
-    if (voice.releaseHold >= 0.08) {
-      voice.walking = false;
-      voice.walkHold = 0;
-      voice.releaseHold = 0;
-    }
+    if (voice.releaseHold >= 0.06) resetVoiceMotion();
   } else {
     voice.releaseHold = 0;
   }
-  /* Jump gating: a real shout is sustained; a sharp noise spike is not.
-     The sound must also still be present right now (raw level above the
-     walk line), so a clap whose echo lingers in the moving average
-     cannot finish the hold and trigger a jump. */
-  if (voice.level > th.jump && rms > th.walk) {
+
+  /* Jump gating: a real shout is sustained for ~70ms with the sound still
+     present right now; a clap or a game sound effect cannot trigger it. */
+  if (!ducked && voice.level > th.jump && rms > th.walk) {
     voice.jumpHold += dt;
-    if (voice.jumpHold >= 0.05) voice.jumpReady = true;
+    if (voice.jumpHold >= 0.07) voice.jumpReady = true;
   } else {
     voice.jumpHold = 0;
-    if (voice.level < th.jump * 0.8) voice.jumpReady = false;
+    if (ducked || voice.level < th.jump * 0.75) voice.jumpReady = false;
   }
+  voice.prevLevel = voice.level;
   return voice.level;
 }
 function voiceThresholds() {
-  var sens = voice.sensitivity;
-  /* Base thresholds are roughly 3x the old ones: faint sounds and room
-     noise stay below the walk line; clear speaking near the phone crosses
-     it, and only a proper shout reaches the jump line. */
-  var walk = 0.04 / sens;
-  /* Calibrated floor: safely above the measured room noise. The slider
-     still scales it (default sensitivity 0.9 = as calibrated). */
-  if (voice.noiseFloor > 0) {
-    var calWalk = Math.min(0.10, voice.noiseFloor * 2.6 + 0.012) * (0.9 / sens);
-    walk = Math.max(walk, calWalk);
-  }
-  var jump = Math.max(0.13 / sens, walk * 2.5);
-  var release = Math.max(walk * 0.62, voice.noiseFloor * 1.5 * (0.9 / sens));
-  if (release >= walk) release = walk * 0.8;
-  return { walk: walk, jump: jump, release: release };
+  /* Strict by default (sensitivity 0.6 = factor 1). The walk line is
+     ~2.5x the old one, and always at least 3.5x the measured room noise,
+     so faint sounds and background noise can never cross it. Only clear
+     speaking close to the phone walks; only a proper shout jumps.
+     Raising the sensitivity slider lowers both lines proportionally. */
+  var f = 0.6 / voice.sensitivity;
+  var walkBase = Math.min(0.30, Math.max(0.11, voice.noiseFloor * 3.5 + 0.01));
+  var jumpBase = Math.min(0.48, Math.max(0.32, walkBase * 2.6));
+  var releaseBase = Math.min(walkBase * 0.85,
+    Math.max(walkBase * 0.72, voice.noiseFloor * 2.2));
+  return { walk: walkBase * f, jump: jumpBase * f, release: releaseBase * f };
 }
 
 /* ---------------- HUD / overlays ---------------- */
@@ -2189,8 +2247,15 @@ function updateMeter() {
   if (walkMark) walkMark.style.left = (meterFrac(th.walk, th) * 100).toFixed(1) + "%";
   if (jumpMark) jumpMark.style.left = (meterFrac(th.jump, th) * 100).toFixed(1) + "%";
   var zone, text;
-  if (!voice.analyser) { zone = "off"; text = "Speak to walk · Shout to jump"; }
-  else if (voice.calibrating) { zone = "calibrating"; text = "🤫 Stay quiet… measuring room noise"; }
+  if (!voice.analyser) { zone = "off"; text = "Speak clearly to walk · Shout to jump"; }
+  else if (voice.calibrating) {
+    var remain = Math.max(1, Math.ceil((CAL_MS - (performance.now() - voice.calStartedAt)) / 1000));
+    var tooLoud = performance.now() < voice.calRestartMsgUntil;
+    zone = "cal" + remain + (tooLoud ? "r" : "");
+    text = tooLoud
+      ? "🔊 Too loud — stay quiet, measuring again… " + remain
+      : "🤫 Stay quiet… measuring room noise " + remain;
+  }
   else if (voice.jumpReady) { zone = "jump"; text = "📣 Shouting — JUMP!"; }
   else if (voice.walking) { zone = "walk"; text = "🗣️ Speaking — walking…"; }
   else { zone = "quiet"; text = "🤫 Quiet — stopped"; }
@@ -2198,6 +2263,22 @@ function updateMeter() {
     lastZone = zone;
     el.voiceStatus.textContent = text;
     el.voiceStatus.className = zone === "walk" ? "walk" : zone === "jump" ? "jump" : "";
+    if (voice.calibrating) {
+      if (el.micBtnText) el.micBtnText.textContent = text;
+      var mmb = document.getElementById("menuMicBtn");
+      if (mmb) mmb.textContent = text;
+    }
+  }
+  /* Live readout: current mic level vs the level needed to walk/jump,
+     so it is obvious why he is (or is not) moving. */
+  var readout = document.getElementById("micReadout");
+  if (readout) {
+    var pct = function (v) { return Math.round(v * 100) + "%"; };
+    var html = (voice.analyser ? "Mic <b>" + pct(vol) + "</b>" : "Mic off") +
+      " · Walk needs <b>" + pct(th.walk) + "</b>" +
+      " · Jump needs <b>" + pct(th.jump) + "</b>" +
+      (voice.analyser && performance.now() < voice.duckUntil ? " · game sound…" : "");
+    if (readout._html !== html) { readout._html = html; readout.innerHTML = html; }
   }
 }
 
@@ -2303,7 +2384,7 @@ window.addEventListener("keyup", function (e) {
 });
 
 /* sensitivity sliders (start + menu stay in sync) */
-function sensLabel(v) { return v < 0.75 ? "Low" : v < 1.25 ? "Normal" : v < 1.85 ? "High" : "Very high"; }
+function sensLabel(v) { return v <= 0.65 ? "Strict (recommended)" : v < 1.0 ? "Strict" : v < 1.5 ? "Normal" : v < 2.0 ? "High" : "Very high"; }
 function syncSens(v, source) {
   voice.sensitivity = parseFloat(v);
   ["sensSlider", "sensSlider2"].forEach(function (id) {
@@ -2327,7 +2408,7 @@ el.micBtn.addEventListener("click", function () {
     el.micBtn.disabled = false;
     el.micBtnText.textContent = "PLAY · Enable Microphone";
     startPlaying();
-    showToast("🎤 Ready! Speak clearly to walk — shout to jump!", 2800);
+    showToast("🎤 Ready! Speak clearly near the phone to walk — shout to jump!", 2800);
   }).catch(function (err) {
     el.micBtn.disabled = false;
     el.micBtnText.textContent = "Try Microphone Again";
@@ -2399,7 +2480,7 @@ document.getElementById("menuMicBtn").addEventListener("click", function () {
   btn.textContent = "Asking for microphone…";
   enableMic().then(function () {
     btn.textContent = "Microphone On ✓";
-    showToast("🎤 Ready! Speak clearly to walk — shout to jump!", 2600);
+    showToast("🎤 Ready! Speak clearly near the phone to walk — shout to jump!", 2600);
   }).catch(function (err) {
     btn.textContent = "Mic blocked (" + micErrorName(err) + ") — try again";
     showToast("Mic blocked here (" + micErrorName(err) + "). Open the game link in Chrome and Allow the microphone there — or use ◀ ▶ and JUMP.", 4200);
@@ -2424,14 +2505,18 @@ resize();
 loadLevel(0, false);
 buildLevelGrid();
 setProgress(0);
-syncSens(0.9, null);
+syncSens(0.6, null);
 requestAnimationFrame(frame);
 /* small handle for automated checks */
 window.__trapLevel = {
   get state() { return state; },
   get level() { return levelIndex + 1; },
   get playerX() { return Math.round(player.x); },
-  get deaths() { return deaths; }
+  get deaths() { return deaths; },
+  get voiceWalking() { return voice.walking; },
+  get voiceJumpReady() { return voice.jumpReady; },
+  get voiceThresholds() { return voiceThresholds(); },
+  get noiseFloor() { return voice.noiseFloor; }
 };
 </script>
 </body>
