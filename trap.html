@@ -700,9 +700,17 @@
 
 var VIEW_H = 540;          // logical world height; width follows aspect
 var GROUND_Y = 460;        // top of the ground
-var GRAVITY = 1950;
-var WALK_SPEED = 238;
-var JUMP_VEL = 812;
+var GRAVITY = 2080;        // rising gravity; falling is heavier (see updatePlayer)
+var GRAVITY_FALL = 2620;
+var WALK_SPEED = 330;
+var JUMP_VEL = 852;
+
+/* Frame-rate independent helpers: exponential damping reaches the same
+   place in the same time at 30, 60 or 120 fps (unlike a fixed lerp). */
+function clampNum(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+function damp(cur, target, lambda, dt) {
+  return cur + (target - cur) * (1 - Math.exp(-lambda * dt));
+}
 
 var canvas = document.getElementById("game");
 var ctx = canvas.getContext("2d");
@@ -724,7 +732,7 @@ var LEVELS = [
       G(1230, 330),
       { x: 300, y: 348, w: 150, h: 22, kind: "wood" }
     ],
-    spikes: [ { x: 884, y: GROUND_Y, w: 76, dir: "up", trigger: 712 } ],
+    spikes: [ { x: 884, y: GROUND_Y, w: 76, dir: "up", trigger: 640 } ],
     blocks: [],
     stars: [ { x: 663, y: 372 }, { x: 922, y: 356 }, { x: 375, y: 306 } ],
     signs: [ { x: 150, text: "Speak to walk →" }, { x: 520, text: "Shout = Jump!" }, { x: 1010, text: "This floor looks safe…" } ]
@@ -738,20 +746,20 @@ var LEVELS = [
       G(670, 1110),
       { x: 1280, y: 352, w: 160, h: 22, kind: "wood" }
     ],
-    spikes: [ { x: 1186, y: GROUND_Y, w: 76, dir: "up", trigger: 1010 } ],
-    blocks: [ { x: 852, y: 66, w: 92, h: 92, trigger: 726 } ],
+    spikes: [ { x: 1186, y: GROUND_Y, w: 76, dir: "up", trigger: 930 } ],
+    blocks: [ { x: 852, y: 66, w: 92, h: 92, trigger: 650 } ],
     stars: [ { x: 595, y: 364 }, { x: 898, y: 300 }, { x: 1360, y: 310 } ],
     signs: [ { x: 380, text: "Trust the floor 🙂" }, { x: 1050, text: "Mind your head…" } ]
   },
   { /* 3 */
     name: "The Door Has Legs", width: 2050, startX: 70,
-    exit: { x: 1280, runs: [ { trigger: 1060, to: 1760 } ] },
+    exit: { x: 1280, runs: [ { trigger: 1010, to: 1760 } ] },
     platforms: [
       G(0, 600), G(928, 1122),
       { x: 622, y: 404, w: 132, h: 22, kind: "move", axis: "x", range: 92, speed: 1.15, phase: 0 },
       { x: 1450, y: 348, w: 150, h: 22, kind: "wood" }
     ],
-    spikes: [ { x: 1120, y: GROUND_Y, w: 76, dir: "up", trigger: 950 } ],
+    spikes: [ { x: 1120, y: GROUND_Y, w: 76, dir: "up", trigger: 932 } ],
     blocks: [],
     stars: [ { x: 764, y: 330 }, { x: 1158, y: 352 }, { x: 1525, y: 306 } ],
     signs: [ { x: 430, text: "Wait for the platform" }, { x: 1310, text: "Almost there!" } ]
@@ -769,17 +777,17 @@ var LEVELS = [
       { x: 830, y: 344, w: 150, h: 22, kind: "wood" }
     ],
     spikes: [
-      { x: 330, y: GROUND_Y, w: 72, dir: "up", trigger: 196 },
-      { x: 950, y: GROUND_Y, w: 72, dir: "up", trigger: 806 },
-      { x: 1640, y: GROUND_Y, w: 0, dir: "left", trigger: 1470 }
+      { x: 330, y: GROUND_Y, w: 72, dir: "up", trigger: 150 },
+      { x: 950, y: GROUND_Y, w: 72, dir: "up", trigger: 728 },
+      { x: 1640, y: GROUND_Y, w: 0, dir: "left", trigger: 1405 }
     ],
-    blocks: [ { x: 1810, y: 60, w: 92, h: 92, trigger: 1706 } ],
+    blocks: [ { x: 1810, y: 60, w: 92, h: 92, trigger: 1655 } ],
     stars: [ { x: 366, y: 352 }, { x: 1190, y: 356 }, { x: 1686, y: 282 } ],
     signs: [ { x: 140, text: "Something feels… spiky" }, { x: 1470, text: "Just a normal wall" } ]
   },
   { /* 5 */
     name: "Final Trick", width: 2380, startX: 70,
-    exit: { x: 1500, runs: [ { trigger: 1290, to: 1830 }, { trigger: 1680, to: 2140 } ] },
+    exit: { x: 1500, runs: [ { trigger: 1235, to: 1830 }, { trigger: 1625, to: 2140 } ] },
     platforms: [
       G(0, 500),
       { x: 500, y: GROUND_Y, w: 140, h: 80, kind: "fake" },
@@ -790,10 +798,10 @@ var LEVELS = [
       { x: 760, y: 340, w: 150, h: 22, kind: "wood" }
     ],
     spikes: [
-      { x: 838, y: GROUND_Y, w: 76, dir: "up", trigger: 680 },
-      { x: 1996, y: GROUND_Y, w: 76, dir: "up", trigger: 1906 }
+      { x: 838, y: GROUND_Y, w: 76, dir: "up", trigger: 618 },
+      { x: 1996, y: GROUND_Y, w: 76, dir: "up", trigger: 1835 }
     ],
-    blocks: [ { x: 1360, y: 60, w: 92, h: 92, trigger: 1246 } ],
+    blocks: [ { x: 1360, y: 60, w: 92, h: 92, trigger: 1205 } ],
     stars: [ { x: 570, y: 362 }, { x: 1149, y: 300 }, { x: 2034, y: 348 } ],
     signs: [ { x: 330, text: "You know the drill…" }, { x: 1560, text: "The door is right there!" } ]
   }
@@ -836,7 +844,7 @@ function loadLevel(idx, announce) {
   levelIndex = idx;
   level = clone(LEVELS[idx]);
   level.platforms.forEach(function (p) {
-    p.baseX = p.x; p.baseY = p.y; p.dx = 0; p.dy = 0;
+    p.baseX = p.x; p.baseY = p.y; p.dx = 0; p.dy = 0; p.vxPlat = 0;
     p.state = "idle"; p.timer = 0; p.vy = 0; p.revealed = false;
   });
   level.spikes.forEach(function (s) { s.state = "hidden"; s.amount = 0; });
@@ -847,7 +855,9 @@ function loadLevel(idx, announce) {
     x: level.startX, y: GROUND_Y - 66, w: 42, h: 66,
     vx: 0, vy: 0, facing: 1, onGround: false, coyote: 0,
     walkPhase: 0, rotation: 0, spin: 0, standingOn: null,
-    squash: 0, deadTimer: 0, blink: 0
+    squash: 0, deadTimer: 0, blink: 0,
+    faceBlend: 1, moveBlend: 0, lean: 0, airStretch: 0,
+    jumpBuffer: 0, jumpFromVoice: false
   };
   cameraX = 0;
   particles = [];
@@ -1297,6 +1307,7 @@ function updateTraps(dt) {
       var nx = p.axis === "x" ? p.baseX + s : p.baseX;
       var ny = p.axis === "y" ? p.baseY + s : p.baseY;
       p.dx = nx - p.x; p.dy = ny - p.y;
+      p.vxPlat = dt > 0 ? p.dx / dt : 0;
       p.x = nx; p.y = ny;
       if (player.standingOn === p && state === "playing") { player.x += p.dx; player.y += p.dy; }
     } else if (p.kind === "fall") {
@@ -1304,8 +1315,8 @@ function updateTraps(dt) {
         p.state = "shaking"; p.timer = 0;
       } else if (p.state === "shaking") {
         p.timer += dt;
-        if (Math.random() < 0.5) spawnParticles(p.x + Math.random() * p.w, p.y + 4, 1, { colors: ["#8a5a33", "#c98d54"], speedX: 30, speedY: 10, vy: 40, size: 4 });
-        if (p.timer > 0.62) { p.state = "falling"; p.vy = 0; sfx.crumble(); }
+        if (Math.random() < 0.28) spawnParticles(p.x + Math.random() * p.w, p.y + 4, 1, { colors: ["#8a5a33", "#c98d54"], speedX: 30, speedY: 10, vy: 40, size: 4 });
+        if (p.timer > 0.52) { p.state = "falling"; p.vy = 0; sfx.crumble(); }
       } else if (p.state === "falling") {
         p.vy += 1600 * dt; p.y += p.vy * dt;
         if (p.y > VIEW_H + 120) p.state = "gone";
@@ -1326,7 +1337,7 @@ function updateTraps(dt) {
       spawnParticles(s.dir === "up" ? s.x + s.w / 2 : s.x - 10, GROUND_Y - 4, 8, { colors: ["#c98d54", "#8a5a33"], speedX: 120, speedY: 70, size: 4 });
     }
     if (s.state === "rising") {
-      s.amount = Math.min(1, s.amount + dt / 0.13);
+      s.amount = Math.min(1, s.amount + dt / 0.17);
       if (s.amount >= 1) s.state = "up";
     }
   });
@@ -1335,7 +1346,7 @@ function updateTraps(dt) {
     if (b.state === "waiting" && px > b.trigger) { b.state = "shaking"; b.timer = 0; }
     else if (b.state === "shaking") {
       b.timer += dt;
-      if (b.timer > 0.14) { b.state = "falling"; b.vy = 0; }
+      if (b.timer > 0.18) { b.state = "falling"; b.vy = 0; }
     } else if (b.state === "falling") {
       b.vy += 2300 * dt; b.y += b.vy * dt;
       var floorY = GROUND_Y - b.h;
@@ -1358,7 +1369,7 @@ function updateTraps(dt) {
     var k = Math.min(1, ex.t);
     var ease = 1 - Math.pow(1 - k, 3);
     ex.x = ex.fromX + (target - ex.fromX) * ease;
-    if (Math.random() < 0.7) spawnParticles(ex.x + 14, GROUND_Y - 4, 1, { colors: ["#ffffff"], speedX: 60, speedY: 40, vx: -70, size: 5, life: 0.4 });
+    if (Math.random() < 0.42) spawnParticles(ex.x + 14, GROUND_Y - 4, 1, { colors: ["#ffffff"], speedX: 60, speedY: 40, vx: -70, size: 5, life: 0.4 });
     if (k >= 1) { ex.state = "idle"; ex.runIndex++; }
   }
 }
@@ -1381,6 +1392,7 @@ function hazardCheck() {
 }
 
 var stepTimer = 0;
+var dustTimer = 0;
 function updatePlayer(dt) {
   var voiceWalk = !!voice.analyser && voice.walking;
   var voiceJump = !!voice.analyser && voice.jumpReady;
@@ -1392,28 +1404,46 @@ function updatePlayer(dt) {
   if (input.left) move = -1;
 
   if (move !== 0) player.facing = move;
+  player.faceBlend = damp(player.faceBlend, player.facing, 15, dt);
+  /* Smooth acceleration/deceleration: exponential damping, frame-rate
+     independent. Quick enough to feel responsive, soft enough that
+     starting, stopping and turning never snap. Air keeps momentum. */
   var targetVx = move * WALK_SPEED;
-  var accel = player.onGround ? 14 : 7;
-  player.vx += (targetVx - player.vx) * Math.min(1, accel * dt);
+  var turning = move !== 0 && player.vx !== 0 && (move > 0) !== (player.vx > 0) && Math.abs(player.vx) > 40;
+  var accelLambda = player.onGround
+    ? (move !== 0 ? (turning ? 13 : 8.5) : 10.5)
+    : (move !== 0 ? 5.2 : 2.0);
+  player.vx = damp(player.vx, targetVx, accelLambda, dt);
+  if (move === 0 && player.onGround && Math.abs(player.vx) < 4) player.vx = 0;
 
-  /* jumping: button/key queue, or a shout while grounded */
-  var wantJump = input.jumpQueued;
+  /* jumping: button/key queue or a shout, with a short input buffer so
+     a jump pressed just before landing still counts (no eaten jumps) */
+  if (input.jumpQueued) { player.jumpBuffer = 0.14; player.jumpFromVoice = false; }
   input.jumpQueued = false;
-  if (voiceJump && timeNow - voice.lastJumpAt > 0.35) wantJump = true;
-  if (wantJump && (player.onGround || player.coyote > 0)) {
+  if (voiceJump && timeNow - voice.lastJumpAt > 0.35) {
+    player.jumpBuffer = Math.max(player.jumpBuffer, 0.09);
+    player.jumpFromVoice = true;
+  }
+  if (player.jumpBuffer > 0) player.jumpBuffer -= dt;
+  if (player.jumpBuffer > 0 && (player.onGround || player.coyote > 0)) {
+    player.jumpBuffer = 0;
     player.vy = -JUMP_VEL;
     player.onGround = false; player.coyote = 0;
-    player.squash = -0.35;
+    player.squash = -0.3;
     voice.lastJumpAt = timeNow;
     /* a shout-jump always carries him forward so voice-only play can clear traps */
-    if (voiceJump && player.vx < 185) player.vx = 185;
+    if (player.jumpFromVoice && player.vx < 252) player.vx = 252;
     sfx.jump();
     spawnParticles(player.x + 21, player.y + player.h, 8, { colors: ["#ffffff"], speedX: 140, speedY: 30, size: 5, life: 0.4 });
   }
 
   var wasGrounded = player.onGround;
   var fallSpeed = player.vy;
-  player.vy = Math.min(1250, player.vy + GRAVITY * dt);
+  /* Smooth jump arc: floatier on the way up, a gentle hang at the apex,
+     heavier on the way down so landings feel decisive, not floaty. */
+  var grav = player.vy < 0 ? GRAVITY : GRAVITY_FALL;
+  if (!player.onGround && Math.abs(player.vy) < 135) grav *= 0.66;
+  player.vy = Math.min(1320, player.vy + grav * dt);
   if (!player.onGround) player.coyote -= dt;
 
   /* horizontal move + collide */
@@ -1446,24 +1476,43 @@ function updatePlayer(dt) {
       }
     }
   });
-  if (player.onGround) player.coyote = 0.1;
+  if (player.onGround) player.coyote = 0.13;
   if (player.onGround && !wasGrounded && fallSpeed > 260) {
-    player.squash = 0.4;
+    player.squash = clampNum(0.2 + fallSpeed * 0.00028, 0.3, 0.52);
     sfx.land();
     spawnParticles(player.x + 21, player.y + player.h, 7, { colors: ["#ffffff", "#c98d54"], speedX: 150, speedY: 26, size: 5, life: 0.4 });
   }
   if (!player.standingOn && prevStanding && prevStanding.kind === "move") {
     /* walked off a moving platform: keep a little of its motion */
-    player.vx += prevStanding.dx * 22;
+    player.vx += clampNum((prevStanding.vxPlat || 0) * 0.35, -60, 60);
   }
 
-  /* walk cycle + footsteps */
-  if (player.onGround && Math.abs(player.vx) > 24) {
-    player.walkPhase += dt * Math.abs(player.vx) * 0.055;
+  /* Run cycle synced to actual speed (fixed stride length), with a
+     smoothed blend so limbs ease in/out instead of popping on/off. */
+  var speedRatio = clampNum(Math.abs(player.vx) / WALK_SPEED, 0, 1.15);
+  player.moveBlend = damp(player.moveBlend, player.onGround ? speedRatio : 0, 10, dt);
+  if (player.onGround && Math.abs(player.vx) > 10) {
+    player.walkPhase += dt * Math.abs(player.vx) * 0.04;
     stepTimer -= dt;
-    if (stepTimer <= 0) { stepTimer = 0.27; sfx.step(); }
+    if (stepTimer <= 0 && Math.abs(player.vx) > 90) {
+      stepTimer = clampNum(Math.PI / (Math.abs(player.vx) * 0.04), 0.18, 0.45);
+      sfx.step();
+    }
+    /* little dust puffs at full speed sell the pace */
+    dustTimer -= dt;
+    if (Math.abs(player.vx) > 255 && dustTimer <= 0) {
+      dustTimer = 0.1;
+      spawnParticles(player.x + 21 - player.facing * 16, player.y + player.h - 2, 1,
+        { colors: ["#ffffff", "#e8f6ff"], speedX: 36, speedY: 22, vx: -player.vx * 0.22, size: 5, life: 0.42, gravity: -30 });
+    }
   }
-  player.squash += (0 - player.squash) * Math.min(1, dt * 10);
+  player.squash = damp(player.squash, 0, 11, dt);
+  /* lean into the run + stretch/squash through the jump arc */
+  var leanTarget = clampNum(player.vx / WALK_SPEED, -1, 1) * 0.11 +
+    (!player.onGround ? clampNum(player.vy * 0.00004, -0.04, 0.06) * player.facing : 0);
+  player.lean = damp(player.lean, leanTarget, 9, dt);
+  player.airStretch = damp(player.airStretch,
+    player.onGround ? 0 : clampNum(player.vy * 0.00015, -0.13, 0.07), 12, dt);
   player.blink = (timeNow % 3.4) < 0.11 ? 1 : 0;
 
   /* stars */
@@ -1894,8 +1943,10 @@ function drawCharacter() {
   var cx = p.x + p.w / 2 - cameraX;
   var feetY = p.y + p.h;
   var dead = state === "dead";
-  var moving = Math.abs(p.vx) > 24 && p.onGround;
-  var bob = moving ? Math.abs(Math.sin(p.walkPhase)) * -4 : Math.sin(timeNow * 2.4) * 1.6;
+  var moving = p.moveBlend > 0.04 && p.onGround;
+  var bob = moving
+    ? Math.abs(Math.sin(p.walkPhase)) * -(2 + 4 * p.moveBlend)
+    : (p.onGround ? Math.sin(timeNow * 2.4) * 1.6 * (1 - p.moveBlend) : 0);
   var shouting = voice.analyser && voice.jumpReady;
 
   /* soft shadow */
@@ -1910,19 +1961,19 @@ function drawCharacter() {
   ctx.save();
   ctx.translate(cx, feetY + bob);
   if (dead) { ctx.translate(0, -30); ctx.rotate(p.rotation); ctx.translate(0, 30); }
-  else if (!p.onGround && state === "playing") ctx.rotate(Math.max(-0.16, Math.min(0.2, p.vy * 0.00022)) * p.facing);
-  var sq = p.squash;
+  else ctx.rotate(p.lean);
+  var sq = p.squash + p.airStretch;
   ctx.scale(1 + sq * 0.35, 1 - sq * 0.4);
-  var f = p.facing;
+  var f = p.faceBlend; /* continuous: face/cap turn smoothly, never flip */
 
   /* legs + red shoes */
-  var legSwing = moving ? Math.sin(p.walkPhase) * 13 : 0;
+  var legSwing = moving ? Math.sin(p.walkPhase) * (7 + 12 * p.moveBlend) : 0;
   var airPose = !p.onGround && !dead;
   ctx.lineCap = "round";
   [[-9, legSwing], [9, -legSwing]].forEach(function (leg, i) {
     var hipX = leg[0];
     var footX = airPose ? hipX + (i === 0 ? -7 : 11) * f : hipX + leg[1];
-    var footY = airPose ? -8 - (i === 0 ? 4 : 0) : -2 - Math.max(0, Math.cos(p.walkPhase + (i ? Math.PI : 0))) * (moving ? 6 : 0);
+    var footY = airPose ? -8 - (i === 0 ? 4 : 0) : -2 - Math.max(0, Math.cos(p.walkPhase + (i ? Math.PI : 0))) * (moving ? 3 + 6 * p.moveBlend : 0);
     ctx.strokeStyle = "#2456a6"; ctx.lineWidth = 10;
     ctx.beginPath(); ctx.moveTo(hipX, -22); ctx.lineTo(footX, footY - 4); ctx.stroke();
     /* shoe */
@@ -1933,7 +1984,7 @@ function drawCharacter() {
   });
 
   /* scarf tail (behind body, flutters opposite facing) */
-  var flutter = Math.sin(timeNow * 9) * 4 - Math.abs(p.vx) * 0.03;
+  var flutter = Math.sin(timeNow * (7 + Math.abs(p.vx) / WALK_SPEED * 7)) * 3.5 - Math.abs(p.vx) * 0.052;
   ctx.fillStyle = "#f5b301";
   ctx.beginPath();
   ctx.moveTo(-6 * f, -46);
@@ -1952,7 +2003,7 @@ function drawCharacter() {
   ctx.beginPath(); ctx.ellipse(3 * f, -32, 10, 12, 0, 0, Math.PI * 2); ctx.fill();
 
   /* arms */
-  var armSwing = moving ? Math.sin(p.walkPhase) * 9 : Math.sin(timeNow * 2.4) * 2;
+  var armSwing = (moving ? Math.sin(p.walkPhase) * (4 + 9 * p.moveBlend) : 0) + Math.sin(timeNow * 2.4) * 2 * (1 - p.moveBlend);
   [[-17, -armSwing], [17, armSwing]].forEach(function (arm, i) {
     var sx = arm[0];
     var hx = airPose ? sx + (i === 0 ? -9 : 9) : sx + arm[1] * 0.7;
@@ -2155,19 +2206,28 @@ var lastTs = 0;
 function frame(ts) {
   requestAnimationFrame(frame);
   if (!lastTs) lastTs = ts;
-  var dt = Math.min(0.033, (ts - lastTs) / 1000);
+  var dt = Math.min(0.05, (ts - lastTs) / 1000);
   lastTs = ts;
-  timeNow += dt;
 
   readVoiceLevel(dt);
 
-  if (state === "playing") {
-    updateTraps(dt);
-    if (state === "playing") updatePlayer(dt);
-  } else if (state === "dead") {
-    updateTraps(dt);
-    updateDead(dt);
+  if (state === "playing" || state === "dead") {
+    /* Fixed-size physics substeps (<=1/120s): identical movement and
+       collisions at any refresh rate, no tunnelling on slow frames. */
+    var steps = Math.max(1, Math.ceil(dt / (1 / 120)));
+    var h = dt / steps;
+    for (var si = 0; si < steps; si++) {
+      timeNow += h;
+      if (state === "playing") {
+        updateTraps(h);
+        if (state === "playing") updatePlayer(h);
+      } else if (state === "dead") {
+        updateTraps(h);
+        updateDead(h);
+      } else break;
+    }
   } else if (state === "won") {
+    timeNow += dt;
     player.walkPhase += dt * 10;
     player.squash = Math.sin(timeNow * 10) * 0.18;
     if (Math.random() < 0.25) {
@@ -2175,17 +2235,20 @@ function frame(ts) {
         colors: ["#ffd23f", "#2ee66b", "#ff4757", "#38b6ff"], speedX: 160, speedY: 60, vy: 30, size: 6, life: 1.1, shape: "rect"
       });
     }
-  } else if (state === "menu") {
+  } else if (state === "menu" || state === "paused") {
+    timeNow += dt;
     /* gentle idle behind the start panel */
     player.blink = (timeNow % 3.4) < 0.11 ? 1 : 0;
   }
   updateParticles(dt);
 
-  /* camera follows, looking a little ahead */
-  var targetCam = player.x + player.w / 2 - viewW * 0.38 + player.facing * 40;
+  /* camera follows smoothly (exponential damp), looking ahead by
+     velocity so the faster run never outruns the view */
+  var targetCam = player.x + player.w / 2 - viewW * 0.38 +
+    clampNum(player.vx * 0.24, -85, 85) + player.facing * 16;
   targetCam = Math.max(0, Math.min(Math.max(0, level.width - viewW), targetCam));
-  cameraX += (targetCam - cameraX) * Math.min(1, dt * 6);
-  if (Math.abs(targetCam - cameraX) < 0.4) cameraX = targetCam;
+  cameraX = damp(cameraX, targetCam, 5.2, dt);
+  if (Math.abs(targetCam - cameraX) < 0.25) cameraX = targetCam;
 
   render();
   updateMeter();
