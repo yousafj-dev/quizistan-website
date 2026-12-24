@@ -88,6 +88,20 @@
     overflow: hidden; text-overflow: ellipsis;
   }
   #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  #calToast {
+    position: absolute; left: 50%; top: 74px; transform: translateX(-50%) translateY(-8px);
+    z-index: 30; pointer-events: none; opacity: 0; transition: all .25s ease;
+    background: rgba(16,19,34,.82); border: 1.5px solid rgba(53,216,242,.65); color: #fff;
+    -webkit-backdrop-filter: blur(12px) saturate(1.4); backdrop-filter: blur(12px) saturate(1.4);
+    font-weight: 900; font-size: clamp(14px, 2.4vw, 18px); letter-spacing: .02em;
+    padding: 8px 18px; border-radius: 999px; white-space: nowrap; max-width: 94vw;
+    overflow: hidden; text-overflow: ellipsis; text-align: center;
+    box-shadow: 0 8px 24px rgba(0,0,0,.45);
+  }
+  #calToast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  @media (orientation: portrait) and (max-width: 640px) {
+    #calToast { top: 112px; white-space: normal; border-radius: 18px; line-height: 1.3; }
+  }
   #rotateHint {
     position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%);
     z-index: 4; display: none; pointer-events: none;
@@ -107,32 +121,6 @@
     display: flex; align-items: center; gap: 14px;
     padding: 9px 14px calc(9px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
   }
-  #voicePanel { flex: 1 1 auto; min-width: 0; }
-  #voiceHead { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
-  #voiceTitle { font-size: 12px; font-weight: 900; letter-spacing: .18em; color: #8fd8ff; display: inline-flex; gap: 6px; align-items: center; }
-  #voiceTitle svg { width: 15px; height: 15px; fill: currentColor; }
-  #voiceTitle .dot { width: 9px; height: 9px; border-radius: 50%; background: #5b6b82; display: inline-block; }
-  #voiceTitle.live .dot { background: #ff4757; animation: pulse 1.1s infinite; }
-  @keyframes pulse { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.45); opacity: .55; } }
-  #voiceStatus { font-size: 14px; font-weight: 800; color: #fff; }
-  #voiceStatus.walk { color: #2ee66b; } #voiceStatus.jump { color: #FFC857; }
-  #meterWrap { position: relative; margin-top: 6px; }
-  #meter { display: flex; gap: 3px; height: 18px; align-items: stretch; }
-  .meterMark {
-    position: absolute; top: -4px; bottom: -4px; width: 4px; margin-left: -2px;
-    border-radius: 3px; pointer-events: none; z-index: 2;
-    box-shadow: 0 0 0 1.5px rgba(4,20,48,.85), 0 0 7px rgba(0,0,0,.45);
-  }
-  #walkMark { background: #2ee66b; }
-  #jumpMark { background: #ff4757; }
-  .bar { flex: 1 1 0; border-radius: 4px; background: rgba(255,255,255,.14); transition: background .05s linear; }
-  .bar.on.g { background: #2ee66b; } .bar.on.y { background: #FFC857; } .bar.on.r { background: #ff4757; }
-  #meterLabels { display: flex; justify-content: space-between; gap: 8px; font-size: 11px; font-weight: 800; letter-spacing: .08em; color: #9db8d8; margin-top: 4px; text-transform: uppercase; }
-  #meterLabels span { flex: 1 1 0; white-space: nowrap; }
-  #meterLabels span:nth-child(2) { text-align: center; }
-  #meterLabels span:nth-child(3) { text-align: right; }
-  #micReadout { font-size: 11.5px; font-weight: 800; color: #cfe6ff; margin-top: 3px; letter-spacing: .02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  #micReadout b { color: #FFC857; }
   #moveBtns { display: flex; gap: 10px; align-items: center; flex: 0 0 auto; }
   #btnJumpWrap { display: flex; align-items: center; flex: 0 0 auto; }
   .touchBtn {
@@ -221,20 +209,17 @@
     #deathsPill { display: none; }
     .touchBtn { width: 52px; height: 52px; min-height: 52px; }
     #btnJump { min-width: 88px; font-size: 15px; }
-    #voiceStatus { font-size: 12.5px; }
     #controls { gap: 10px; padding-left: 10px; padding-right: 10px; }
     .iconBtn { width: 38px; height: 38px; min-height: 38px; }
   }
-  /* Portrait phones: compact start card, stacked voice meter + buttons */
+  /* Portrait phones: compact start card + buttons */
   @media (orientation: portrait) and (max-width: 640px) {
     #hud { flex-wrap: wrap; row-gap: 6px; }
     #progressWrap { order: 3; flex: 1 1 100%; max-width: none; margin: 0; }
     #toast { top: 112px; white-space: normal; text-align: center; font-size: 14.5px; border-radius: 18px; line-height: 1.3; }
     #controls { flex-wrap: wrap; row-gap: 8px; }
-    #voicePanel { flex: 1 1 100%; order: 1; }
     #moveBtns { order: 2; }
     #btnJumpWrap { order: 3; margin-left: auto; }
-    #meterLabels { font-size: 10px; letter-spacing: .02em; }
     .panel { padding: 16px 18px; border-radius: 24px; }
     .gameTitle { font-size: 42px; }
     .tagline { font-size: 16px; margin-top: 8px; }
@@ -541,20 +526,8 @@
     box-shadow:0 8px 24px rgba(0,0,0,.5),0 0 16px rgba(53,216,242,.3);}
   #rotateHint{background:rgba(16,19,34,.9);border:1px solid var(--line);}
 
-  /* Bottom controls: arrows left, voice centre, JUMP right (unchanged layout) */
+  /* Bottom controls: glass arrows left, JUMP right */
   #controls{background:linear-gradient(180deg,#171D35,#101322);border-top:1.5px solid var(--line);}
-  #voiceTitle{color:var(--cyan);}
-  #voiceTitle .dot{background:#5b6b82;}
-  #voiceTitle.live .dot{background:#FF5C7A;box-shadow:0 0 10px #FF5C7A;}
-  #voiceStatus{color:var(--ink);}
-  #voiceStatus.walk{color:var(--cyan);} #voiceStatus.jump{color:var(--gold);}
-  .bar{background:rgba(255,255,255,.12);}
-  .bar.on.g{background:var(--cyan);box-shadow:0 0 8px rgba(53,216,242,.8);}
-  .bar.on.y{background:var(--purple);box-shadow:0 0 8px rgba(124,77,255,.85);}
-  .bar.on.r{background:var(--gold);box-shadow:0 0 9px rgba(255,200,87,.9);}
-  #walkMark{background:var(--cyan);} #jumpMark{background:var(--gold);}
-  #meterLabels{color:var(--muted);}
-  #micReadout{color:var(--muted);} #micReadout b{color:var(--gold);}
   .touchBtn{border:2px solid rgba(53,216,242,.55);color:#fff;
     background:radial-gradient(circle at 32% 28%,#9A75FF,var(--purple) 55%,var(--purple-d));
     box-shadow:0 5px 0 #3D1E9E,0 10px 20px rgba(0,0,0,.5),0 0 16px rgba(124,77,255,.4);}
@@ -725,9 +698,9 @@
   body.reducedMotion .homePanel,body.reducedMotion .rise,body.reducedMotion .heroChar svg,
   body.reducedMotion .charShadow,body.reducedMotion .waveArm,body.reducedMotion #startOverlay::before,
   body.reducedMotion #startOverlay::after,body.reducedMotion .bigBtn::after,
-  body.reducedMotion .winStars .on,body.reducedMotion #voiceTitle.live .dot{animation:none;}
+  body.reducedMotion .winStars .on{animation:none;}
   @media (prefers-reduced-motion: reduce){
-    .winStars .on,#voiceTitle.live .dot{animation:none;}
+    .winStars .on{animation:none;}
   }
   @media (orientation: portrait) and (max-width: 640px){
     .voiceStrip span{font-size:11.5px;padding:7px 2px;} .voiceStrip b{font-size:13.5px;}
@@ -1033,9 +1006,9 @@
 
   /* ============================================================
      GLASS CONTROLS + PLAY-ONLY HOME
-     Bottom bar floats over the game like glass: the world stays
-     visible underneath. The voice meter only opens while the mic
-     is actually live in-game; touch buttons stay as glass.
+     Glass buttons float over the game: the world stays visible
+     underneath. There is no voice bar — voice play shows only a
+     brief calibration toast, then just the glass buttons.
      Home is just one big PLAY button on the neon backdrop.
      ============================================================ */
   #controls{
@@ -1049,22 +1022,6 @@
   @keyframes controlsIn{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:none;}}
   #moveBtns,#btnJumpWrap{pointer-events:none;}
   .touchBtn{pointer-events:auto;}
-  #voicePanel{
-    display:none;pointer-events:none;
-    max-width:660px;margin:0 auto;
-    background:linear-gradient(165deg,rgba(53,216,242,.14),rgba(16,19,34,.38) 55%,rgba(124,77,255,.16));
-    border:1px solid rgba(53,216,242,.42);border-radius:20px;
-    padding:9px 16px 8px;
-    -webkit-backdrop-filter:blur(14px) saturate(1.5);
-    backdrop-filter:blur(14px) saturate(1.5);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 14px 34px rgba(0,0,0,.38);
-    text-shadow:0 1px 6px rgba(0,0,0,.65);
-  }
-  #controls.voiceOn #voicePanel{display:block;animation:voiceGlassIn .34s cubic-bezier(.2,1.3,.35,1) backwards;}
-  @keyframes voiceGlassIn{from{opacity:0;transform:translateY(16px) scale(.97);}to{opacity:1;transform:none;}}
-  .bar{background:rgba(255,255,255,.20);}
-  #meterLabels{color:rgba(220,238,255,.92);}
-  #micReadout{color:rgba(233,244,255,.95);}
   .touchBtn{
     background:radial-gradient(circle at 32% 28%,rgba(183,156,255,.55),rgba(124,77,255,.42) 58%,rgba(94,53,214,.40));
     border:1.5px solid rgba(160,235,255,.55);
@@ -1091,23 +1048,15 @@
   #controls.voiceOn .touchBtn.pressed,#controls.voiceOn .touchBtn:active{opacity:1;}
   @media (orientation: portrait) and (max-width: 640px){
     #controls{flex-wrap:wrap;row-gap:9px;padding-left:10px;padding-right:10px;}
-    #voicePanel{order:-1;flex:1 1 100%;max-width:none;padding:8px 13px 7px;}
     #moveBtns{order:1;} #btnJumpWrap{order:2;margin-left:auto;}
     #rotateHint{bottom:104px;}
   }
   @media (max-height: 500px){
-    #voicePanel{padding:7px 14px 6px;border-radius:17px;}
-    #meter{height:14px;}
-    #meterLabels{font-size:10px;margin-top:3px;}
-    #micReadout{font-size:10.5px;margin-top:2px;}
-    #voiceStatus{font-size:13px;}
   }
   @media (prefers-reduced-motion: reduce){
     #controls.inGame{animation:none;}
-    #controls.voiceOn #voicePanel{animation:none;}
   }
   body.reducedMotion #controls.inGame{animation:none;}
-  body.reducedMotion #controls.voiceOn #voicePanel{animation:none;}
 
   /* Play-only home */
   .homeOnly{
@@ -1200,6 +1149,7 @@
     </div>
 
     <div id="toast"></div>
+    <div id="calToast" aria-live="polite"></div>
     <div id="caption">Oops! Again?</div>
     <div id="rotateHint">Tip: turn your phone sideways for the full view</div>
 
@@ -1247,7 +1197,7 @@
         </div>
         <ul class="ruleList">
           <li><b>First, stay quiet for 2 seconds</b> — the game measures your room noise so fans and TV can't move him.</li>
-          <li><b>Watch the meter:</b> Quiet = stopped, Walking = speaking, Jump = shouting. Cross the cyan line to walk, the gold line to jump.</li>
+          <li><b>Your voice:</b> Quiet = stopped, speaking clearly = walking, shouting = jump.</li>
           <li><b>No mic?</b> Hold ◀ ▶ on the left to walk, tap JUMP on the right. Keyboard: arrow keys + Space.</li>
           <li><b>15 levels:</b> Basic (1–5), Medium (6–10) and Hard (11–15). Works online and offline — progress saves on this device either way.</li>
           <li><b>Every level lies.</b> Fake floors, pop-up spikes, falling blocks and a door with legs. Getting tricked restarts the level instantly.</li>
@@ -1373,27 +1323,11 @@
     </div>
 
     <!-- Glass controls floating over the game: arrows left, JUMP right.
-         The voice meter only opens while the mic is live in-game. -->
+         No voice bar in any mode — voice play uses the same buttons. -->
     <div id="controls">
       <div id="moveBtns">
       <button class="touchBtn" id="btnLeft" aria-label="Walk left (hold)">◀</button>
       <button class="touchBtn" id="btnRight" aria-label="Walk right (hold)">▶</button>
-    </div>
-    <div id="voicePanel">
-      <div id="voiceHead">
-        <span id="voiceTitle"><span class="dot"></span>
-          <svg viewBox="0 0 24 24"><path d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-5a3.5 3.5 0 1 0-7 0v5A3.5 3.5 0 0 0 12 15zm6-3.5a6 6 0 0 1-12 0H4a8 8 0 0 0 7 7.9V22h2v-2.6A8 8 0 0 0 20 11.5h-2z"/></svg>
-          VOICE CONTROL
-        </span>
-        <span id="voiceStatus">Speak to walk · Shout to jump</span>
-      </div>
-      <div id="meterWrap">
-        <div id="meter" aria-hidden="true"></div>
-        <div class="meterMark" id="walkMark" title="Walk threshold — speak louder than the cyan line to walk"></div>
-        <div class="meterMark" id="jumpMark" title="Jump threshold — shout louder than the gold line to jump"></div>
-      </div>
-      <div id="meterLabels"><span>Quiet · Stop</span><span>Walking · Speak</span><span>Jump · Shout!</span></div>
-      <div id="micReadout">Mic off · Walk needs <b>11%</b> · Jump needs <b>32%</b></div>
     </div>
     <div id="btnJumpWrap">
       <button class="touchBtn" id="btnJump" aria-label="Jump">JUMP</button>
@@ -1967,13 +1901,11 @@ function enableMic() {
           finishCalibration();
           resetVoiceMotion();
           voice.level = 0;
-          document.getElementById("voiceTitle").classList.remove("live");
           document.getElementById("menuMicBtn").textContent = "Enable Microphone";
           syncMicStatus();
         }
       });
     });
-    document.getElementById("voiceTitle").classList.add("live");
     syncMicStatus();
     return calibrateNoise().then(function () {
       syncMicStatus();
@@ -2003,8 +1935,8 @@ function calibrateNoise() {
   var mbt = document.getElementById("micBtnText");
   if (mbt) mbt.textContent = msg;
   document.getElementById("menuMicBtn").textContent = msg;
-  var vs = document.getElementById("voiceStatus");
-  if (vs) { vs.textContent = msg; vs.className = ""; }
+  var ct = document.getElementById("calToast");
+  if (ct) { ct.textContent = msg; ct.classList.add("show"); }
   lastZone = "calibrating";
   return new Promise(function (resolve) {
     voice.calResolve = resolve;
@@ -2024,6 +1956,8 @@ function finishCalibration() {
     voice.noiseFloor = 0;
   }
   voice.calibrating = false;
+  var ct = document.getElementById("calToast");
+  if (ct) ct.classList.remove("show");
   voice.calSamples = [];
   voice.samples = [];
   voice.level = 0;
@@ -2151,16 +2085,16 @@ function voiceThresholds() {
 /* ---------------- HUD / overlays ---------------- */
 var el = {};
 ["levelNum","levelName","progressFill","progressPct","starCount","deathCount","caption","toast",
- "voiceStatus","startOverlay","winOverlay","menuOverlay","levelOverlay","howOverlay","settingsOverlay",
+ "startOverlay","winOverlay","menuOverlay","levelOverlay","howOverlay","settingsOverlay",
  "winTitle","winStats","winStars","nextBtn","levelSelectGrid","levelSelectStars","pauseSub",
  "micError","micBtn","micBtnText","pauseCoins","pausePlayerName","settingsCoins",
  "settingsMicStatus","winCoins","nameOverlay"].forEach(function (id) { el[id] = document.getElementById(id); });
 var ALL_OVERLAYS = ["startOverlay","winOverlay","menuOverlay","levelOverlay","howOverlay","settingsOverlay","nameOverlay"];
 function hideAllOverlays() { ALL_OVERLAYS.forEach(function (id) { if (el[id]) el[id].classList.add("hidden"); }); }
 function showOverlay(id) { hideAllOverlays(); if (el[id]) el[id].classList.remove("hidden"); }
-/* Glass controls: touch buttons float over the game while playing;
-   the voice meter bar only opens when the mic is actually live
-   in-game (voice play). Touch/keys play or mic off = no voice bar. */
+/* Glass controls: touch buttons float over the game while playing.
+   No voice bar ever; voiceOn only softens the buttons while the
+   mic is live in-game. */
 var controlsEl = document.getElementById("controls");
 function syncControls() {
   if (!controlsEl) return;
@@ -2178,17 +2112,6 @@ function syncMicStatus() {
   var mmb = document.getElementById("menuMicBtn");
   if (mmb && !voice.calibrating) mmb.textContent = on ? "Microphone On ✓" : "Enable Microphone";
 }
-
-var meterBars = [];
-(function buildMeter() {
-  var meter = document.getElementById("meter");
-  for (var i = 0; i < 18; i++) {
-    var b = document.createElement("div");
-    b.className = "bar " + (i < 9 ? "g" : i < 14 ? "y" : "r");
-    meter.appendChild(b);
-    meterBars.push(b);
-  }
-})();
 
 function updateHud() {
   el.levelNum.textContent = "LEVEL " + (levelIndex + 1);
@@ -3240,30 +3163,14 @@ function render() {
   drawParticles();
 }
 
-/* ---------------- Voice meter UI ---------------- */
+/* ---------------- Voice UI (no bar) ----------------
+   Voice control itself is unchanged; the only voice UI during play
+   is a brief centered "Stay quiet…" toast while calibrating. */
 var lastZone = "";
-function meterFrac(value, th) {
-  /* perceptual scale so quiet speech still moves the bars */
-  return Math.min(1, Math.sqrt(Math.max(0, value) / (th.jump * 1.9)));
-}
-function updateMeter() {
+function updateVoiceUi() {
   syncControls();
-  var th = voiceThresholds();
-  var vol = voice.level;
-  var frac = meterFrac(vol, th);
-  var lit = Math.round(frac * meterBars.length);
-  for (var i = 0; i < meterBars.length; i++) {
-    var on = i < lit;
-    if (meterBars[i].classList.contains("on") !== on) meterBars[i].classList.toggle("on", on);
-  }
-  /* green line = walk threshold, red line = jump threshold */
-  var walkMark = document.getElementById("walkMark");
-  var jumpMark = document.getElementById("jumpMark");
-  if (walkMark) walkMark.style.left = (meterFrac(th.walk, th) * 100).toFixed(1) + "%";
-  if (jumpMark) jumpMark.style.left = (meterFrac(th.jump, th) * 100).toFixed(1) + "%";
-  var zone, text;
-  if (!voice.analyser) { zone = "off"; text = "Mic Off · Speak to walk · Shout to jump"; }
-  else if (voice.calibrating) {
+  var zone, text = "";
+  if (voice.calibrating) {
     var remain = Math.max(1, Math.ceil((CAL_MS - (performance.now() - voice.calStartedAt)) / 1000));
     var tooLoud = performance.now() < voice.calRestartMsgUntil;
     zone = "cal" + remain + (tooLoud ? "r" : "");
@@ -3271,30 +3178,22 @@ function updateMeter() {
       ? "🔊 Too loud — stay quiet, measuring again… " + remain
       : "🤫 Stay quiet… measuring room noise " + remain;
   }
-  else if (voice.jumpReady) { zone = "jump"; text = "Jump! — shouting"; }
-  else if (voice.walking) { zone = "walk"; text = "Walking — speaking…"; }
-  else { zone = "quiet"; text = "Quiet — stopped"; }
+  else if (!voice.analyser) zone = "off";
+  else if (voice.jumpReady) zone = "jump";
+  else if (voice.walking) zone = "walk";
+  else zone = "quiet";
   if (zone !== lastZone) {
     lastZone = zone;
     syncMicStatus();
-    el.voiceStatus.textContent = text;
-    el.voiceStatus.className = zone === "walk" ? "walk" : zone === "jump" ? "jump" : "";
+    var ct = document.getElementById("calToast");
     if (voice.calibrating) {
+      if (ct) { ct.textContent = text; ct.classList.add("show"); }
       if (el.micBtnText) el.micBtnText.textContent = text;
       var mmb = document.getElementById("menuMicBtn");
       if (mmb) mmb.textContent = text;
+    } else if (ct) {
+      ct.classList.remove("show");
     }
-  }
-  /* Live readout: current mic level vs the level needed to walk/jump,
-     so it is obvious why he is (or is not) moving. */
-  var readout = document.getElementById("micReadout");
-  if (readout) {
-    var pct = function (v) { return Math.round(v * 100) + "%"; };
-    var html = (voice.analyser ? "Mic <b>" + pct(vol) + "</b>" : "Mic off") +
-      " · Walk needs <b>" + pct(th.walk) + "</b>" +
-      " · Jump needs <b>" + pct(th.jump) + "</b>" +
-      (voice.analyser && performance.now() < voice.duckUntil ? " · game sound…" : "");
-    if (readout._html !== html) { readout._html = html; readout.innerHTML = html; }
   }
 }
 
@@ -3348,7 +3247,7 @@ function frame(ts) {
   if (Math.abs(targetCam - cameraX) < 0.25) cameraX = targetCam;
 
   render();
-  updateMeter();
+  updateVoiceUi();
 }
 
 /* ---------------- Input wiring ---------------- */
@@ -3815,7 +3714,7 @@ window.__trapLevel = {
   get online() { return navigator.onLine !== false; },
   get coins() { return coins; },
   get playerName() { return playerName; },
-  get voiceBarVisible() { return !!controlsEl && controlsEl.classList.contains("voiceOn"); },
+  get voiceBarVisible() { return false; }, /* voice bar removed — never shows */
   get controlsVisible() { return !!controlsEl && controlsEl.classList.contains("inGame"); }
 };
 </script>
