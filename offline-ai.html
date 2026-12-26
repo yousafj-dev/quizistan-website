@@ -1,0 +1,1158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>Offline AI — App Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Manrope",system-ui,sans-serif;color:#eef2f0;background:#06080b;
+    min-height:100dvh;overflow-x:hidden;
+    background-image:
+      radial-gradient(900px 520px at 82% -10%, rgba(45,212,167,.13), transparent 60%),
+      radial-gradient(700px 500px at -10% 110%, rgba(245,185,66,.07), transparent 60%);
+  }
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;
+    background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+    background-size:56px 56px;
+    -webkit-mask-image:radial-gradient(80% 70% at 50% 40%,#000 30%,transparent 100%);
+            mask-image:radial-gradient(80% 70% at 50% 40%,#000 30%,transparent 100%);}
+  button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit;min-height:36px}
+  input,textarea{font-family:inherit}
+  ::selection{background:rgba(45,212,167,.35)}
+
+  .stage{position:relative;max-width:1180px;margin:0 auto;min-height:100dvh;
+    display:grid;grid-template-columns:1fr auto;align-items:center;gap:56px;padding:36px 40px}
+
+  /* ---------- side panel (desktop) ---------- */
+  .panel{max-width:560px}
+  .brand{display:flex;align-items:center;gap:12px;margin-bottom:34px}
+  .brand .mark{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;
+    background:linear-gradient(145deg,#2dd4a7,#0e9f7a);box-shadow:0 10px 28px rgba(45,212,167,.35)}
+  .brand b{font-family:"Sora";font-size:17px;letter-spacing:.2px}
+  .brand span{display:block;font-size:12px;color:#8b968f;font-weight:600}
+  .panel h1{font-family:"Sora";font-size:clamp(38px,4.6vw,58px);line-height:1.04;margin:0 0 18px;font-weight:800;letter-spacing:-.5px}
+  .panel h1 em{font-style:normal;color:#2dd4a7}
+  .panel .lede{font-size:17px;line-height:1.65;color:#a9b4ad;margin:0 0 28px;max-width:480px}
+  .feat{display:flex;flex-direction:column;gap:6px;margin-bottom:30px}
+  .feat button{display:flex;align-items:center;gap:14px;text-align:left;padding:13px 16px;border-radius:16px;
+    border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.025);transition:.25s;width:100%}
+  .feat button:hover,.feat button.on{border-color:rgba(45,212,167,.45);background:rgba(45,212,167,.07);transform:translateX(4px)}
+  .feat .ic{width:38px;height:38px;flex:0 0 38px;border-radius:11px;display:grid;place-items:center;background:rgba(45,212,167,.12);color:#2dd4a7}
+  .feat b{font-size:15px;display:block}
+  .feat small{color:#8b968f;font-size:13px;font-weight:600}
+  .feat .go{margin-left:auto;color:#5d6a62}
+  .specs{display:flex;flex-wrap:wrap;gap:8px}
+  .specs span{font-family:"JetBrains Mono";font-size:11.5px;padding:7px 12px;border-radius:999px;
+    border:1px solid rgba(255,255,255,.1);color:#c7d2ca;background:rgba(255,255,255,.03)}
+  .panel .note{margin-top:22px;font-size:12.5px;color:#68756c;font-weight:600}
+
+  /* ---------- phone ---------- */
+  .phone-wrap{display:flex;justify-content:center}
+  .phone{
+    --bg:#0a0e12;--bg2:#10161d;--card:#141c24;--card2:#18222c;--line:rgba(255,255,255,.08);
+    --txt:#eef3f0;--mut:#93a29a;--acc:#2dd4a7;--acc-d:#0b3d2f;--amber:#f5b942;--danger:#ff7a7a;
+    --bubble:#1a2b26;
+    width:392px;height:min(820px,94dvh);border-radius:46px;position:relative;overflow:hidden;
+    background:var(--bg);color:var(--txt);display:flex;flex-direction:column;
+    border:1px solid rgba(255,255,255,.14);
+    box-shadow:0 0 0 10px #14181d,0 0 0 12px rgba(255,255,255,.09),0 50px 110px rgba(0,0,0,.75),0 0 90px rgba(45,212,167,.12);
+    transition:background .4s,color .4s;
+  }
+  .phone.light{
+    --bg:#f4f6f4;--bg2:#ffffff;--card:#ffffff;--card2:#eef3f0;--line:rgba(10,30,22,.1);
+    --txt:#12201a;--mut:#5f7167;--acc:#0a9d74;--acc-d:#d8f3e9;--bubble:#dff3ea;
+  }
+  .notch{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:104px;height:26px;border-radius:999px;background:#000;z-index:30}
+  .statusbar{display:flex;justify-content:space-between;align-items:center;padding:14px 26px 4px;font-size:13px;font-weight:800;flex:0 0 auto}
+  .statusbar .sicons{display:flex;gap:6px;align-items:center;color:var(--txt)}
+  .appbar{display:flex;align-items:center;gap:11px;padding:10px 18px 8px;flex:0 0 auto}
+  .appbar .mark{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;flex:0 0 40px;
+    background:linear-gradient(145deg,#2dd4a7,#0e9f7a);box-shadow:0 8px 22px rgba(45,212,167,.35)}
+  .appbar h2{font-family:"Sora";font-size:18px;margin:0;line-height:1.1}
+  .appbar p{margin:2px 0 0;font-size:11.5px;color:var(--mut);font-weight:700}
+  .offline-pill{margin-left:auto;display:flex;align-items:center;gap:7px;font-size:11.5px;font-weight:800;
+    padding:8px 12px;border-radius:999px;background:var(--acc-d);color:var(--acc);border:1px solid rgba(45,212,167,.35)}
+  .offline-pill i{width:8px;height:8px;border-radius:50%;background:var(--acc);animation:pulse 1.8s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(45,212,167,.55)}70%{box-shadow:0 0 0 8px rgba(45,212,167,0)}100%{box-shadow:0 0 0 0 rgba(45,212,167,0)}}
+  .banner{margin:4px 16px 0;padding:10px 14px;border-radius:14px;flex:0 0 auto;
+    background:linear-gradient(90deg,rgba(45,212,167,.16),rgba(245,185,66,.12));
+    border:1px solid rgba(45,212,167,.28);font-size:12.5px;font-weight:800;display:flex;align-items:center;gap:9px}
+  .banner svg{color:var(--acc);flex:0 0 auto}
+
+  .screens{flex:1;min-height:0;position:relative;overflow:hidden}
+  .screen{position:absolute;inset:0;display:none;flex-direction:column}
+  .screen.on{display:flex;animation:screenIn .34s ease both}
+  @keyframes screenIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .scroll{flex:1;min-height:0;overflow-y:auto;padding:16px 16px 20px;scrollbar-width:none}
+  .scroll::-webkit-scrollbar{display:none}
+  .screen h3{font-family:"Sora";font-size:21px;margin:2px 0 4px}
+  .screen .sub{color:var(--mut);font-size:13px;font-weight:600;margin:0 0 16px;line-height:1.5}
+
+  /* chat */
+  .chat-top{display:flex;align-items:center;gap:8px;padding:12px 16px 4px;flex:0 0 auto;flex-wrap:wrap}
+  .model-chip{display:flex;align-items:center;gap:7px;padding:8px 11px;border-radius:999px;font-size:12px;font-weight:800;white-space:nowrap;
+    background:var(--card);border:1px solid var(--line);transition:.2s}
+  .model-chip:hover{border-color:rgba(45,212,167,.5)}
+  .model-chip .dot{width:8px;height:8px;border-radius:50%;background:var(--acc)}
+  .model-chip.none .dot{background:var(--amber)}
+  .langseg{margin-left:auto;display:flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px}
+  .langseg button{padding:6px 8px;border-radius:999px;font-size:11px;font-weight:800;color:var(--mut);min-height:30px;transition:.2s;white-space:nowrap}
+  .langseg button.on{background:var(--acc);color:#04241a}
+  .msgs{flex:1;min-height:0;overflow-y:auto;padding:14px 16px 8px;display:flex;flex-direction:column;gap:12px;scrollbar-width:none}
+  .msg,.typing{flex:0 0 auto}
+  .msgs::-webkit-scrollbar{display:none}
+  .msg{max-width:86%;padding:12px 15px;border-radius:20px;font-size:14.5px;line-height:1.6;animation:rise .35s ease both;word-wrap:break-word}
+  @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .msg.me{align-self:flex-end;background:linear-gradient(145deg,#2dd4a7,#12a37d);color:#03231a;font-weight:600;border-bottom-right-radius:6px}
+  .msg.ai{align-self:flex-start;background:var(--bubble);border:1px solid var(--line);border-bottom-left-radius:6px}
+  .msg.ai .who{font-size:10.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--acc);margin-bottom:5px;display:flex;gap:6px;align-items:center}
+  .msg .acts{display:flex;gap:4px;margin-top:9px}
+  .msg .acts button{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:800;color:var(--mut);
+    padding:5px 9px;border-radius:8px;background:rgba(127,150,140,.12);min-height:28px;transition:.2s}
+  .msg .acts button:hover{color:var(--acc)}
+  .msg[dir="rtl"]{text-align:right}
+  .typing{align-self:flex-start;background:var(--bubble);border:1px solid var(--line);border-radius:20px;border-bottom-left-radius:6px;
+    padding:15px 17px;display:flex;gap:5px;animation:rise .3s ease both}
+  .typing i{width:7px;height:7px;border-radius:50%;background:var(--acc);animation:tp 1s infinite}
+  .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+  @keyframes tp{0%,60%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-5px);opacity:1}}
+  .cursor{display:inline-block;width:8px;height:15px;background:var(--acc);vertical-align:-2px;margin-left:2px;animation:blink .7s infinite;border-radius:2px}
+  @keyframes blink{50%{opacity:0}}
+  .quick{display:flex;flex-wrap:wrap;gap:7px;padding:8px 16px 4px;flex:0 0 auto}
+  .quick button{font-size:12px;font-weight:700;padding:8px 12px;border-radius:999px;background:var(--card);
+    border:1px solid var(--line);color:var(--txt);transition:.2s;min-height:34px}
+  .quick button:hover{border-color:rgba(45,212,167,.55);color:var(--acc);transform:translateY(-1px)}
+  .composer{display:flex;align-items:flex-end;gap:8px;padding:10px 14px 12px;flex:0 0 auto}
+  .composer .box{flex:1;display:flex;align-items:center;gap:4px;background:var(--card);border:1px solid var(--line);
+    border-radius:24px;padding:5px 6px 5px 8px;transition:.2s}
+  .composer .box:focus-within{border-color:rgba(45,212,167,.6);box-shadow:0 0 0 3px rgba(45,212,167,.15)}
+  .composer input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--txt);font-size:14.5px;padding:9px 6px}
+  .composer input::placeholder{color:var(--mut)}
+  .iconbtn{width:38px;height:38px;flex:0 0 38px;border-radius:50%;display:grid;place-items:center;color:var(--mut);transition:.2s}
+  .iconbtn:hover{color:var(--acc);background:rgba(45,212,167,.1)}
+  .iconbtn.rec{color:#fff;background:#e5484d;animation:pulse 1.2s infinite}
+  .sendbtn{width:44px;height:44px;flex:0 0 44px;border-radius:50%;display:grid;place-items:center;color:#03231a;
+    background:linear-gradient(145deg,#2dd4a7,#12a37d);box-shadow:0 8px 20px rgba(45,212,167,.4);transition:.2s}
+  .sendbtn:hover{transform:scale(1.06)} .sendbtn:active{transform:scale(.94)}
+  .sendbtn:disabled{opacity:.45;box-shadow:none;transform:none}
+
+  /* models */
+  .device{background:linear-gradient(140deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:16px}
+  .device .row{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700}
+  .device .row b{font-size:14px}
+  .device .row span{margin-left:auto;color:var(--mut);font-family:"JetBrains Mono";font-size:11.5px}
+  .bar{height:8px;border-radius:99px;background:rgba(127,150,140,.18);overflow:hidden;margin:12px 0 8px}
+  .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#2dd4a7,#f5b942);transition:width .6s ease}
+  .device small{color:var(--mut);font-weight:600;font-size:12px}
+  .device .unload{margin-top:12px;width:100%;padding:10px;border-radius:13px;font-weight:800;font-size:13px;
+    border:1px solid rgba(255,122,122,.4);color:var(--danger);transition:.2s}
+  .device .unload:hover{background:rgba(255,122,122,.1)}
+  .mcard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:12px;transition:.25s;animation:rise .4s ease both}
+  .mcard.active{border-color:rgba(45,212,167,.6);box-shadow:0 0 0 1px rgba(45,212,167,.4),0 12px 30px rgba(45,212,167,.08)}
+  .mcard .top{display:flex;align-items:flex-start;gap:11px}
+  .mcard .avatar{width:44px;height:44px;flex:0 0 44px;border-radius:14px;display:grid;place-items:center;font-family:"Sora";font-weight:800;font-size:16px;color:#04241a}
+  .mcard h4{margin:0;font-size:15.5px;font-family:"Sora"}
+  .mcard .desc{color:var(--mut);font-size:12.5px;font-weight:600;margin:3px 0 0;line-height:1.45}
+  .badge{margin-left:auto;flex:0 0 auto;font-size:10px;font-weight:800;letter-spacing:.4px;padding:5px 9px;border-radius:999px;text-transform:uppercase}
+  .badge.best{background:rgba(245,185,66,.16);color:var(--amber);border:1px solid rgba(245,185,66,.45)}
+  .badge.fast{background:rgba(45,212,167,.14);color:var(--acc);border:1px solid rgba(45,212,167,.4)}
+  .badge.on{background:var(--acc);color:#04241a}
+  .mmeta{display:flex;flex-wrap:wrap;gap:6px;margin:13px 0}
+  .mmeta span{font-family:"JetBrains Mono";font-size:10.5px;padding:5px 9px;border-radius:8px;background:rgba(127,150,140,.12);color:var(--mut)}
+  .mfoot{display:flex;align-items:center;gap:10px}
+  .dlbtn{flex:1;padding:12px;border-radius:14px;font-weight:800;font-size:13.5px;background:linear-gradient(145deg,#2dd4a7,#12a37d);color:#03231a;transition:.2s}
+  .dlbtn:hover{filter:brightness(1.07)}
+  .dlbtn.ghost{background:none;border:1px solid rgba(45,212,167,.55);color:var(--acc)}
+  .dlbtn:disabled{opacity:.55}
+  .prog{flex:1}
+  .prog .bar{margin:0 0 6px}
+  .prog small{font-family:"JetBrains Mono";font-size:11px;color:var(--mut)}
+  .cancel{font-size:12px;font-weight:800;color:var(--danger);padding:8px}
+  .importbtn{width:100%;padding:17px;border-radius:20px;border:1.5px dashed rgba(45,212,167,.45);color:var(--acc);
+    font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;gap:9px;transition:.2s;background:rgba(45,212,167,.04)}
+  .importbtn:hover{background:rgba(45,212,167,.1)}
+
+  /* image */
+  .canvas-wrap{border-radius:22px;overflow:hidden;border:1px solid var(--line);background:var(--card);position:relative;aspect-ratio:1/1}
+  .canvas-wrap canvas{width:100%;height:100%;display:block}
+  .canvas-empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+    color:var(--mut);font-weight:700;font-size:13.5px;text-align:center;padding:24px;
+    background:radial-gradient(320px 220px at 50% 30%,rgba(45,212,167,.14),transparent 70%)}
+  .gen-overlay{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+    background:rgba(6,12,10,.72);backdrop-filter:blur(3px);color:#dff5ec;font-weight:800;font-size:13.5px;text-align:center;padding:20px}
+  .gen-overlay.on{display:flex}
+  .orb{width:64px;height:64px;border-radius:50%;position:relative;
+    background:conic-gradient(from 0deg,#2dd4a7,#f5b942,#2dd4a7);animation:spin 1.1s linear infinite}
+  .orb::after{content:"";position:absolute;inset:5px;border-radius:50%;background:#0a1210}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .gen-overlay .bar{width:72%;margin:0}
+  .gen-overlay small{font-family:"JetBrains Mono";font-size:11px;color:#9fd8c4;font-weight:400}
+  .caption{font-size:12.5px;color:var(--mut);font-weight:600;margin:10px 2px 0;line-height:1.5}
+  .field{margin-top:16px}
+  .field label{font-size:12px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--mut);display:block;margin-bottom:8px}
+  .field textarea,.field input[type=text]{width:100%;background:var(--card);border:1px solid var(--line);border-radius:16px;
+    color:var(--txt);padding:13px 15px;font-size:14.5px;outline:0;resize:none;transition:.2s}
+  .field textarea:focus,.field input[type=text]:focus{border-color:rgba(45,212,167,.6);box-shadow:0 0 0 3px rgba(45,212,167,.14)}
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chips button{font-size:12.5px;font-weight:800;padding:9px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--mut);transition:.2s}
+  .chips button.on{background:var(--acc);color:#04241a;border-color:var(--acc)}
+  .bigbtn{width:100%;margin-top:18px;padding:15px;border-radius:17px;font-family:"Sora";font-weight:700;font-size:15px;
+    background:linear-gradient(145deg,#2dd4a7,#12a37d);color:#03231a;box-shadow:0 12px 28px rgba(45,212,167,.3);transition:.2s;
+    display:flex;align-items:center;justify-content:center;gap:9px}
+  .bigbtn:hover{filter:brightness(1.07)} .bigbtn:active{transform:scale(.985)}
+  .bigbtn:disabled{opacity:.55;box-shadow:none}
+  .imgacts{display:none;gap:9px;margin-top:11px}
+  .imgacts.on{display:flex}
+  .imgacts button{flex:1;padding:12px;border-radius:14px;font-weight:800;font-size:13px;background:var(--card);
+    border:1px solid var(--line);display:flex;align-items:center;justify-content:center;gap:7px;transition:.2s}
+  .imgacts button:hover{border-color:rgba(45,212,167,.55);color:var(--acc)}
+  .history{display:none;gap:8px;margin-top:16px}
+  .history.on{display:flex}
+  .history img{width:56px;height:56px;border-radius:13px;object-fit:cover;border:2px solid transparent;cursor:pointer;transition:.2s}
+  .history img:hover{border-color:var(--acc);transform:translateY(-2px)}
+
+  /* files */
+  .drop{width:100%;padding:26px 18px;border-radius:22px;border:1.5px dashed rgba(45,212,167,.45);
+    background:rgba(45,212,167,.04);display:flex;flex-direction:column;align-items:center;gap:8px;transition:.2s;color:var(--txt)}
+  .drop:hover{background:rgba(45,212,167,.1)}
+  .drop b{font-size:15px}.drop small{color:var(--mut);font-weight:600;font-size:12.5px}
+  .drop .ic{width:52px;height:52px;border-radius:17px;display:grid;place-items:center;background:rgba(45,212,167,.14);color:var(--acc)}
+  .sect{font-size:12px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--mut);margin:22px 2px 10px}
+  .file{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);
+    border-radius:17px;padding:13px 15px;margin-bottom:9px;transition:.2s}
+  .file:hover{border-color:rgba(45,212,167,.5);transform:translateX(3px)}
+  .file .fic{width:42px;height:42px;flex:0 0 42px;border-radius:12px;display:grid;place-items:center;font-family:"JetBrains Mono";font-size:10px;font-weight:600}
+  .file b{font-size:14px;display:block}
+  .file small{color:var(--mut);font-weight:600;font-size:12px}
+  .file .go{margin-left:auto;color:var(--mut)}
+  .summary{display:none;background:var(--card);border:1px solid rgba(45,212,167,.4);border-radius:20px;padding:17px;margin-top:18px;animation:rise .4s ease both}
+  .summary.on{display:block}
+  .summary h4{margin:0 0 4px;font-family:"Sora";font-size:15px;display:flex;align-items:center;gap:8px}
+  .summary h4 svg{color:var(--acc)}
+  .summary .meta{font-family:"JetBrains Mono";font-size:11px;color:var(--mut);margin-bottom:11px}
+  .summary p{font-size:13.5px;line-height:1.65;margin:0 0 12px}
+  .summary ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+  .summary li{font-size:13px;line-height:1.55;padding-left:22px;position:relative;font-weight:600}
+  .summary li::before{content:"";position:absolute;left:2px;top:7px;width:8px;height:8px;border-radius:3px;background:var(--acc)}
+  .scan{display:none;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:17px;padding:15px;margin-top:18px;font-weight:800;font-size:13.5px}
+  .scan.on{display:flex}
+  .spin{width:22px;height:22px;flex:0 0 22px;border-radius:50%;border:3px solid rgba(45,212,167,.25);border-top-color:var(--acc);animation:spin .8s linear infinite}
+
+  /* settings */
+  .group{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:6px 16px;margin-bottom:14px}
+  .srow{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+  .srow:last-child{border-bottom:0}
+  .srow .sic{width:38px;height:38px;flex:0 0 38px;border-radius:12px;display:grid;place-items:center;background:rgba(45,212,167,.12);color:var(--acc)}
+  .srow b{font-size:14px;display:block}
+  .srow small{color:var(--mut);font-weight:600;font-size:12px;line-height:1.4;display:block;margin-top:2px}
+  .srow .end{margin-left:auto;flex:0 0 auto}
+  .switch{position:relative;width:52px;height:36px;display:inline-flex;align-items:center}
+  .switch input{-webkit-appearance:none;appearance:none;width:52px;height:30px;margin:0;cursor:pointer;position:relative;
+    border-radius:999px;background:rgba(127,150,140,.35);transition:.25s;outline-offset:3px;flex:0 0 52px}
+  .switch input::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.25s;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+  .switch input:checked{background:var(--acc)}
+  .switch input:checked::after{transform:translateX(22px)}
+  .switch i{display:none}
+  .mini{font-size:12px;font-weight:800;padding:9px 13px;border-radius:11px;border:1px solid rgba(45,212,167,.5);color:var(--acc);transition:.2s}
+  .mini:hover{background:rgba(45,212,167,.1)}
+  input[type=range]{-webkit-appearance:none;appearance:none;width:118px;height:6px;border-radius:99px;background:rgba(127,150,140,.3);outline:0}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--acc);cursor:pointer;box-shadow:0 3px 10px rgba(45,212,167,.5)}
+  input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radius:50%;background:var(--acc);cursor:pointer}
+  .api-card{display:none;border-top:1px solid var(--line);padding:16px 0 14px;animation:rise .35s ease both}
+  .api-card.on{display:block}
+  .api-flex{display:flex;gap:15px;align-items:center}
+  .qr{width:104px;height:104px;flex:0 0 104px;background:#fff;border-radius:14px;padding:8px}
+  .qr svg{width:100%;height:100%;display:block}
+  .api-flex p{margin:0 0 8px;font-size:12.5px;color:var(--mut);font-weight:600;line-height:1.55}
+  .endpoint{display:flex;align-items:center;gap:8px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:9px 11px;margin-top:13px}
+  .endpoint code{font-family:"JetBrains Mono";font-size:11.5px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .endpoint button{font-size:11.5px;font-weight:800;color:var(--acc);padding:6px 8px}
+  .status-dot{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:800;color:var(--acc)}
+  .status-dot i{width:8px;height:8px;border-radius:50%;background:var(--acc);animation:pulse 1.8s infinite}
+  .ollama{display:flex;gap:8px;padding:0 0 14px}
+  .ollama input{flex:1;min-width:0;background:var(--bg2);border:1px solid var(--line);border-radius:12px;color:var(--txt);
+    padding:11px 13px;font-family:"JetBrains Mono";font-size:12px;outline:0}
+  .ollama input:focus{border-color:rgba(45,212,167,.6)}
+  .ollama button{padding:11px 17px;border-radius:12px;font-weight:800;font-size:13px;background:linear-gradient(145deg,#2dd4a7,#12a37d);color:#03231a}
+  .about-row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-size:13px;font-weight:700}
+  .about-row:last-child{border-bottom:0}
+  .about-row span{color:var(--mut);font-family:"JetBrains Mono";font-size:11.5px;font-weight:400}
+
+  /* bottom nav */
+  .bottomnav{flex:0 0 auto;display:flex;padding:9px 12px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    background:var(--bg2);border-top:1px solid var(--line);position:relative;z-index:20}
+  .bottomnav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 2px;border-radius:15px;
+    font-size:10.5px;font-weight:800;color:var(--mut);transition:.25s;position:relative}
+  .bottomnav button svg{transition:.25s}
+  .bottomnav button.on{color:var(--acc)}
+  .bottomnav button.on svg{transform:translateY(-2px) scale(1.08)}
+  .bottomnav button.on::before{content:"";position:absolute;top:-10px;left:50%;transform:translateX(-50%);
+    width:26px;height:3px;border-radius:99px;background:var(--acc)}
+  .toast{position:absolute;left:50%;bottom:104px;transform:translate(-50%,16px);z-index:40;opacity:0;pointer-events:none;
+    background:#e8f6f0;color:#0a2b21;font-weight:800;font-size:13px;padding:12px 18px;border-radius:999px;
+    box-shadow:0 16px 40px rgba(0,0,0,.45);transition:.3s;max-width:88%;text-align:center}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+
+  @media (max-width:920px){
+    .stage{grid-template-columns:1fr;padding:0;gap:0}
+    .panel{display:none}
+    .phone{width:100%;height:100dvh;border-radius:0;border:0;box-shadow:none}
+    .notch{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+
+  <!-- Desktop side panel -->
+  <aside class="panel">
+    <div class="brand">
+      <div class="mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#04241a" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.2" fill="#04241a" stroke="none"/></svg></div>
+      <div><b>Offline AI</b><span>by Developer Team · name coming soon</span></div>
+    </div>
+    <h1>AI that lives<br>on your <em>phone.</em></h1>
+    <p class="lede">Chat, create images and summarise files — entirely on-device. No internet, no account, no ads, no server bill. Download a model once, then switch on airplane mode and keep going.</p>
+    <div class="feat" id="featList">
+      <button data-goto="chat" class="on"><span class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span><span><b>Offline Chat</b><small>English · Roman Urdu · اردو — streaming replies</small></span><span class="go">→</span></button>
+      <button data-goto="models"><span class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.3 7 12 12l8.7-5"/><path d="M12 22V12"/></svg></span><span><b>Model Store</b><small>GGUF models matched to your phone's RAM</small></span><span class="go">→</span></button>
+      <button data-goto="image"><span class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.6"/><path d="m21 15-5-5L5 21"/></svg></span><span><b>Image Studio</b><small>On-device image generation with ONNX</small></span><span class="go">→</span></button>
+      <button data-goto="files"><span class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h4"/></svg></span><span><b>File Summaries</b><small>Attach a document, get the key points</small></span><span class="go">→</span></button>
+      <button data-goto="settings"><span class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01"/></svg></span><span><b>Connect</b><small>Local API server · Ollama · LM Studio</small></span><span class="go">→</span></button>
+    </div>
+    <div class="specs"><span>llama.cpp engine</span><span>GGUF models</span><span>ONNX images</span><span>OpenAI-compatible API</span><span>Native Android</span></div>
+    <p class="note">Interactive demo — tap through the phone. Responses are simulated; the real app runs the model on your device.</p>
+  </aside>
+
+  <!-- Phone -->
+  <div class="phone-wrap">
+    <div class="phone" id="phone">
+      <div class="notch"></div>
+      <div class="statusbar">
+        <span id="clock">9:41</span>
+        <span class="sicons">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-label="Airplane mode on"><path d="M21.5 15.5v-2l-8.5-5V3.2a1.2 1.2 0 0 0-2.4 0v5.3l-8.5 5v2l8.5-2.6v5l-2.3 1.7v1.5l3.5-1 3.5 1v-1.5L13 17.9v-5z"/></svg>
+          <svg width="25" height="13" viewBox="0 0 27 13" fill="none"><rect x=".7" y=".7" width="21" height="11.6" rx="3.4" stroke="currentColor" opacity=".45"/><rect x="2.4" y="2.4" width="14" height="8.2" rx="1.8" fill="currentColor"/><path d="M24.5 4.4v4.2a2.3 2.3 0 0 0 0-4.2z" fill="currentColor" opacity=".5"/></svg>
+        </span>
+      </div>
+      <div class="appbar">
+        <div class="mark"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#04241a" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.2" fill="#04241a" stroke="none"/></svg></div>
+        <div><h2>Offline AI</h2><p>by Developer Team</p></div>
+        <div class="offline-pill"><i></i>OFFLINE</div>
+      </div>
+      <div class="banner">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 15.5v-2l-8.5-5V3.2a1.2 1.2 0 0 0-2.4 0v5.3l-8.5 5v2l8.5-2.6v5l-2.3 1.7v1.5l3.5-1 3.5 1v-1.5L13 17.9v-5z"/></svg>
+        <span>100% offline &nbsp;•&nbsp; No account &nbsp;•&nbsp; No ads</span>
+      </div>
+
+      <main class="screens">
+        <!-- CHAT -->
+        <section class="screen on" id="screen-chat">
+          <div class="chat-top">
+            <button class="model-chip" id="modelChip" title="Change model"><span class="dot"></span><span id="modelChipTxt">Qwen 2.5 · 1.5B</span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="langseg" id="langSeg" role="tablist" aria-label="Reply language">
+              <button data-lang="auto" class="on">Auto</button>
+              <button data-lang="en">EN</button>
+              <button data-lang="roman">Roman</button>
+              <button data-lang="urdu">اردو</button>
+            </div>
+          </div>
+          <div class="msgs" id="msgs"></div>
+          <div class="quick" id="quick"></div>
+          <div class="composer">
+            <div class="box">
+              <button class="iconbtn" id="attachBtn" aria-label="Attach a file"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.4 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg></button>
+              <input id="chatInput" type="text" placeholder="Message Offline AI…" autocomplete="off" enterkeyhint="send">
+              <button class="iconbtn" id="micBtn" aria-label="Voice input"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg></button>
+            </div>
+            <button class="sendbtn" id="sendBtn" aria-label="Send message"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+          </div>
+        </section>
+
+        <!-- MODELS -->
+        <section class="screen" id="screen-models">
+          <div class="scroll">
+            <h3>Model Store</h3>
+            <p class="sub">Download once, then chat forever without internet. Models are matched to your phone.</p>
+            <div class="device">
+              <div class="row"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M12 18h.01"/></svg>
+                <b>Your phone · 6 GB RAM</b><span id="storageTxt">2.1 / 64 GB</span></div>
+              <div class="bar"><i id="storageBar" style="width:9%"></i></div>
+              <small id="activeTxt">Active model: Qwen 2.5 · 1.5B — loaded in memory, ready offline.</small>
+              <button class="unload" id="unloadBtn">Unload model from memory</button>
+            </div>
+            <div id="modelList"></div>
+            <button class="importbtn" id="importBtn">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+              <span id="importTxt">Import your own GGUF model</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- IMAGE -->
+        <section class="screen" id="screen-image">
+          <div class="scroll">
+            <h3>Image Studio</h3>
+            <p class="sub">Describe it, the phone draws it. ONNX image model, fully on-device.</p>
+            <div class="canvas-wrap">
+              <canvas id="artCanvas" width="720" height="720"></canvas>
+              <div class="canvas-empty" id="canvasEmpty">
+                <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.6"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Your image will appear here.<br>Try “sunset over green mountains”.</span>
+              </div>
+              <div class="gen-overlay" id="genOverlay">
+                <div class="orb"></div>
+                <span id="genStep">Loading ONNX model…</span>
+                <div class="bar"><i id="genBar" style="width:0%"></i></div>
+                <small id="genMeta">step 0 / 20 · on-device · no internet</small>
+              </div>
+            </div>
+            <p class="caption" id="artCaption" style="display:none"></p>
+            <div class="field">
+              <label for="imgPrompt">Prompt</label>
+              <textarea id="imgPrompt" rows="2" placeholder="A golden sunset over green mountains, a small village below…">Golden sunset over green mountains, a small village below</textarea>
+            </div>
+            <div class="field">
+              <label>Style</label>
+              <div class="chips" id="styleChips">
+                <button data-style="sunset" class="on">Sunset</button>
+                <button data-style="neon">Neon City</button>
+                <button data-style="ocean">Ocean</button>
+                <button data-style="space">Space</button>
+                <button data-style="forest">Forest</button>
+              </div>
+            </div>
+            <button class="bigbtn" id="genBtn">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>
+              Generate image
+            </button>
+            <div class="imgacts" id="imgActs">
+              <button id="dlImgBtn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>Save PNG</button>
+              <button id="varBtn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36M21 3v6h-6"/></svg>Variation</button>
+            </div>
+            <div class="history" id="history"></div>
+          </div>
+        </section>
+
+        <!-- FILES -->
+        <section class="screen" id="screen-files">
+          <div class="scroll">
+            <h3>Files</h3>
+            <p class="sub">Attach a document and get a summary with key points. The file never leaves your phone.</p>
+            <button class="drop" id="dropBtn">
+              <span class="ic"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg></span>
+              <b>Attach a file</b>
+              <small>PDF · TXT · DOCX · code — processed on-device</small>
+            </button>
+            <input type="file" id="fileInput" accept=".txt,.md,.pdf,.doc,.docx" hidden>
+            <p class="sect">Try a sample</p>
+            <div id="sampleFiles"></div>
+            <div class="scan" id="scanBox"><span class="spin"></span><span id="scanTxt">Reading file on-device…</span></div>
+            <div class="summary" id="summaryBox"></div>
+          </div>
+        </section>
+
+        <!-- SETTINGS / CONNECT -->
+        <section class="screen" id="screen-settings">
+          <div class="scroll">
+            <h3>Settings &amp; Connect</h3>
+            <p class="sub">Make it yours, and link your computer when you want a bigger model.</p>
+
+            <div class="group">
+              <div class="srow">
+                <span class="sic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg></span>
+                <div><b>Dark theme</b><small>Easy on the eyes, saves battery</small></div>
+                <span class="end"><label class="switch"><input type="checkbox" id="themeToggle" checked aria-label="Dark theme"><i></i></label></span>
+              </div>
+              <div class="srow">
+                <span class="sic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></span>
+                <div><b>Voice replies</b><small>AI speaks its answers out loud</small></div>
+                <span class="end"><label class="switch"><input type="checkbox" id="voiceToggle" aria-label="Voice replies"><i></i></label></span>
+              </div>
+              <div class="srow">
+                <span class="sic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg></span>
+                <div><b>Creativity</b><small>Temperature · <span id="tempVal">0.7</span></small></div>
+                <span class="end"><input type="range" id="tempRange" min="0" max="100" value="70" aria-label="Creativity"></span>
+              </div>
+            </div>
+
+            <div class="group">
+              <div class="srow">
+                <span class="sic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><path d="M6 6.5h.01M6 17.5h.01"/></svg></span>
+                <div><b>Local API server</b><small>Your phone becomes an OpenAI-compatible API on Wi-Fi</small></div>
+                <span class="end"><label class="switch"><input type="checkbox" id="apiToggle" aria-label="Local API server"><i></i></label></span>
+              </div>
+              <div class="api-card" id="apiCard">
+                <div class="api-flex">
+                  <div class="qr" id="qrBox" aria-label="QR code placeholder"></div>
+                  <div>
+                    <span class="status-dot"><i></i>Server running</span>
+                    <p style="margin-top:8px">Scan with your computer tools, or paste the endpoint below. Works on your home Wi-Fi only — nothing goes to the internet.</p>
+                  </div>
+                </div>
+                <div class="endpoint"><code id="endpointTxt">http://192.168.1.42:8080/v1</code><button id="copyEndpoint">Copy</button></div>
+              </div>
+              <div class="srow">
+                <span class="sic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>
+                <div><b>Ollama / LM Studio</b><small id="ollamaStatus">Use a bigger model from your computer</small></div>
+              </div>
+              <div class="ollama">
+                <input type="text" id="ollamaInput" value="http://192.168.1.10:11434" aria-label="Ollama address">
+                <button id="ollamaBtn">Connect</button>
+              </div>
+            </div>
+
+            <div class="group">
+              <div class="about-row">Chat engine <span>llama.cpp · GGUF</span></div>
+              <div class="about-row">Image engine <span>ONNX Runtime</span></div>
+              <div class="about-row">Data collected <span>none — ever</span></div>
+              <div class="about-row">Build <span>demo · simulated replies</span></div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <nav class="bottomnav" id="bottomNav" aria-label="App sections">
+        <button data-screen="chat" class="on"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Chat</button>
+        <button data-screen="models"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.3 7 12 12l8.7-5"/><path d="M12 22V12"/></svg>Models</button>
+        <button data-screen="image"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.6"/><path d="m21 15-5-5L5 21"/></svg>Image</button>
+        <button data-screen="files"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h4"/></svg>Files</button>
+        <button data-screen="settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Settings</button>
+      </nav>
+      <div class="toast" id="toast"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var toastTimer = null;
+  function toast(msg){
+    var t = $("toast"); t.textContent = msg; t.classList.add("on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove("on"); }, 2400);
+  }
+  function copyText(txt, doneMsg){
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); } catch(e){}
+      document.body.removeChild(ta); toast(doneMsg || "Copied");
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){ toast(doneMsg || "Copied"); }, fallback);
+    } else fallback();
+  }
+  function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+
+  /* clock */
+  function tickClock(){
+    var d = new Date(), h = d.getHours() % 12; if (h === 0) h = 12;
+    $("clock").textContent = h + ":" + String(d.getMinutes()).padStart(2,"0");
+  }
+  tickClock(); setInterval(tickClock, 30000);
+
+  /* ---------- navigation ---------- */
+  var navBtns = document.querySelectorAll("#bottomNav button");
+  var featBtns = document.querySelectorAll("#featList button");
+  function gotoScreen(name){
+    document.querySelectorAll(".screen").forEach(function(s){ s.classList.toggle("on", s.id === "screen-" + name); });
+    navBtns.forEach(function(b){ b.classList.toggle("on", b.dataset.screen === name); });
+    featBtns.forEach(function(b){ b.classList.toggle("on", b.dataset.goto === name); });
+  }
+  navBtns.forEach(function(b){ b.addEventListener("click", function(){ gotoScreen(b.dataset.screen); }); });
+  featBtns.forEach(function(b){ b.addEventListener("click", function(){ gotoScreen(b.dataset.goto); }); });
+  $("modelChip").addEventListener("click", function(){ gotoScreen("models"); });
+  $("attachBtn").addEventListener("click", function(){ gotoScreen("files"); });
+
+  /* ---------- chat ---------- */
+  var langMode = "auto", voiceOn = false, busy = false;
+  var QUICK = {
+    en:    ["Write a leave email", "Explain photosynthesis", "Business idea do", "Python calculator code"],
+    roman: ["Chutti ki email likh do", "Photosynthesis samjhao", "Business idea batao", "Shayari likho"],
+    urdu:  ["چھٹی کی ای میل لکھ دو", "فوٹوسنتھیسس سمجھاؤ", "کاروباری خیال بتاؤ", "شاعری لکھو"]
+  };
+  function renderQuick(lang){
+    var q = $("quick"); q.innerHTML = "";
+    (QUICK[lang] || QUICK.en).forEach(function(p){
+      var b = document.createElement("button"); b.textContent = p;
+      b.addEventListener("click", function(){ sendMessage(p); });
+      q.appendChild(b);
+    });
+  }
+  renderQuick("en");
+  document.querySelectorAll("#langSeg button").forEach(function(b){
+    b.addEventListener("click", function(){
+      document.querySelectorAll("#langSeg button").forEach(function(x){ x.classList.remove("on"); });
+      b.classList.add("on"); langMode = b.dataset.lang;
+      renderQuick(langMode === "auto" ? "en" : langMode);
+      toast(langMode === "auto" ? "Language: Auto-detect" :
+            langMode === "en" ? "Replies in English" :
+            langMode === "roman" ? "Jawab Roman Urdu me" : "جواب اردو میں");
+    });
+  });
+
+  function detectLang(text){
+    if (langMode !== "auto") return langMode;
+    if (/[\u0600-\u06FF]/.test(text)) return "urdu";
+    var t = " " + text.toLowerCase() + " ";
+    var romanWords = [" mujhe "," kese "," kya "," batao "," likho "," likh "," shukriya "," salaam "," assalam "," theek "," chahiye "," banao "," samjhao "," asaan "," alfaaz "," chutti "," shayari "," koi "," hai "," nahi "," karo "," do "," ek "," me "," aur "," kyun "," kab "," kahan "," acha "," bohat "];
+    var hits = 0;
+    romanWords.forEach(function(w){ if (t.indexOf(w) !== -1) hits++; });
+    return hits >= 2 ? "roman" : "en";
+  }
+
+  var REPLIES = {
+    hello: {
+      en: "Hello! I'm running completely on your phone right now — no internet involved. Ask me to write, explain, code, or brainstorm something.",
+      roman: "Assalam-o-Alaikum! Main is waqt poori tarah aap ke phone ke andar chal raha hoon, internet bilkul nahi. Kuch likhwana ho, samajhna ho ya code chahiye ho, bas keh dein.",
+      urdu: "السلام علیکم! میں اس وقت مکمل طور پر آپ کے فون کے اندر چل رہا ہوں، انٹرنیٹ بالکل نہیں۔ کچھ لکھوانا ہو، سمجھنا ہو یا کوڈ چاہیے ہو، بس کہہ دیں۔"
+    },
+    offline: {
+      en: "Yes — truly offline. My model file (GGUF) sits on your phone and the llama.cpp engine runs it on your processor. Airplane mode, village with no signal, it makes no difference. Your chats never leave this device.",
+      roman: "Ji haan, bilkul offline. Meri model file (GGUF) aap ke phone me hai aur llama.cpp engine usay aap ke processor par chalata hai. Airplane mode ho ya gaon me signal na ho, koi farq nahi. Aap ki chat is phone se bahar kabhi nahi jati.",
+      urdu: "جی ہاں، بالکل آف لائن۔ میری ماڈل فائل (GGUF) آپ کے فون میں ہے اور llama.cpp انجن اسے آپ کے پروسیسر پر چلاتا ہے۔ ایئرپلین موڈ ہو یا گاؤں میں سگنل نہ ہو، کوئی فرق نہیں۔ آپ کی چیٹ اس فون سے باہر کبھی نہیں جاتی۔"
+    },
+    email: {
+      en: "Here is a clean leave email:\n\nSubject: Request for Leave\n\nRespected Sir,\nI request leave for two days due to a personal matter at home. I will complete my pending work before leaving and stay reachable on call for anything urgent.\n\nThank you for your understanding.\n\nWant me to add dates and your name?",
+      roman: "Ye lein, saaf suthri chutti ki email:\n\nSubject: Chutti ki Darkhwast\n\nMuhtaram Sir,\nGhar ke ek zaroori kaam ki wajah se mujhe do din ki chutti chahiye. Jane se pehle apna pending kaam mukammal kar dunga, aur zaroorat parne par call par available rahunga.\n\nAap ke taawun ka shukriya.\n\nDates aur apna naam add kar dun?",
+      urdu: "یہ لیں، صاف ستھری چھٹی کی ای میل:\n\nموضوع: چھٹی کی درخواست\n\nمحترم سر،\nگھر کے ایک ضروری کام کی وجہ سے مجھے دو دن کی چھٹی چاہیے۔ جانے سے پہلے اپنا زیرِ التوا کام مکمل کر دوں گا، اور ضرورت پڑنے پر کال پر دستیاب رہوں گا۔\n\nآپ کے تعاون کا شکریہ۔\n\nتاریخیں اور اپنا نام شامل کر دوں؟"
+    },
+    photo: {
+      en: "Photosynthesis is how plants cook their food. A leaf takes sunlight, water from the roots, and carbon dioxide from the air — then turns them into sugar for energy, releasing oxygen as a bonus. That oxygen is what we breathe. Simple formula: sunlight + water + CO₂ → sugar + oxygen.",
+      roman: "Photosynthesis matlab podon ka apna khana banana. Patta sooraj ki roshni, jarron se paani, aur hawa se carbon dioxide leta hai — phir in se cheeni (energy) banata hai aur oxygen bahar chor deta hai. Wahi oxygen hum saans me lete hain. Asaan formula: roshni + paani + CO₂ → cheeni + oxygen.",
+      urdu: "فوٹوسنتھیسس مطلب پودوں کا اپنا کھانا بنانا۔ پتہ سورج کی روشنی، جڑوں سے پانی، اور ہوا سے کاربن ڈائی آکسائیڈ لیتا ہے — پھر ان سے چینی (توانائی) بناتا ہے اور آکسیجن باہر چھوڑ دیتا ہے۔ وہی آکسیجن ہم سانس میں لیتے ہیں۔ آسان فارمولا: روشنی + پانی + CO₂ ← چینی + آکسیجن۔"
+    },
+    code: {
+      en: "Here is a simple Python calculator:\n\ndef calc(a, op, b):\n    if op == '+': return a + b\n    if op == '-': return a - b\n    if op == '*': return a * b\n    if op == '/': return a / b if b else 'Error'\n\nprint(calc(10, '*', 5))  # 50\n\nWant a full version that asks the user for numbers?",
+      roman: "Ye raha asaan Python calculator:\n\ndef calc(a, op, b):\n    if op == '+': return a + b\n    if op == '-': return a - b\n    if op == '*': return a * b\n    if op == '/': return a / b if b else 'Error'\n\nprint(calc(10, '*', 5))  # 50\n\nChahen to poora version bana dun jo user se number pooche?",
+      urdu: "یہ رہا آسان پائتھن کیلکولیٹر:\n\ndef calc(a, op, b):\n    if op == '+': return a + b\n    if op == '-': return a - b\n    if op == '*': return a * b\n    if op == '/': return a / b if b else 'Error'\n\nprint(calc(10, '*', 5))  # 50\n\nچاہیں تو پورا ورژن بنا دوں جو صارف سے نمبر پوچھے؟"
+    },
+    business: {
+      en: "One idea that works well locally: a WhatsApp-based home food service. Start with 3–4 dishes, take orders on WhatsApp, deliver within your own area. Almost zero starting cost, and repeat customers come from taste, not ads. I can draft the menu and a launch message if you like.",
+      roman: "Ek idea jo local level par bohat chalta hai: WhatsApp par ghar ke khane ki service. 3–4 dishes se shuru karein, order WhatsApp par lein, delivery sirf apne ilaqay me. Shuru ka kharcha taqreeban zero, aur customer ads se nahi, zaiqay se wapas aata hai. Chahen to menu aur launch message bana dun.",
+      urdu: "ایک خیال جو مقامی سطح پر بہت چلتا ہے: واٹس ایپ پر گھر کے کھانے کی سروس۔ 3–4 ڈشز سے شروع کریں، آرڈر واٹس ایپ پر لیں، ڈیلیوری صرف اپنے علاقے میں۔ شروع کا خرچ تقریباً صفر، اور گاہک اشتہار سے نہیں، ذائقے سے واپس آتا ہے۔ چاہیں تو مینیو اور لانچ پیغام بنا دوں۔"
+    },
+    poem: {
+      en: "A small one for you:\n\nThe road is long, the night is deep,\nbut dreams are seeds the brave ones keep.\nWalk slow if you must, just don't stand still —\nevery mountain bows to a steady will.",
+      roman: "Ye chhoti si shayari aap ke naam:\n\nRasta lamba hai, raat bhi gehri hai,\nmagar khwab wohi jeetta hai jo thehra nahi.\nAhista chalo, magar rukna mat kabhi,\nhar pahar jhukta hai hoslay ke aagey hi.",
+      urdu: "یہ چھوٹی سی شاعری آپ کے نام:\n\nرستہ لمبا ہے، رات بھی گہری ہے،\nمگر خواب وہی جیتتا ہے جو ٹھہرا نہیں۔\nآہستہ چلو، مگر رکنا مت کبھی،\nہر پہاڑ جھکتا ہے حوصلے کے آگے ہی۔"
+    },
+    thanks: {
+      en: "You're welcome! And remember — this whole conversation happened on your phone. Nothing was sent anywhere.",
+      roman: "Koi baat nahi, khushi hui! Aur yaad rahe — ye saari guftagu aap ke phone ke andar hui hai. Kuch bhi kahin bheja nahi gaya.",
+      urdu: "کوئی بات نہیں، خوشی ہوئی! اور یاد رہے — یہ ساری گفتگو آپ کے فون کے اندر ہوئی ہے۔ کچھ بھی کہیں بھیجا نہیں گیا۔"
+    },
+    who: {
+      en: "I'm Offline AI by Developer Team — an assistant whose brain is a model file stored on your phone. No account, no ads, no subscription. Download the model once, then I'm yours forever, even in airplane mode.",
+      roman: "Main Offline AI hoon, Developer Team ki banayi hui. Mera dimagh ek model file hai jo aap ke phone me rehti hai. Na account, na ads, na subscription. Model ek dafa download karein, phir main hamesha aap ki, airplane mode me bhi.",
+      urdu: "میں آف لائن اے آئی ہوں، ڈویلپر ٹیم کی بنائی ہوئی۔ میرا دماغ ایک ماڈل فائل ہے جو آپ کے فون میں رہتی ہے۔ نہ اکاؤنٹ، نہ اشتہار، نہ سبسکرپشن۔ ماڈل ایک دفعہ ڈاؤن لوڈ کریں، پھر میں ہمیشہ آپ کی، ایئرپلین موڈ میں بھی۔"
+    },
+    generic: {
+      en: "Good question. Running on-device, I'd break it down like this: first, what exactly do you want as the result? Second, what do you already have to work with? Give me those two and I'll build the full answer step by step — all without internet.",
+      roman: "Acha sawal hai. Phone ke andar chalte hue main isay yun tor kar samjhaunga: pehle, aap ko akhir result kya chahiye? Dusra, aap ke paas pehle se kya mojood hai? Ye do cheezen bata dein, phir main poora jawab qadam ba qadam bana dunga — baghair internet ke.",
+      urdu: "اچھا سوال ہے۔ فون کے اندر چلتے ہوئے میں اسے یوں توڑ کر سمجھاؤں گا: پہلے، آپ کو آخر نتیجہ کیا چاہیے؟ دوسرا، آپ کے پاس پہلے سے کیا موجود ہے؟ یہ دو چیزیں بتا دیں، پھر میں پورا جواب قدم بہ قدم بنا دوں گا — بغیر انٹرنیٹ کے۔"
+    }
+  };
+  function pickReply(text, lang){
+    var t = text.toLowerCase();
+    var key = "generic";
+    if (/salaam|assalam|hello|^hi\b|hey|السلام|سلام/.test(t)) key = "hello";
+    else if (/offline|internet|airplane|api|آف لائن|انٹرنیٹ/.test(t)) key = "offline";
+    else if (/email|chutti|leave|ای میل|چھٹی/.test(t)) key = "email";
+    else if (/photosynthesis|فوٹوسنتھیسس/.test(t)) key = "photo";
+    else if (/code|python|calculator|function|کوڈ/.test(t)) key = "code";
+    else if (/business|idea|karobar|کاروبار|خیال/.test(t)) key = "business";
+    else if (/shayari|poem|poetry|شاعری/.test(t)) key = "poem";
+    else if (/shukriya|thanks|thank|شکریہ/.test(t)) key = "thanks";
+    else if (/who are you|tum kon|aap kon|تم کون|آپ کون|your name|naam kya/.test(t)) key = "who";
+    return REPLIES[key][lang] || REPLIES[key].en;
+  }
+
+  var msgsEl = $("msgs");
+  function scrollMsgs(){ msgsEl.scrollTop = msgsEl.scrollHeight; }
+  function addMsg(text, who, lang){
+    var d = document.createElement("div");
+    d.className = "msg " + who;
+    if (lang === "urdu") d.setAttribute("dir", "rtl");
+    if (who === "ai"){
+      d.innerHTML = '<div class="who">Offline AI · on-device</div><span class="body"></span>';
+      d.querySelector(".body").textContent = text;
+    } else d.textContent = text;
+    msgsEl.appendChild(d); scrollMsgs();
+    return d;
+  }
+  function addCopyBtn(msgEl, fullText){
+    var acts = document.createElement("div"); acts.className = "acts";
+    var cp = document.createElement("button");
+    cp.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy';
+    cp.addEventListener("click", function(){ copyText(fullText, "Reply copied"); });
+    var sp = document.createElement("button");
+    sp.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7"/></svg> Listen';
+    sp.addEventListener("click", function(){ speak(fullText); });
+    acts.appendChild(cp); acts.appendChild(sp);
+    msgEl.appendChild(acts); scrollMsgs();
+  }
+  function speak(text){
+    if (!("speechSynthesis" in window)){ toast("Voice not supported in this browser"); return; }
+    speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(text.replace(/\n+/g, ". "));
+    u.rate = 0.98;
+    speechSynthesis.speak(u);
+  }
+
+  var activeModel = "Qwen 2.5 · 1.5B";
+  function sendMessage(raw){
+    var text = (raw || "").trim();
+    if (!text || busy) return;
+    if (!activeModel){
+      toast("Load a model first — opening Model Store");
+      gotoScreen("models"); return;
+    }
+    busy = true; $("sendBtn").disabled = true;
+    var lang = detectLang(text);
+    addMsg(text, "me", lang);
+    $("chatInput").value = "";
+    var typing = document.createElement("div");
+    typing.className = "typing"; typing.innerHTML = "<i></i><i></i><i></i>";
+    msgsEl.appendChild(typing); scrollMsgs();
+    var reply = pickReply(text, lang);
+    setTimeout(function(){
+      typing.remove();
+      var msgEl = addMsg("", "ai", lang);
+      var body = msgEl.querySelector(".body");
+      var words = reply.split(/(\s+)/), i = 0, shown = "";
+      var cur = document.createElement("span"); cur.className = "cursor";
+      body.appendChild(cur);
+      var iv = setInterval(function(){
+        if (i >= words.length){
+          clearInterval(iv); cur.remove();
+          body.textContent = reply;
+          addCopyBtn(msgEl, reply);
+          busy = false; $("sendBtn").disabled = false;
+          if (voiceOn) speak(reply);
+          scrollMsgs(); return;
+        }
+        shown += words[i++];
+        body.textContent = shown; body.appendChild(cur);
+        scrollMsgs();
+      }, 26);
+    }, 750);
+  }
+  $("sendBtn").addEventListener("click", function(){ sendMessage($("chatInput").value); });
+  $("chatInput").addEventListener("keydown", function(e){ if (e.key === "Enter") sendMessage(this.value); });
+
+  addMsg("Assalam-o-Alaikum! I'm Offline AI, running entirely on this phone — airplane mode is ON and I still work. Ask me anything in English, Roman Urdu, or اردو.", "ai", "en");
+  (function(){ var first = msgsEl.querySelector(".msg.ai"); if (first) addCopyBtn(first, first.querySelector(".body").textContent); msgsEl.scrollTop = 0; })();
+
+  /* mic */
+  $("micBtn").addEventListener("click", function(){
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR){ toast("Voice input needs Chrome — real app uses on-device voice"); return; }
+    var btn = this, rec = new SR();
+    rec.lang = langMode === "urdu" ? "ur-PK" : "en-US";
+    btn.classList.add("rec"); toast("Listening… speak now");
+    rec.onresult = function(e){ $("chatInput").value = e.results[0][0].transcript; };
+    rec.onend = function(){ btn.classList.remove("rec"); if ($("chatInput").value.trim()) sendMessage($("chatInput").value); };
+    rec.onerror = function(){ btn.classList.remove("rec"); toast("Mic permission needed for voice input"); };
+    rec.start();
+  });
+
+  /* ---------- models ---------- */
+  var MODELS = [
+    { id:"qwen",  name:"Qwen 2.5 · 1.5B", letter:"Q", color:"#2dd4a7", badge:"Best Fit", badgeCls:"best",
+      desc:"Best balance for this phone. Strong Urdu, Roman Urdu, English and code.",
+      sizeMB:986, size:"986 MB", ram:"2 GB RAM", quant:"Q4_K_M", ctx:"32K context", downloaded:true },
+    { id:"llama", name:"Llama 3.2 · 3B", letter:"L", color:"#f5b942", badge:"", badgeCls:"",
+      desc:"Smarter answers and better reasoning. Heavier on battery.",
+      sizeMB:1920, size:"1.9 GB", ram:"4 GB RAM", quant:"Q4_K_M", ctx:"128K context", downloaded:false },
+    { id:"gemma", name:"Gemma 2 · 2B", letter:"G", color:"#7cc7ff", badge:"", badgeCls:"",
+      desc:"Google's compact model. Clean writing, good summaries.",
+      sizeMB:1638, size:"1.6 GB", ram:"3 GB RAM", quant:"Q4_K_M", ctx:"8K context", downloaded:false },
+    { id:"tiny",  name:"TinyLlama · 1.1B", letter:"T", color:"#c4a7ff", badge:"Fastest", badgeCls:"fast",
+      desc:"For weak phones. Instant replies, simpler answers.",
+      sizeMB:637, size:"637 MB", ram:"1.5 GB RAM", quant:"Q4_0", ctx:"2K context", downloaded:false },
+    { id:"phi",   name:"Phi-3 Mini · 3.8B", letter:"P", color:"#ff9d7a", badge:"", badgeCls:"",
+      desc:"Microsoft's small model with strong maths and logic.",
+      sizeMB:2355, size:"2.3 GB", ram:"5 GB RAM", quant:"Q4_K_M", ctx:"128K context", downloaded:false }
+  ];
+  var downloading = {};
+  function storageUsedMB(){
+    var base = 1150;
+    MODELS.forEach(function(m){ if (m.downloaded) base += m.sizeMB; });
+    return base;
+  }
+  function refreshDevice(){
+    var used = storageUsedMB();
+    $("storageTxt").textContent = (used/1024).toFixed(1) + " / 64 GB";
+    $("storageBar").style.width = Math.max(4, used/65536*100) + "%";
+    $("activeTxt").textContent = activeModel
+      ? "Active model: " + activeModel + " — loaded in memory, ready offline."
+      : "No model loaded. Pick one below to start chatting.";
+    $("unloadBtn").style.display = activeModel ? "" : "none";
+    var chip = $("modelChip");
+    $("modelChipTxt").textContent = activeModel || "No model loaded";
+    chip.classList.toggle("none", !activeModel);
+  }
+  function renderModels(){
+    var list = $("modelList"); list.innerHTML = "";
+    MODELS.forEach(function(m, idx){
+      var card = document.createElement("div");
+      card.className = "mcard" + (activeModel === m.name ? " active" : "");
+      card.style.animationDelay = (idx * 0.06) + "s";
+      var badge = activeModel === m.name
+        ? '<span class="badge on">Active</span>'
+        : (m.badge ? '<span class="badge ' + m.badgeCls + '">' + m.badge + "</span>" : "");
+      var foot;
+      if (downloading[m.id] != null){
+        var pct = downloading[m.id];
+        foot = '<div class="prog"><div class="bar"><i style="width:' + pct + '%"></i></div>' +
+               "<small>Downloading… " + pct + "% · " + Math.round(m.sizeMB*pct/100) + " / " + m.sizeMB + " MB</small></div>" +
+               '<button class="cancel" data-cancel="' + m.id + '">Cancel</button>';
+      } else if (m.downloaded){
+        foot = activeModel === m.name
+          ? '<button class="dlbtn ghost" disabled>✓ Loaded &amp; ready</button>'
+          : '<button class="dlbtn" data-use="' + m.id + '">Use this model</button>';
+      } else {
+        foot = '<button class="dlbtn" data-dl="' + m.id + '">Download · ' + m.size + "</button>";
+      }
+      card.innerHTML =
+        '<div class="top"><div class="avatar" style="background:' + m.color + '">' + m.letter + "</div>" +
+        "<div><h4>" + esc(m.name) + '</h4><p class="desc">' + esc(m.desc) + "</p></div>" + badge + "</div>" +
+        '<div class="mmeta"><span>' + m.size + "</span><span>" + m.ram + "</span><span>" + m.quant + "</span><span>" + m.ctx + "</span><span>GGUF</span></div>" +
+        '<div class="mfoot">' + foot + "</div>";
+      list.appendChild(card);
+    });
+    list.querySelectorAll("[data-dl]").forEach(function(b){
+      b.addEventListener("click", function(){ startDownload(b.dataset.dl); });
+    });
+    list.querySelectorAll("[data-use]").forEach(function(b){
+      b.addEventListener("click", function(){
+        var m = MODELS.filter(function(x){ return x.id === b.dataset.use; })[0];
+        activeModel = m.name; renderModels(); refreshDevice();
+        toast(m.name + " loaded — ready offline");
+      });
+    });
+    list.querySelectorAll("[data-cancel]").forEach(function(b){
+      b.addEventListener("click", function(){
+        delete downloading[b.dataset.cancel]; renderModels(); toast("Download cancelled");
+      });
+    });
+  }
+  function startDownload(id){
+    var m = MODELS.filter(function(x){ return x.id === id; })[0];
+    downloading[id] = 0; renderModels();
+    var iv = setInterval(function(){
+      if (downloading[id] == null){ clearInterval(iv); return; }
+      downloading[id] += Math.round(3 + Math.random() * 6);
+      if (downloading[id] >= 100){
+        clearInterval(iv); delete downloading[id];
+        m.downloaded = true; renderModels(); refreshDevice();
+        toast(m.name + " downloaded — works offline now");
+        return;
+      }
+      renderModels();
+    }, 260);
+  }
+  $("unloadBtn").addEventListener("click", function(){
+    activeModel = null; renderModels(); refreshDevice();
+    toast("Model unloaded — RAM freed");
+  });
+  var imported = false;
+  $("importBtn").addEventListener("click", function(){
+    if (imported){ toast("Already imported: my-custom-model.gguf"); return; }
+    var btn = this; btn.disabled = true;
+    var steps = ["Reading GGUF header…", "Checking layers…", "Importing my-custom-model.gguf…"];
+    var i = 0;
+    $("importTxt").textContent = steps[0];
+    var iv = setInterval(function(){
+      i++;
+      if (i < steps.length){ $("importTxt").textContent = steps[i]; return; }
+      clearInterval(iv); imported = true; btn.disabled = false;
+      $("importTxt").textContent = "Import your own GGUF model";
+      MODELS.push({ id:"custom", name:"My Custom Model · GGUF", letter:"M", color:"#8be0c8", badge:"Imported", badgeCls:"fast",
+        desc:"Imported from your files: my-custom-model.gguf",
+        sizeMB:1228, size:"1.2 GB", ram:"2.5 GB RAM", quant:"Q4_K_M", ctx:"16K context", downloaded:true });
+      renderModels(); refreshDevice();
+      toast("GGUF model imported successfully");
+    }, 800);
+  });
+  renderModels(); refreshDevice();
+
+  /* ---------- image studio ---------- */
+  var style = "sunset", seed = 7, generating = false;
+  document.querySelectorAll("#styleChips button").forEach(function(b){
+    b.addEventListener("click", function(){
+      document.querySelectorAll("#styleChips button").forEach(function(x){ x.classList.remove("on"); });
+      b.classList.add("on"); style = b.dataset.style;
+    });
+  });
+  function rng(s){ return function(){ s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; }
+  function drawArt(prompt, styleKey, seedVal){
+    var cv = $("artCanvas"), ctx = cv.getContext("2d"), W = cv.width, H = cv.height;
+    var r = rng(seedVal * 7919 + prompt.length * 131 + 17);
+    var palettes = {
+      sunset: { sky:["#2b1055","#7597de","#ff9a5a","#ffd194"], sun:"#ffe9b0", far:"#5b4a8a", mid:"#3d5a4c", near:"#1e3a2f", glow:"rgba(255,170,80,.55)" },
+      neon:   { sky:["#050510","#141432","#3b1d5e","#7b2d8b"], sun:"#ff5ec4", far:"#241547", mid:"#180f33", near:"#0b0720", glow:"rgba(255,94,196,.5)" },
+      ocean:  { sky:["#062a4a","#0b5e7a","#2a9d8f","#a8e6cf"], sun:"#fff3c4", far:"#0e5a6d", mid:"#0a7a7a", near:"#064e52", glow:"rgba(120,230,210,.5)" },
+      space:  { sky:["#020208","#0a0a2e","#1b1b4d","#3a2a6d"], sun:"#e8e6ff", far:"#23234d", mid:"#171738", near:"#0d0d24", glow:"rgba(160,150,255,.55)" },
+      forest: { sky:["#0d2818","#1d4d2e","#4a8f5d","#cfe8a8"], sun:"#fff8c9", far:"#2e6b45", mid:"#1d4d33", near:"#0f2e1e", glow:"rgba(190,240,170,.5)" }
+    };
+    var p = palettes[styleKey] || palettes.sunset;
+    var sky = ctx.createLinearGradient(0,0,0,H);
+    sky.addColorStop(0,p.sky[0]); sky.addColorStop(.45,p.sky[1]); sky.addColorStop(.75,p.sky[2]); sky.addColorStop(1,p.sky[3]);
+    ctx.fillStyle = sky; ctx.fillRect(0,0,W,H);
+    /* stars / sparkles */
+    ctx.fillStyle = "rgba(255,255,255,.85)";
+    for (var i=0;i<90;i++){ var sx=r()*W, sy=r()*H*.5, sr=r()*1.8+.4;
+      ctx.globalAlpha = .25 + r()*.75; ctx.beginPath(); ctx.arc(sx,sy,sr,0,7); ctx.fill(); }
+    ctx.globalAlpha = 1;
+    /* sun / moon with glow */
+    var sunX = W*(.3+r()*.4), sunY = H*(.3+r()*.16), sunR = 52+r()*30;
+    var glow = ctx.createRadialGradient(sunX,sunY,0,sunX,sunY,sunR*3.4);
+    glow.addColorStop(0,p.glow); glow.addColorStop(1,"rgba(0,0,0,0)");
+    ctx.fillStyle = glow; ctx.fillRect(0,0,W,H);
+    ctx.fillStyle = p.sun; ctx.beginPath(); ctx.arc(sunX,sunY,sunR,0,7); ctx.fill();
+    if (styleKey === "space"){ ctx.fillStyle = p.sky[1]; ctx.beginPath(); ctx.arc(sunX+sunR*.45,sunY-sunR*.25,sunR*.85,0,7); ctx.fill(); }
+    /* layered ridges */
+    function ridge(baseY, amp, color){
+      ctx.fillStyle = color; ctx.beginPath(); ctx.moveTo(0,H);
+      var peaks = 5 + Math.floor(r()*3);
+      for (var k=0;k<=peaks;k++){
+        var x = W/peaks*k, y = baseY - r()*amp;
+        if (k===0) ctx.lineTo(0,y);
+        else {
+          var px = W/peaks*(k-.5), py = baseY - r()*amp*.4;
+          ctx.quadraticCurveTo(px,py,x,y);
+        }
+      }
+      ctx.lineTo(W,H); ctx.closePath(); ctx.fill();
+    }
+    ridge(H*.62, H*.2, p.far);
+    ridge(H*.76, H*.16, p.mid);
+    ridge(H*.9, H*.13, p.near);
+    /* village lights / trees on near ridge */
+    for (var j=0;j<46;j++){
+      var lx = r()*W, ly = H*.84 + r()*H*.13;
+      if (styleKey === "neon"){
+        ctx.fillStyle = ["#2dd4a7","#ff5ec4","#f5b942","#7cc7ff"][Math.floor(r()*4)];
+        ctx.fillRect(lx,ly,4,6);
+      } else {
+        ctx.fillStyle = "rgba(255,214,130," + (.5+r()*.5) + ")";
+        ctx.beginPath(); ctx.arc(lx,ly,2.4,0,7); ctx.fill();
+      }
+    }
+    /* birds */
+    ctx.strokeStyle = "rgba(10,16,14,.65)"; ctx.lineWidth = 3; ctx.lineCap = "round";
+    for (var b=0;b<5;b++){
+      var bx = W*(.12+r()*.7), by = H*(.14+r()*.2), bs = 9+r()*8;
+      ctx.beginPath();
+      ctx.moveTo(bx-bs,by); ctx.quadraticCurveTo(bx-bs/2,by-bs*.7,bx,by);
+      ctx.quadraticCurveTo(bx+bs/2,by-bs*.7,bx+bs,by); ctx.stroke();
+    }
+    /* vignette */
+    var vg = ctx.createRadialGradient(W/2,H/2,W*.35,W/2,H/2,W*.78);
+    vg.addColorStop(0,"rgba(0,0,0,0)"); vg.addColorStop(1,"rgba(0,0,0,.38)");
+    ctx.fillStyle = vg; ctx.fillRect(0,0,W,H);
+  }
+  function generate(newSeed){
+    if (generating) return;
+    var prompt = $("imgPrompt").value.trim();
+    if (!prompt){ toast("Write a prompt first"); $("imgPrompt").focus(); return; }
+    generating = true;
+    if (newSeed) seed = Math.floor(Math.random()*100000) + 1;
+    var ov = $("genOverlay"); ov.classList.add("on");
+    $("canvasEmpty").style.display = "none";
+    $("genBtn").disabled = true;
+    var steps = ["Loading ONNX model…","Encoding your prompt…","Diffusing pixels on-device…","Refining details…","Almost done…"];
+    var pct = 0;
+    var iv = setInterval(function(){
+      pct += 4 + Math.random()*7;
+      if (pct >= 100){
+        clearInterval(iv);
+        drawArt(prompt, style, seed);
+        ov.classList.remove("on");
+        $("genBtn").disabled = false; generating = false;
+        var cap = $("artCaption");
+        cap.style.display = ""; cap.textContent = "“" + prompt + "” · generated on-device · seed " + seed;
+        $("imgActs").classList.add("on");
+        var hist = $("history"); hist.classList.add("on");
+        var img = document.createElement("img");
+        img.src = $("artCanvas").toDataURL("image/png");
+        img.alt = "Generated: " + prompt;
+        img.addEventListener("click", function(){
+          var c = $("artCanvas").getContext("2d");
+          var im = new Image(); im.onload = function(){ c.drawImage(im,0,0,720,720); };
+          im.src = img.src;
+        });
+        hist.insertBefore(img, hist.firstChild);
+        while (hist.children.length > 5) hist.removeChild(hist.lastChild);
+        toast("Image ready — made on this phone");
+        return;
+      }
+      $("genBar").style.width = pct + "%";
+      $("genStep").textContent = steps[Math.min(steps.length-1, Math.floor(pct/22))];
+      $("genMeta").textContent = "step " + Math.floor(pct/5) + " / 20 · on-device · no internet";
+    }, 130);
+  }
+  $("genBtn").addEventListener("click", function(){ generate(false); });
+  $("varBtn").addEventListener("click", function(){ generate(true); });
+  $("dlImgBtn").addEventListener("click", function(){
+    var a = document.createElement("a");
+    a.href = $("artCanvas").toDataURL("image/png");
+    a.download = "offline-ai-image.png";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    toast("PNG saved");
+  });
+
+  /* ---------- files ---------- */
+  var SAMPLES = [
+    { name:"Biology-Notes-Chapter-4.pdf", meta:"PDF · 2.4 MB · 18 pages", tag:"PDF", color:"#ff9d7a",
+      title:"Biology Notes — Chapter 4",
+      metaLine:"18 pages · summarised on-device in 3.1s",
+      summary:"The chapter explains how cells produce and use energy. Photosynthesis stores light energy as sugar in plant cells, while respiration releases that energy in both plant and animal cells. Enzymes control the speed of these reactions and work best at a specific temperature and pH.",
+      points:["Photosynthesis: sunlight + water + CO₂ → sugar + oxygen (in chloroplasts).",
+              "Respiration releases energy from sugar; it happens in mitochondria.",
+              "Enzymes are biological catalysts — heat or wrong pH can denature them.",
+              "Exam focus: labelled diagrams of chloroplast and mitochondria."] },
+    { name:"essay-my-village.txt", meta:"Text · 6 KB · 842 words", tag:"TXT", color:"#2dd4a7",
+      title:"Essay — My Village",
+      metaLine:"842 words · summarised on-device in 0.8s",
+      summary:"A descriptive essay about village life: green fields, a river, the morning sounds of birds and farmers, and the sense of community. The writer contrasts the peace of the village with city noise and ends by saying the village is where the heart feels at home.",
+      points:["Setting: fields, river and old banyan tree at the village centre.",
+              "Daily life: farming, school, evening gatherings at the chaupal.",
+              "Theme: simplicity, nature and belonging over city rush.",
+              "Tone: warm and nostalgic, written in first person."] },
+    { name:"app-main-code.js", meta:"JavaScript · 14 KB · 412 lines", tag:"JS", color:"#f5b942",
+      title:"Code — app-main-code.js",
+      metaLine:"412 lines · analysed on-device in 1.4s",
+      summary:"This file is the entry point of a small web app. It sets up routing between screens, handles button clicks, saves user settings, and renders lists from data. Two functions repeat similar logic and could be merged; error handling is missing around the data-loading step.",
+      points:["Main parts: router, event handlers, settings storage, list rendering.",
+              "Possible bug: data load has no try/catch — a failure breaks the screen.",
+              "Refactor tip: merge the two duplicate render helpers into one.",
+              "Overall: clean structure, easy to extend."] }
+  ];
+  var sf = $("sampleFiles");
+  SAMPLES.forEach(function(s){
+    var b = document.createElement("button"); b.className = "file";
+    b.innerHTML = '<span class="fic" style="background:' + s.color + '22;color:' + s.color + '">' + s.tag + "</span>" +
+      "<span><b>" + esc(s.name) + "</b><small>" + esc(s.meta) + "</small></span>" +
+      '<span class="go"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg></span>';
+    b.addEventListener("click", function(){ showSummary(s); });
+    sf.appendChild(b);
+  });
+  function showSummary(s){
+    var scan = $("scanBox"), box = $("summaryBox");
+    box.classList.remove("on"); scan.classList.add("on");
+    var msgs = ["Reading file on-device…","Extracting text…","Finding key points…"];
+    var i = 0; $("scanTxt").textContent = msgs[0];
+    var iv = setInterval(function(){
+      i++;
+      if (i < msgs.length){ $("scanTxt").textContent = msgs[i]; return; }
+      clearInterval(iv); scan.classList.remove("on");
+      box.innerHTML =
+        '<h4><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg>' + esc(s.title) + "</h4>" +
+        '<div class="meta">' + esc(s.metaLine) + "</div><p>" + esc(s.summary) + "</p><ul>" +
+        s.points.map(function(p){ return "<li>" + esc(p) + "</li>"; }).join("") + "</ul>";
+      box.classList.add("on");
+      box.scrollIntoView({ behavior:"smooth", block:"nearest" });
+    }, 650);
+  }
+  $("dropBtn").addEventListener("click", function(){ $("fileInput").click(); });
+  $("fileInput").addEventListener("change", function(){
+    var f = this.files && this.files[0];
+    if (!f) return;
+    if (!/\.(txt|md)$/i.test(f.name)){
+      toast("Demo reads .txt files — real app handles PDF/DOCX too");
+      showSummary({ title:f.name, metaLine:(f.size/1024).toFixed(0) + " KB · demo summary",
+        summary:"In the real app, this document is parsed on your phone and summarised by the loaded model. Nothing is uploaded anywhere.",
+        points:["Text extracted locally on the device.","Key points picked by the on-device model.","Ask follow-up questions about the file in Chat."] });
+      this.value = ""; return;
+    }
+    var reader = new FileReader();
+    reader.onload = function(){
+      var text = String(reader.result || "");
+      var words = text.trim().split(/\s+/).filter(Boolean);
+      var sentences = text.replace(/\s+/g," ").split(/(?<=[.!?])\s+/).filter(function(s){ return s.length > 40; });
+      var top = sentences.slice(0,3);
+      showSummary({ title:f.name,
+        metaLine:words.length + " words · ~" + Math.max(1, Math.round(words.length/200)) + " min read · on-device",
+        summary: top.length ? top.join(" ") : text.slice(0, 320) + (text.length > 320 ? "…" : ""),
+        points:["Total length: " + words.length + " words.",
+                "Opening idea: " + (sentences[0] ? sentences[0].slice(0,110) : "—"),
+                "Summarised locally — the file never left this device."] });
+    };
+    reader.readAsText(f);
+    this.value = "";
+  });
+
+  /* ---------- settings ---------- */
+  $("themeToggle").addEventListener("change", function(){
+    $("phone").classList.toggle("light", !this.checked);
+    toast(this.checked ? "Dark theme on" : "Light theme on");
+  });
+  $("voiceToggle").addEventListener("change", function(){
+    voiceOn = this.checked;
+    toast(voiceOn ? "Voice replies on" : "Voice replies off");
+    if (voiceOn) speak("Voice replies are on. I will speak my answers.");
+    else if ("speechSynthesis" in window) speechSynthesis.cancel();
+  });
+  $("tempRange").addEventListener("input", function(){
+    $("tempVal").textContent = (this.value/100).toFixed(1);
+  });
+
+  /* QR placeholder (deterministic pattern with finder squares) */
+  (function drawQR(){
+    var n = 25, cell = 100/n, r = rng(424242), rects = "";
+    function finder(x,y){
+      return '<rect x="' + x*cell + '" y="' + y*cell + '" width="' + 7*cell + '" height="' + 7*cell + '" fill="#0a1410"/>' +
+             '<rect x="' + (x+1)*cell + '" y="' + (y+1)*cell + '" width="' + 5*cell + '" height="' + 5*cell + '" fill="#fff"/>' +
+             '<rect x="' + (x+2)*cell + '" y="' + (y+2)*cell + '" width="' + 3*cell + '" height="' + 3*cell + '" fill="#0a1410"/>';
+    }
+    for (var y=0;y<n;y++) for (var x=0;x<n;x++){
+      var inFinder = (x<8&&y<8)||(x>n-9&&y<8)||(x<8&&y>n-9);
+      if (!inFinder && r() > .52)
+        rects += '<rect x="' + x*cell + '" y="' + y*cell + '" width="' + cell + '" height="' + cell + '" fill="#0a1410"/>';
+    }
+    $("qrBox").innerHTML = '<svg viewBox="0 0 100 100" role="img" aria-label="QR placeholder">' + rects +
+      finder(0,0) + finder(n-7,0) + finder(0,n-7) + "</svg>";
+  })();
+
+  $("apiToggle").addEventListener("change", function(){
+    $("apiCard").classList.toggle("on", this.checked);
+    toast(this.checked ? "Local API server running on Wi-Fi" : "API server stopped");
+  });
+  $("copyEndpoint").addEventListener("click", function(){
+    copyText($("endpointTxt").textContent, "Endpoint copied");
+  });
+  $("ollamaBtn").addEventListener("click", function(){
+    var btn = this, addr = $("ollamaInput").value.trim();
+    if (!addr){ toast("Enter your computer's address first"); return; }
+    btn.disabled = true; btn.textContent = "Connecting…";
+    $("ollamaStatus").textContent = "Looking for Ollama at " + addr + " …";
+    setTimeout(function(){
+      btn.disabled = false; btn.textContent = "Connected ✓";
+      $("ollamaStatus").textContent = "Connected (demo) · llama3.2 available from your computer";
+      toast("Ollama connected — bigger model ready");
+      setTimeout(function(){ btn.textContent = "Reconnect"; }, 1600);
+    }, 1300);
+  });
+})();
+</script>
+</body>
+</html>
