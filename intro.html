@@ -1913,7 +1913,7 @@ html.is-scrolling .preview .browser-bar .url{animation-play-state:paused!importa
   });
 })();
 </script>
-<!-- dt-chatbot-2026-12-28-knowledge -->
+<!-- dt-chatbot-2026-12-28-knowledge-fallback -->
 <style>
 #dtChatBtn{position:fixed;right:16px;bottom:16px;z-index:9999;width:60px;height:60px;border-radius:50%;border:1px solid #d4af37;background:linear-gradient(145deg,#1a1608,#000);color:#f5d76e;font-size:26px;cursor:pointer;box-shadow:0 8px 28px rgba(212,175,55,.35)}
 #dtChat{position:fixed;right:16px;bottom:88px;z-index:9999;width:min(360px,calc(100vw - 32px));max-height:min(540px,calc(100dvh - 120px));display:none;flex-direction:column;background:#0b0b0f;border:1px solid rgba(212,175,55,.55);border-radius:20px;overflow:hidden;color:#f5efe0;font-family:system-ui,sans-serif;box-shadow:0 18px 50px rgba(0,0,0,.6)}
@@ -1941,7 +1941,7 @@ html.is-scrolling .preview .browser-bar .url{animation-play-state:paused!importa
 <script>
 (function(){
 var btn=document.getElementById('dtChatBtn'),box=document.getElementById('dtChat'),msgs=document.getElementById('dtMsgs'),chips=document.getElementById('dtChips'),form=document.getElementById('dtForm'),input=document.getElementById('dtInput');
-var lead={step:0,name:'',business:'',need:''};
+var lead={step:0,name:'',business:'',need:'',question:''};
 function add(t,who){var d=document.createElement('div');d.className='dtMsg '+(who==='u'?'dtUser':'dtBot');d.textContent=t;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight}
 function chip(label){var b=document.createElement('button');b.type='button';b.className='dtChip';b.textContent=label;b.onclick=function(){ask(label)};chips.appendChild(b)}
 ['Qeemat kya hai?','Kitna waqt lagega?','Kya banate hain?','Kaam kese shuru hoga?','Misaal dikhayen','Baat karni hai'].forEach(chip);
@@ -1949,7 +1949,9 @@ function reply(q){
  q=q.toLowerCase();
  if(lead.step===1){lead.name=q;lead.step=2;return 'Shukriya '+q+'! Aap ke karobar ka naam aur qisam kya hai? (masalan: restaurant, clinic, boutique)'}
  if(lead.step===2){lead.business=q;lead.step=3;return 'Theek hai. Aap ko kya chahiye — website, Android app, ya dono?'}
- if(lead.step===3){lead.need=q;lead.step=0;return 'Ye raha aap ka khulasa, copy karke hamen bhej den:\nNaam: '+lead.name+'\nKarobar: '+lead.business+'\nZaroorat: '+lead.need+'\nHam pehle scope aur qeemat saaf likh kar denge, pasand aye to kaam shuru hoga.'}
+ if(lead.step===3){lead.need=q;lead.step=0;return 'Ye raha aap ka khulasa, copy karke Yousaf ko bhej den:\nNaam: '+lead.name+'\nKarobar: '+lead.business+'\nZaroorat: '+lead.need+'\nHam pehle scope aur qeemat saaf likh kar denge, pasand aye to kaam shuru hoga.'}
+ if(lead.step===4){lead.name=q;lead.step=5;return 'Shukriya. Aap ke karobar ka naam aur qisam kya hai?'}
+ if(lead.step===5){lead.business=q;lead.step=0;return 'Ye raha khulasa, copy karke Yousaf ko bhej den, wo khud jawab denge:\nNaam: '+lead.name+'\nKarobar: '+lead.business+'\nSawal: '+lead.question}
  if(/qeemat|price|cost|kitne|package/.test(q))return 'Website packages:\n• Basic $80 — 3 pages, 5 din\n• Business $150 — 6 pages, 7 din\n• Premium $300 — 10 pages, 10 din\nAndroid app ki qeemat kaam dekh kar saaf batai jati hai.';
  if(/waqt|time|din|days|kitna.*lagega/.test(q))return 'Website: Basic 5 din, Business 7 din, Premium 10 din. App ka waqt features par hai, pehle saaf bata diya jata hai.';
  if(/kya banate|services|website|app|android/.test(q))return 'Ham banate hain:\n• Karobar ki websites (menu, qeematain, location, order/booking)\n• Android apps\n• Online dukaan aur booking wale page\nSab mobile par smooth chalta hai.';
@@ -1964,7 +1966,7 @@ function reply(q){
  if(/guarantee|rank|google.*top|sales/.test(q))return 'Sach ye hai: ranking ya sales ki guarantee koi nahi de sakta. Ham saaf website, sahi structure aur tez speed ki zimmedari lete hain.';
  if(/app.*qeemat|mobile app|android app.*price/.test(q))return 'Android app ki qeemat features dekh kar saaf batai jati hai, pehle scope likh kar milega. Website $80 se shuru hai.';
  if(/salam|hello|hi|assalam/.test(q))return 'Wa Alaikum Assalam! Main Developer Team ka assistant hoon. Qeemat, waqt ya services — jo poochna hai poochhen, ya neeche wale button dabayen.';
- return 'Samajh nahi aya, maazrat. Qeemat, waqt, services ya kaam shuru karne ke bare me poochhen — ya "Baat karni hai" likhen, ham tafseel le lete hain.';
+ lead.question=q;lead.step=4;return 'Ye sawal Yousaf se poochna parega, main andaza nahi lagaunga. Aap ka naam kya hai? Main sawal note karke khulasa bana deta hoon jo aap Yousaf ko bhej saken.';
 }
 function ask(t){add(t,'u');setTimeout(function(){add(reply(t),'b')},350)}
 btn.onclick=function(){box.classList.toggle('open');if(box.classList.contains('open')&&!msgs.children.length)add('Assalam o Alaikum! Main Developer Team ka assistant hoon. Website ya Android app ke bare me jo poochna hai, poochhen.','b');input.focus()};
