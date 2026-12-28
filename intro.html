@@ -1913,7 +1913,7 @@ html.is-scrolling .preview .browser-bar .url{animation-play-state:paused!importa
   });
 })();
 </script>
-<!-- dt-chatbot-2026-12-28-higher110-bigger10 -->
+<!-- dt-chatbot-2026-12-29-memory-contact-v2 -->
 <style>
 #dtChatBtn{position:fixed;right:20px;bottom:110px;z-index:9999;width:77px;height:77px;border-radius:50%;border:1px solid #d4af37;background:linear-gradient(145deg,#1a1608,#000);color:#f5d76e;font-size:34px;cursor:pointer;box-shadow:0 10px 32px rgba(212,175,55,.4)}
 #dtChat{position:fixed;right:20px;bottom:199px;z-index:9999;width:min(360px,calc(100vw - 40px));max-height:min(540px,calc(100dvh - 230px));display:none;flex-direction:column;background:#0b0b0f;border:1px solid rgba(212,175,55,.55);border-radius:20px;overflow:hidden;color:#f5efe0;font-family:system-ui,sans-serif;box-shadow:0 18px 50px rgba(0,0,0,.6)}
@@ -1940,36 +1940,328 @@ html.is-scrolling .preview .browser-bar .url{animation-play-state:paused!importa
 </div>
 <script>
 (function(){
+"use strict";
 var btn=document.getElementById('dtChatBtn'),box=document.getElementById('dtChat'),msgs=document.getElementById('dtMsgs'),chips=document.getElementById('dtChips'),form=document.getElementById('dtForm'),input=document.getElementById('dtInput');
-var lead={step:0,name:'',business:'',need:'',question:''};
-function add(t,who){var d=document.createElement('div');d.className='dtMsg '+(who==='u'?'dtUser':'dtBot');d.textContent=t;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight}
+var KEY='dtChatMemoryV2';
+var mem={name:'',business:'',need:'',budget:'',lastTopic:'',lastIntent:'',lastAnswer:'',question:'',summary:'',contactDone:false,visits:0,history:[]};
+try{var saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved&&typeof saved==='object'){for(var k in mem){if(saved[k]!==undefined)mem[k]=saved[k]}}}catch(e){}
+if(!Array.isArray(mem.history))mem.history=[];
+var flow={awaiting:null,mode:''};
+var opened=false;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(mem))}catch(e){}}
+function clean(s){return String(s||'').replace(/\s+/g,' ').trim()}
+function norm(s){return clean(s).toLowerCase().replace(/[?!.,;:]/g,' ')}
+function title(s){s=clean(s);return s?s.charAt(0).toUpperCase()+s.slice(1):s}
+function add(t,who,skipHistory){
+ var d=document.createElement('div');d.className='dtMsg '+(who==='u'?'dtUser':'dtBot');d.textContent=t;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;
+ if(!skipHistory){mem.history.push({t:t,who:who});if(mem.history.length>30)mem.history=mem.history.slice(-30);save()}
+ return d;
+}
+function addCopyButton(summary){
+ var b=document.createElement('button');b.type='button';b.className='dtChip';b.textContent='Khulasa copy karen';b.style.marginTop='8px';
+ b.onclick=function(){
+  function done(){b.textContent='Copy ho gaya ✓'}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(summary).then(done,function(){b.textContent='Copy nahi hua, text select kar len'})}
+  else{var ta=document.createElement('textarea');ta.value=summary;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){b.textContent='Copy nahi hua, text select kar len'}ta.remove()}
+ };
+ var wrap=document.createElement('div');wrap.className='dtMsg dtBot';wrap.appendChild(b);msgs.appendChild(wrap);msgs.scrollTop=msgs.scrollHeight;
+}
 function chip(label){var b=document.createElement('button');b.type='button';b.className='dtChip';b.textContent=label;b.onclick=function(){ask(label)};chips.appendChild(b)}
 ['Qeemat kya hai?','Kitna waqt lagega?','Kya banate hain?','Kaam kese shuru hoga?','Misaal dikhayen','Baat karni hai'].forEach(chip);
-function reply(q){
- q=q.toLowerCase();
- if(lead.step===1){lead.name=q;lead.step=2;return 'Shukriya '+q+'! Aap ke karobar ka naam aur qisam kya hai? (masalan: restaurant, clinic, boutique)'}
- if(lead.step===2){lead.business=q;lead.step=3;return 'Theek hai. Aap ko kya chahiye — website, Android app, ya dono?'}
- if(lead.step===3){lead.need=q;lead.step=0;return 'Ye raha aap ka khulasa, copy karke Yousaf ko bhej den:\nNaam: '+lead.name+'\nKarobar: '+lead.business+'\nZaroorat: '+lead.need+'\nHam pehle scope aur qeemat saaf likh kar denge, pasand aye to kaam shuru hoga.'}
- if(lead.step===4){lead.name=q;lead.step=5;return 'Shukriya. Aap ke karobar ka naam aur qisam kya hai?'}
- if(lead.step===5){lead.business=q;lead.step=0;return 'Ye raha khulasa, copy karke Yousaf ko bhej den, wo khud jawab denge:\nNaam: '+lead.name+'\nKarobar: '+lead.business+'\nSawal: '+lead.question}
- if(/qeemat|price|cost|kitne|package/.test(q))return 'Website packages:\n• Basic $80 — 3 pages, 5 din\n• Business $150 — 6 pages, 7 din\n• Premium $300 — 10 pages, 10 din\nAndroid app ki qeemat kaam dekh kar saaf batai jati hai.';
- if(/waqt|time|din|days|kitna.*lagega/.test(q))return 'Website: Basic 5 din, Business 7 din, Premium 10 din. App ka waqt features par hai, pehle saaf bata diya jata hai.';
- if(/kya banate|services|website|app|android/.test(q))return 'Ham banate hain:\n• Karobar ki websites (menu, qeematain, location, order/booking)\n• Android apps\n• Online dukaan aur booking wale page\nSab mobile par smooth chalta hai.';
- if(/shuru|process|kese|how/.test(q))return 'Tareeqa saada hai:\n1. Aap apni zaroorat batayen\n2. Ham scope aur qeemat saaf likh kar den\n3. Pasand aye to kaam shuru, beech me preview bhi milega\n4. Tayyar website/app aap ke hawale';
- if(/misaal|example|portfolio|sample|kaam dikha/.test(q))return 'Hamara kaam yahin is page par hai, neeche scroll karke dekhen. Sample websites: https://yousafj-dev.github.io/quizistan-website/samples.html';
- if(/baat|contact|whatsapp|order|deal|shuru kar/.test(q)){lead.step=1;return 'Zaroor! Pehle aap ka naam kya hai?'}
- if(/yousaf|developer team|kon|who|taaruf|about/.test(q))return 'Shahzada Yousaf — Developer Team. Full-Stack Web & Mobile App Developer. Next.js, React, Flutter aur Firebase me kaam karte hain. Rate $12/hour.';
- if(/skill|technology|stack|next|react|flutter|firebase/.test(q))return 'Skills: Next.js, React, Flutter, Firebase, JavaScript, responsive design. Websites aur Android apps dono.';
- if(/rate|hour|ghanta/.test(q))return 'Rate $12/hour hai. Website packages: Basic $80, Business $150, Premium $300.';
- if(/vibeshort|quizistan|job updates|project|portfolio|kaam/.test(q))return 'Hamare projects:\n• VibeShort — short video Android app\n• Quizistan Academy — board exam prep app\n• Pakistan Job Updates — https://www.pakistanjobupdates.info\n• Sample websites — https://yousafj-dev.github.io/quizistan-website/samples.html\n• My Choice fashion — https://yousafj-dev.github.io/quizistan-website/fashion.html';
- if(/payment|advance|milestone|paisa|pay/.test(q))return 'Payment marhalon me hoti hai: pehle scope aur qeemat saaf, phir kaam ke hison par payment. Koi chhupa kharcha nahi.';
- if(/guarantee|rank|google.*top|sales/.test(q))return 'Sach ye hai: ranking ya sales ki guarantee koi nahi de sakta. Ham saaf website, sahi structure aur tez speed ki zimmedari lete hain.';
- if(/app.*qeemat|mobile app|android app.*price/.test(q))return 'Android app ki qeemat features dekh kar saaf batai jati hai, pehle scope likh kar milega. Website $80 se shuru hai.';
- if(/salam|hello|hi|assalam/.test(q))return 'Wa Alaikum Assalam! Main Developer Team ka assistant hoon. Qeemat, waqt ya services — jo poochna hai poochhen, ya neeche wale button dabayen.';
- lead.question=q;lead.step=4;return 'Ye sawal Yousaf se poochna parega, main andaza nahi lagaunga. Aap ka naam kya hai? Main sawal note karke khulasa bana deta hoon jo aap Yousaf ko bhej saken.';
+
+function pick(intent,variants){
+ var options=variants.filter(function(v){return v!==mem.lastAnswer});
+ if(!options.length)options=variants;
+ var seed=(mem.history.length+String(intent).length)%options.length;
+ var out=options[seed];
+ mem.lastIntent=intent;mem.lastAnswer=out;save();return out;
 }
-function ask(t){add(t,'u');setTimeout(function(){add(reply(t),'b')},350)}
-btn.onclick=function(){box.classList.toggle('open');if(box.classList.contains('open')&&!msgs.children.length)add('Assalam o Alaikum! Main Developer Team ka assistant hoon. Website ya Android app ke bare me jo poochna hai, poochhen.','b');input.focus()};
+function who(){return mem.name?', '+mem.name:''}
+function extract(raw,q){
+ var m;
+ m=raw.match(/(?:mera naam|my name is|name is)\s+([A-Za-z][A-Za-z ]{1,30})/i)||raw.match(/^main\s+([A-Za-z]{2,20})\s+hoon\b/i);
+ if(m&&!/website|app|karobar|business|^kya\b|^what\b/i.test(m[1]))mem.name=title(m[1].replace(/\s+(hai|hoon)$/i,''));
+ m=raw.match(/(?:mera karobar|meri dukaan|mera business|my business is|business name is)\s+(?:hai\s+)?([A-Za-z0-9&' -]{2,50})/i);
+ if(m)mem.business=title(m[1]);
+ if(flow.awaiting==='business'&&raw.length>1)mem.business=title(raw);
+ if(!mem.business){
+  var types=['restaurant','cafe','clinic','dental clinic','salon','parlour','parlor','boutique','academy','school','pharmacy','bakery','hotel','gym','store','dukaan','shop'];
+  for(var i=0;i<types.length;i++){if(q.indexOf(types[i])>-1&&(/(mera|meri|hamara|hamari|my|our)/.test(q)||flow.awaiting==='business')){mem.business=title(types[i]);break}}
+ }
+ if(/\bdono\b|website.*app|app.*website/.test(q))mem.need='Website aur Android app dono';
+ else if(/online dukaan|online store|ecommerce|e-commerce/.test(q))mem.need='Online dukaan / ecommerce website';
+ else if(/booking|appointment/.test(q)&&/website|page|system|chahiye/.test(q))mem.need='Booking wali website';
+ else if(/\bapp\b|android|mobile application/.test(q)&&/chahiye|banana|banani|banwana|need|want/.test(q))mem.need='Android app';
+ else if(/website|web site|site\b/.test(q)&&/chahiye|banana|banani|banwana|need|want/.test(q))mem.need='Website';
+ m=q.match(/(?:budget|qeemat|price|paisay|paise|rupay|dollar|\$|usd)\D{0,12}(\d{2,6})/)||q.match(/\$\s*(\d{2,6})/);
+ if(m)mem.budget='$'+m[1];
+ save();
+}
+function intentOf(q){
+ if(/bhool jao|reset|memory saaf|data delete/.test(q))return 'reset';
+ if(/mera naam kya|my name|main kon hoon|maine kya kaha|meri maloomat|kya yaad hai/.test(q))return 'recall';
+ if(/shukriya|thanks|thank you|meherbani/.test(q))return 'thanks';
+ if(/allah hafiz|khuda hafiz|bye|phir milte/.test(q))return 'bye';
+ if(/baat karni|contact|rabta|whatsapp|call kar|order kar|deal kar|book kar|shuru karna hai|kaam shuru karen|baat karo|message kar/.test(q))return 'contact';
+ if(/(app|android).*(qeemat|price|cost|charges|kitne|rate)|(qeemat|price|cost).*(app|android)/.test(q))return 'appPrice';
+ if(/budget|mere paas.*(dollar|\$)|itne paisay/.test(q)&&/\d/.test(q))return 'budget';
+ if(/qeemat|keemat|price|cost|charges|package|kitne paisay|kitna kharcha|rate kya/.test(q))return 'price';
+ if(/waqt|time lagega|kitne din|duration|kab tak|deadline|jaldi/.test(q))return 'time';
+ if(/payment|advance|installment|qist|milestone|paisa kese|pay kese/.test(q))return 'payment';
+ if(/guarantee|rank|google.*top|sales barh|customers milenge/.test(q))return 'guarantee';
+ if(/misaal|example|sample|portfolio|kaam dikha|purana kaam|projects? dikha/.test(q))return 'examples';
+ if(/vibeshort|quizistan|job updates|projects? kya|kya banaya hai/.test(q))return 'projects';
+ if(/skill|technology|stack|next js|react|flutter|firebase|programming/.test(q))return 'skills';
+ if(/yousaf kon|developer team kon|aap kon|tum kon|about|taaruf|who are you/.test(q))return 'about';
+ if(/tareeqa|process|kaam kese|kese shuru|how.*start|steps?/.test(q))return 'process';
+ if(/kya banate|services|kya bana sakte|offer|website banate|app banate/.test(q))return 'services';
+ if(/rate|per hour|ghanta/.test(q))return 'rate';
+ if(/assalam|salam|hello|hi\b|hey/.test(q))return 'greeting';
+ return '';
+}
+function priceAnswer(){
+ mem.lastTopic='price';
+ var lead=mem.business?('Aap ke '+mem.business+' ke liye website packages ye hain'):'Website packages ye hain';
+ return pick('price',[
+  lead+who()+':\n• Basic $80 — 3 pages, 5 din\n• Business $150 — 6 pages, 7 din\n• Premium $300 — 10 pages, 10 din\nAndroid app ki qeemat features dekh kar saaf batai jati hai.',
+  'Qeemat ka seedha hisaab ye hai:\n• $80 Basic (3 pages, 5 din)\n• $150 Business (6 pages, 7 din)\n• $300 Premium (10 pages, 10 din)\nApp ho to pehle features sun kar scope aur qeemat likh kar milegi.',
+  'Teen website package hain'+who()+': Basic $80, Business $150 aur Premium $300. Pages aur waqt package ke hisaab se barhta hai. Aap ka budget bata den to main munasib wala chunn kar de dun.'
+ ]);
+}
+function appPriceAnswer(){
+ mem.lastTopic='appPrice';
+ return pick('appPrice',[
+  'Android app ki qeemat features par hai'+who()+': login, online data, payment ya sirf maloomat wala app — har ek ka kaam mukhtalif hai. Features bata den, Yousaf scope aur qeemat saaf likh kar denge.',
+  'App ka ek fixed rate nahi rakha, kyunke chhota app aur bara system ek jaisa nahi hota. Aap ye bata den app me kya kya hoga, phir qeemat andaze se nahi, likh kar milegi.',
+  'Website $80 se shuru hai, lekin app ki qeemat pehle kaam samajh kar tay hoti hai. Agar chahen to main aap ki zaroorat note karke Yousaf ke liye khulasa bana dun.'
+ ]);
+}
+function timeAnswer(){
+ mem.lastTopic='time';
+ return pick('time',[
+  'Website ka waqt package par hai: Basic 5 din, Business 7 din, Premium 10 din. App ka waqt features dekh kar pehle din saaf bata diya jata hai.',
+  'Chhoti website aam tor par 5 din me tayyar ho jati hai'+who()+'. Bari website 7 se 10 din leti hai. App ke liye pehle scope banta hai, phir waqt pakka likha jata hai.',
+  'Waqt ka hisaab ye hai: $80 wala package 5 din, $150 wala 7 din, $300 wala 10 din. Beech me preview bhi milta rahega taake aap ko pata ho kaam kahan pohancha.'
+ ]);
+}
+function summaryText(){
+ var lines=['Assalam o Alaikum Yousaf, main Developer Team se rabta karna chahta/chahti hoon.'];
+ if(mem.name)lines.push('Naam: '+mem.name);
+ if(mem.business)lines.push('Karobar: '+mem.business);
+ if(mem.need)lines.push('Zaroorat: '+mem.need);
+ if(mem.budget)lines.push('Budget: '+mem.budget);
+ if(mem.question)lines.push('Sawal: '+mem.question);
+ lines.push('Baraye meherbani scope aur qeemat saaf bata den.');
+ return lines.join('\n');
+}
+function finishContact(){
+ flow.awaiting=null;flow.mode='';mem.contactDone=true;mem.summary=summaryText();mem.lastTopic='contact';save();
+ var intro=pick('summary',[
+  'Ho gaya'+who()+'. Ye khulasa tayyar hai — neeche wale button se copy karke Yousaf ko bhej den:',
+  'Bas, maloomat mukammal hai. Is khulase ko copy karke Yousaf ko bhej den, aage scope aur qeemat saaf milegi:',
+  'Shukriya, ab dobara kuch poochne ki zaroorat nahi. Ye raha aap ka khulasa:'
+ ]);
+ return {text:intro+'\n\n'+mem.summary,summary:mem.summary};
+}
+function askMissing(){
+ var fields=[['name','Aap ka naam kya hai?'],['business','Aap ke karobar ka naam aur qisam kya hai? Masalan restaurant, clinic ya boutique.'],['need','Aap ko kya chahiye — website, Android app, ya dono?']];
+ for(var i=0;i<fields.length;i++){
+  if(!mem[fields[i][0]]){
+   flow.awaiting=fields[i][0];
+   var q=fields[i][1];
+   if(mem.lastAnswer===q)q='Sirf ye reh gaya hai: '+q.charAt(0).toLowerCase()+q.slice(1);
+   mem.lastAnswer=q;save();return q;
+  }
+ }
+ return finishContact();
+}
+function startContact(){
+ flow.mode='contact';
+ if(mem.contactDone&&mem.summary){
+  mem.lastTopic='contact';
+  var again=pick('contactAgain',[
+   'Aap ka khulasa pehle se tayyar hai'+who()+', dobara shuru karne ki zaroorat nahi. Neeche copy wala button hai — wahi Yousaf ko bhej den. Kuch badalna ho to bata den, main update kar dunga.',
+   'Maloomat mere paas mehfooz hai, is liye wohi sawal dobara nahi poochunga. Tayyar khulasa copy karke bhej den; naam, karobar ya zaroorat badalni ho to bas likh den.'
+  ]);
+  return {text:again+'\n\n'+mem.summary,summary:mem.summary};
+ }
+ if(mem.name||mem.business||mem.need){
+  var known=[];
+  if(mem.name)known.push('naam '+mem.name);
+  if(mem.business)known.push('karobar '+mem.business);
+  if(mem.need)known.push('zaroorat '+mem.need);
+  var first=askMissing();
+  if(typeof first==='string')return 'Zaroor. Jo maloomat pehle se hai wo yaad hai ('+known.join(', ')+'), dobara nahi poochunga. '+first;
+  return first;
+ }
+ return pick('contactStart',[
+  'Zaroor, rabta karwa deta hoon. Pehle aap ka naam kya hai?',
+  'Bilkul. Main chhota sa khulasa bana deta hoon taake Yousaf ko sab ek saath mil jaye. Aap ka naam kya hai?',
+  'Theek hai, teen cheezein note kar leta hoon, phir khulasa tayyar. Shuruaat naam se karte hain — aap ka naam?'
+ ]) && (flow.awaiting='name',mem.lastAnswer);
+}
+function answerIntent(intent,q){
+ if(intent==='price')return priceAnswer();
+ if(intent==='appPrice')return appPriceAnswer();
+ if(intent==='time')return timeAnswer();
+ if(intent==='budget'){
+  mem.lastTopic='budget';var amount=parseInt((mem.budget||'').replace(/\D/g,''),10)||0;
+  var fit=amount<80?'Is budget me poori website mushkil hogi, lekin Yousaf chhota sa pehla hissa tajweez kar sakte hain.':amount<150?'Is budget me Basic package ($80, 3 pages, 5 din) araam se aa jayega.':amount<300?'Is budget me Business package ($150, 6 pages, 7 din) munasib rahega.':'Is budget me Premium package ($300, 10 pages, 10 din) tak ja sakte hain.';
+  return pick('budget',['Budget note kar liya: '+mem.budget+'. '+fit+' Chahen to main rabte ka khulasa bana dun?','Theek hai'+who()+', '+mem.budget+' yaad rakh liya hai. '+fit]);
+ }
+ if(intent==='services'){mem.lastTopic='services';return pick('services',[
+  'Ham karobar ki websites, Android apps, online dukaan aur booking wale page banate hain. Sab mobile par smooth chalta hai'+(mem.business?(', '+mem.business+' ke liye bhi aisa hi setup ho sakta hai'):'')+'.',
+  'Do bari services hain: websites aur Android apps. Website me menu, qeematain, location aur order/booking button lag sakta hai; app aap ki zaroorat ke hisaab se banta hai.',
+  'Website ho ya app, kaam aap ke karobar ke hisaab se banta hai — tayyar template thopne wala hisaab nahi. Aap ko kis qisam ka kaam chahiye?'
+ ])}
+ if(intent==='process'){mem.lastTopic='process';return pick('process',[
+  'Tareeqa saada hai:\n1. Aap zaroorat batayen\n2. Scope aur qeemat saaf likh kar mile\n3. Pasand aye to kaam shuru, beech me preview\n4. Tayyar website/app aap ke hawale',
+  'Pehle baat cheet, phir likha hua scope aur qeemat. Aap ki manzoori ke baghair kaam shuru nahi hota, aur beech me preview dekh kar aap tabdeeli bhi bata sakte hain.',
+  'Shuruaat is chat se ho sakti hai: naam, karobar aur zaroorat note karke main khulasa bana dunga. Phir Yousaf scope aur qeemat saaf bhejenge.'
+ ])}
+ if(intent==='examples'){mem.lastTopic='examples';return pick('examples',[
+  'Hamara kaam isi page par neeche hai. Sample websites yahan dekhen: https://yousafj-dev.github.io/quizistan-website/samples.html',
+  'Misaal ke tor par sample websites khol kar dekhen: https://yousafj-dev.github.io/quizistan-website/samples.html — restaurant, dental aur clothing ke namoonay hain.',
+  'Isi page par live projects ke link hain. Aap ke karobar jaisi misaal chahiye to karobar ki qisam bata den, main usi hisaab se samjha dunga.'
+ ])}
+ if(intent==='projects'){mem.lastTopic='projects';return pick('projects',[
+  'Hamare projects:\n• VibeShort — short video Android app\n• Quizistan Academy — board exam prep app\n• Pakistan Job Updates — https://www.pakistanjobupdates.info\n• Sample websites — https://yousafj-dev.github.io/quizistan-website/samples.html',
+  'Purane kaam me VibeShort app, Quizistan Academy, Pakistan Job Updates aur My Choice fashion website shamil hain. Jo live hai, us ka link isi page par mil jayega.',
+  'Apps bhi banaye hain aur websites bhi — VibeShort aur Quizistan apps hain, Pakistan Job Updates live website hai. Aap ko app chahiye ya website?'
+ ])}
+ if(intent==='skills'){mem.lastTopic='skills';return pick('skills',[
+  'Skills: Next.js, React, Flutter, Firebase aur JavaScript. Websites aur Android apps dono isi stack par bante hain.',
+  'Kaam Next.js/React se website aur Flutter se Android app par hota hai, peeche Firebase ka data system lagta hai.',
+  'Short me: web ke liye Next.js/React, app ke liye Flutter, data ke liye Firebase. Responsive design har kaam me shamil hai.'
+ ])}
+ if(intent==='about'){mem.lastTopic='about';return pick('about',[
+  'Shahzada Yousaf — Developer Team ke founder. Full-Stack Web & Mobile App Developer hain, rate $12/hour hai.',
+  'Ye Developer Team hai, chalane wale Shahzada Yousaf hain. Websites aur Android apps banate hain, Next.js, React aur Flutter me.',
+  'Main Yousaf ki team ka assistant hoon. Yousaf khud websites aur apps banate hain; main yahan sawalon ke jawab aur rabte ka khulasa tayyar karta hoon.'
+ ])}
+ if(intent==='rate'){mem.lastTopic='rate';return pick('rate',[
+  'Rate $12/hour hai. Lekin website packages fixed hain: Basic $80, Business $150, Premium $300 — wahan ghanton ka hisaab nahi lagta.',
+  'Ghante ka rate $12 hai'+who()+'. Zyada tar karobar fixed package lete hain taake qeemat pehle se saaf ho.'
+ ])}
+ if(intent==='payment'){mem.lastTopic='payment';return pick('payment',[
+  'Payment marhalon me hoti hai: pehle scope aur qeemat saaf, phir kaam ke hison par payment. Koi chhupa kharcha nahi.',
+  'Poori raqam ek saath nahi mangi jati. Kaam hison me bantta hai aur har hisay ki payment pehle se likhi hoti hai.',
+  'Pehle likha hua scope, phir marhala-war payment. Jo qeemat tay hogi, wahi rahegi — beech me surprise kharcha nahi ayega.'
+ ])}
+ if(intent==='guarantee'){mem.lastTopic='guarantee';return pick('guarantee',[
+  'Sach ye hai: Google ranking ya sales ki guarantee koi imandari se nahi de sakta. Ham saaf website, sahi structure aur tez speed ki zimmedari lete hain.',
+  'Guarantee wala jhoota dawa ham nahi karte. Website mazboot aur tez hogi, lekin customers ana aap ke karobar aur tashheer par bhi hai.',
+  'Jo cheez hamare ikhtiyar me hai — saaf design, tez speed, sahi maloomat — wo pakki milegi. Ranking ka waada karna ghalat hoga.'
+ ])}
+ if(intent==='greeting'){mem.lastTopic='greeting';return pick('greeting',[
+  mem.name?('Wa Alaikum Assalam, '+mem.name+'! Dobara khush amdeed. Aaj kya poochna hai — qeemat, waqt ya rabta?'):'Wa Alaikum Assalam! Main Developer Team ka assistant hoon. Qeemat, waqt ya services — jo poochna hai poochhen.',
+  mem.name?('Assalam o Alaikum '+mem.name+', aap ki maloomat yaad hai. Bataen, aaj kis cheez se shuru karen?'):'Assalam o Alaikum! Website ya Android app ke bare me sawal ho to main hazir hoon.'
+ ])}
+ if(intent==='thanks')return pick('thanks',['Khushi hui madad karke'+who()+'. Aur kuch poochna ho to main yahin hoon.','Koi baat nahi. Jab tayyar hon, rabte ka khulasa main bana dunga.','Shukriya aap ka. Qeemat ya waqt par aur sawal ho to pooch len.']);
+ if(intent==='bye')return pick('bye',['Allah Hafiz'+who()+'! Aap ki maloomat yaad rahegi, dobara ayen to wahin se baat aage barhegi.','Khuda Hafiz! Jab chahen wapas ayen, main aap ko pehchan lunga.']);
+ if(intent==='recall'){
+  var bits=[];if(mem.name)bits.push('naam '+mem.name);if(mem.business)bits.push('karobar '+mem.business);if(mem.need)bits.push('zaroorat '+mem.need);if(mem.budget)bits.push('budget '+mem.budget);
+  return pick('recall',[bits.length?('Bilkul yaad hai: '+bits.join(', ')+'. Isi liye dobara wohi sawal nahi poochta.'):'Abhi aap ne apni maloomat nahi di. Naam aur karobar bata den to main yaad rakh lunga.']);
+ }
+ if(intent==='reset'){
+  mem={name:'',business:'',need:'',budget:'',lastTopic:'',lastIntent:'',lastAnswer:'',question:'',summary:'',contactDone:false,visits:mem.visits,history:[]};flow={awaiting:null,mode:''};save();
+  return 'Theek hai, aap ki maloomat saaf kar di hai. Nayi baat shuru karte hain — kya poochna hai?';
+ }
+ return '';
+}
+function followUp(q){
+ var short=/^(aur|phir|uska|us ka|wohi|yehi|to phir|acha|theek hai|ok|okay|hmm|ji|han|haan)\b/.test(q)||q.length<18;
+ if(!short)return '';
+ if(/app|android/.test(q)){
+  if(mem.lastTopic==='time')return pick('appTime',['Android app ka waqt features par hai: saada app kam din, login/data wala zyada. Features bata den to Yousaf waqt saaf likh kar denge.','App ke din pehle scope se tay hote hain, andaza nahi lagaya jata. Aap bas ye bata den app me kya kya hoga.']);
+  return appPriceAnswer();
+ }
+ if(/website|site/.test(q)){
+  if(mem.lastTopic==='time')return timeAnswer();
+  return priceAnswer();
+ }
+ if(/qeemat|price|kitne/.test(q))return mem.need&&/app/i.test(mem.need)?appPriceAnswer():priceAnswer();
+ if(/waqt|din|time/.test(q))return timeAnswer();
+ if(/^(aur|phir|to phir)\b/.test(q)){
+  if(mem.lastTopic==='price'||mem.lastTopic==='appPrice')return pick('nextAfterPrice',['Us ke baad tareeqa ye hai: zaroorat note hoti hai, scope aur qeemat likh kar milti hai, pasand aye to kaam shuru. Chahen to main abhi rabte ka khulasa bana dun?','Aage ka qadam saada hai — aap ki maloomat ka khulasa Yousaf ko jaye, wo scope saaf bhejen. Main khulasa bana dun?']);
+  if(mem.lastTopic==='services')return priceAnswer();
+  if(mem.lastTopic==='process')return startContact();
+  if(mem.lastTopic==='examples'||mem.lastTopic==='projects')return pick('nextAfterExamples',['In me se jo style pasand aya ho, bata den. Aap ke karobar ke hisaab se waisa hi kaam ho sakta hai. Qeemat poochni hai ya rabta karna hai?','Pasand aya? Bataen aap ko website chahiye ya app, main qeemat aur waqt usi hisaab se bata dun.']);
+ }
+ if(/^(acha|theek hai|ok|okay|ji|han|haan)\b/.test(q))return pick('ack',['Theek hai'+who()+'. Aage kya karen — qeemat dekhni hai, misaal, ya seedha rabta?','Ji bilkul. Jo poochna hai poochhen, main aap ki baat yaad rakh kar jawab dunga.']);
+ return '';
+}
+function reply(raw){
+ var original=clean(raw),q=norm(raw);
+ extract(original,q);
+ var intent=intentOf(q);
+ if(flow.awaiting){
+  var field=flow.awaiting;
+  var looksLikeQuestion=intent&&intent!=='contact'&&original.length>12;
+  if(looksLikeQuestion){
+   var ans=answerIntent(intent,q);
+   var reminder={name:'Wese rabte ke liye sirf aap ka naam reh gaya hai, wo bata den to khulasa tayyar ho jayega.',business:'Wese khulase ke liye karobar ka naam reh gaya hai, wo bata den to baat mukammal ho jayegi.',need:'Wese bas ye reh gaya hai ke aap ko website chahiye, app, ya dono?'}[field];
+   return ans+'\n\n'+reminder;
+  }
+  if(field==='name'&&!mem.name)mem.name=title(original.replace(/^(mera naam|my name is)\s+/i,''));
+  if(field==='business'&&!mem.business)mem.business=title(original);
+  if(field==='need'&&!mem.need)mem.need=title(original);
+  save();
+  if(flow.mode==='fallback'){
+   if(!mem.name){flow.awaiting='name';return 'Shukriya. Aur aap ka naam kya hai?'}
+   if(!mem.business){flow.awaiting='business';return 'Theek hai'+who()+'. Karobar ka naam aur qisam bhi bata den, phir khulasa tayyar hai.'}
+   return finishContact();
+  }
+  var next=askMissing();
+  if(typeof next==='string'){
+   var thanks=pick('fieldThanks',['Shukriya'+who()+'! ','Note kar liya. ','Theek hai, yaad rakh liya. ']);
+   return thanks+next;
+  }
+  return next;
+ }
+ if(intent==='contact')return startContact();
+ if(intent)return answerIntent(intent,q);
+ var fu=followUp(q);
+ if(fu)return fu;
+ mem.question=original;save();
+ if(mem.name&&mem.business){
+  flow.mode='fallback';
+  var done=finishContact();
+  done.text=pick('fallbackKnown',['Ye sawal Yousaf se poochna parega, main andaza nahi lagaunga. Aap ki maloomat pehle se hai, is liye seedha khulasa bana diya hai:','Is ka jawab mere paas nahi, ye Yousaf hi bata sakte hain. Sawal note karke khulasa tayyar kar diya hai:'])+'\n\n'+mem.summary;
+  return done;
+ }
+ flow.mode='fallback';
+ if(!mem.name){flow.awaiting='name';return pick('fallback',['Ye sawal Yousaf se poochna parega, main andaza nahi lagaunga. Aap ka naam bata den, main sawal note karke khulasa bana deta hoon.','Is ka pakka jawab Yousaf denge. Naam bata den, main sawal un tak pohanchanay ke liye khulasa tayyar kar deta hoon.'])}
+ flow.awaiting='business';return 'Ye sawal Yousaf se poochna parega'+who()+'. Karobar ka naam bata den, phir khulasa tayyar hai.';
+}
+function ask(t){
+ add(t,'u');
+ setTimeout(function(){
+  var r=reply(t);
+  if(r&&typeof r==='object'){add(r.text,'b');if(r.summary)addCopyButton(r.summary)}
+  else add(r,'b');
+ },300);
+}
+function greeting(){
+ if(mem.name){
+  var bits=[];
+  if(mem.business)bits.push(mem.business);
+  if(mem.need)bits.push(mem.need.toLowerCase());
+  return 'Assalam o Alaikum, '+mem.name+'! Dobara khush amdeed.'+(bits.length?' Aap ki baat yaad hai: '+bits.join(' — ')+'.':'')+' Aaj kya poochna hai?';
+ }
+ return 'Assalam o Alaikum! Main Developer Team ka assistant hoon. Website ya Android app ke bare me jo poochna hai, poochhen — main aap ki baat yaad rakh kar jawab dunga.';
+}
+btn.onclick=function(){
+ box.classList.toggle('open');
+ if(box.classList.contains('open')){
+  if(!opened){
+   opened=true;mem.visits=(mem.visits||0)+1;save();
+   if(mem.history.length){mem.history.forEach(function(h){add(h.t,h.who,true)});add(greeting(),'b')}
+   else add(greeting(),'b');
+  }
+  input.focus();
+ }
+};
 document.getElementById('dtClose').onclick=function(){box.classList.remove('open')};
 form.onsubmit=function(e){e.preventDefault();var t=input.value.trim();if(!t)return;input.value='';ask(t)};
 })();
