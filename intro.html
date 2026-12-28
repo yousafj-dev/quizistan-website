@@ -1913,5 +1913,64 @@ html.is-scrolling .preview .browser-bar .url{animation-play-state:paused!importa
   });
 })();
 </script>
+<!-- dt-chatbot-2026-12-28-knowledge -->
+<style>
+#dtChatBtn{position:fixed;right:16px;bottom:16px;z-index:9999;width:60px;height:60px;border-radius:50%;border:1px solid #d4af37;background:linear-gradient(145deg,#1a1608,#000);color:#f5d76e;font-size:26px;cursor:pointer;box-shadow:0 8px 28px rgba(212,175,55,.35)}
+#dtChat{position:fixed;right:16px;bottom:88px;z-index:9999;width:min(360px,calc(100vw - 32px));max-height:min(540px,calc(100dvh - 120px));display:none;flex-direction:column;background:#0b0b0f;border:1px solid rgba(212,175,55,.55);border-radius:20px;overflow:hidden;color:#f5efe0;font-family:system-ui,sans-serif;box-shadow:0 18px 50px rgba(0,0,0,.6)}
+#dtChat.open{display:flex}
+#dtChatHead{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:linear-gradient(90deg,#171204,#0b0b0f);border-bottom:1px solid rgba(212,175,55,.35)}
+#dtChatHead b{color:#f5d76e}#dtChatHead small{display:block;opacity:.75}
+#dtClose{background:none;border:0;color:#f5d76e;font-size:22px;cursor:pointer}
+#dtMsgs{padding:14px;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
+.dtMsg{max-width:85%;padding:10px 12px;border-radius:14px;line-height:1.45;font-size:14px;white-space:pre-line}
+.dtBot{background:#1b1b22;border:1px solid rgba(212,175,55,.25);align-self:flex-start}
+.dtUser{background:#d4af37;color:#111;align-self:flex-end}
+#dtChips{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 10px}
+.dtChip{background:#171204;color:#f5d76e;border:1px solid rgba(212,175,55,.5);border-radius:999px;padding:6px 10px;font-size:12px;cursor:pointer}
+#dtForm{display:flex;gap:8px;padding:12px;border-top:1px solid rgba(212,175,55,.3)}
+#dtInput{flex:1;min-width:0;background:#15151c;color:#fff;border:1px solid #333;border-radius:12px;padding:11px}
+#dtSend{background:#d4af37;color:#111;border:0;border-radius:12px;padding:0 16px;font-weight:700;cursor:pointer}
+</style>
+<button id="dtChatBtn" aria-label="Chat kholen">💬</button>
+<div id="dtChat" role="dialog" aria-label="Developer Team chat">
+<div id="dtChatHead"><div><b>Developer Team</b><small>Assalam o Alaikum! Sawal poochhen</small></div><button id="dtClose" aria-label="Band karen">×</button></div>
+<div id="dtMsgs"></div>
+<div id="dtChips"></div>
+<form id="dtForm"><input id="dtInput" placeholder="Apna sawal likhen..." autocomplete="off"><button id="dtSend">Bhejen</button></form>
+</div>
+<script>
+(function(){
+var btn=document.getElementById('dtChatBtn'),box=document.getElementById('dtChat'),msgs=document.getElementById('dtMsgs'),chips=document.getElementById('dtChips'),form=document.getElementById('dtForm'),input=document.getElementById('dtInput');
+var lead={step:0,name:'',business:'',need:''};
+function add(t,who){var d=document.createElement('div');d.className='dtMsg '+(who==='u'?'dtUser':'dtBot');d.textContent=t;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight}
+function chip(label){var b=document.createElement('button');b.type='button';b.className='dtChip';b.textContent=label;b.onclick=function(){ask(label)};chips.appendChild(b)}
+['Qeemat kya hai?','Kitna waqt lagega?','Kya banate hain?','Kaam kese shuru hoga?','Misaal dikhayen','Baat karni hai'].forEach(chip);
+function reply(q){
+ q=q.toLowerCase();
+ if(lead.step===1){lead.name=q;lead.step=2;return 'Shukriya '+q+'! Aap ke karobar ka naam aur qisam kya hai? (masalan: restaurant, clinic, boutique)'}
+ if(lead.step===2){lead.business=q;lead.step=3;return 'Theek hai. Aap ko kya chahiye — website, Android app, ya dono?'}
+ if(lead.step===3){lead.need=q;lead.step=0;return 'Ye raha aap ka khulasa, copy karke hamen bhej den:\nNaam: '+lead.name+'\nKarobar: '+lead.business+'\nZaroorat: '+lead.need+'\nHam pehle scope aur qeemat saaf likh kar denge, pasand aye to kaam shuru hoga.'}
+ if(/qeemat|price|cost|kitne|package/.test(q))return 'Website packages:\n• Basic $80 — 3 pages, 5 din\n• Business $150 — 6 pages, 7 din\n• Premium $300 — 10 pages, 10 din\nAndroid app ki qeemat kaam dekh kar saaf batai jati hai.';
+ if(/waqt|time|din|days|kitna.*lagega/.test(q))return 'Website: Basic 5 din, Business 7 din, Premium 10 din. App ka waqt features par hai, pehle saaf bata diya jata hai.';
+ if(/kya banate|services|website|app|android/.test(q))return 'Ham banate hain:\n• Karobar ki websites (menu, qeematain, location, order/booking)\n• Android apps\n• Online dukaan aur booking wale page\nSab mobile par smooth chalta hai.';
+ if(/shuru|process|kese|how/.test(q))return 'Tareeqa saada hai:\n1. Aap apni zaroorat batayen\n2. Ham scope aur qeemat saaf likh kar den\n3. Pasand aye to kaam shuru, beech me preview bhi milega\n4. Tayyar website/app aap ke hawale';
+ if(/misaal|example|portfolio|sample|kaam dikha/.test(q))return 'Hamara kaam yahin is page par hai, neeche scroll karke dekhen. Sample websites: https://yousafj-dev.github.io/quizistan-website/samples.html';
+ if(/baat|contact|whatsapp|order|deal|shuru kar/.test(q)){lead.step=1;return 'Zaroor! Pehle aap ka naam kya hai?'}
+ if(/yousaf|developer team|kon|who|taaruf|about/.test(q))return 'Shahzada Yousaf — Developer Team. Full-Stack Web & Mobile App Developer. Next.js, React, Flutter aur Firebase me kaam karte hain. Rate $12/hour.';
+ if(/skill|technology|stack|next|react|flutter|firebase/.test(q))return 'Skills: Next.js, React, Flutter, Firebase, JavaScript, responsive design. Websites aur Android apps dono.';
+ if(/rate|hour|ghanta/.test(q))return 'Rate $12/hour hai. Website packages: Basic $80, Business $150, Premium $300.';
+ if(/vibeshort|quizistan|job updates|project|portfolio|kaam/.test(q))return 'Hamare projects:\n• VibeShort — short video Android app\n• Quizistan Academy — board exam prep app\n• Pakistan Job Updates — https://www.pakistanjobupdates.info\n• Sample websites — https://yousafj-dev.github.io/quizistan-website/samples.html\n• My Choice fashion — https://yousafj-dev.github.io/quizistan-website/fashion.html';
+ if(/payment|advance|milestone|paisa|pay/.test(q))return 'Payment marhalon me hoti hai: pehle scope aur qeemat saaf, phir kaam ke hison par payment. Koi chhupa kharcha nahi.';
+ if(/guarantee|rank|google.*top|sales/.test(q))return 'Sach ye hai: ranking ya sales ki guarantee koi nahi de sakta. Ham saaf website, sahi structure aur tez speed ki zimmedari lete hain.';
+ if(/app.*qeemat|mobile app|android app.*price/.test(q))return 'Android app ki qeemat features dekh kar saaf batai jati hai, pehle scope likh kar milega. Website $80 se shuru hai.';
+ if(/salam|hello|hi|assalam/.test(q))return 'Wa Alaikum Assalam! Main Developer Team ka assistant hoon. Qeemat, waqt ya services — jo poochna hai poochhen, ya neeche wale button dabayen.';
+ return 'Samajh nahi aya, maazrat. Qeemat, waqt, services ya kaam shuru karne ke bare me poochhen — ya "Baat karni hai" likhen, ham tafseel le lete hain.';
+}
+function ask(t){add(t,'u');setTimeout(function(){add(reply(t),'b')},350)}
+btn.onclick=function(){box.classList.toggle('open');if(box.classList.contains('open')&&!msgs.children.length)add('Assalam o Alaikum! Main Developer Team ka assistant hoon. Website ya Android app ke bare me jo poochna hai, poochhen.','b');input.focus()};
+document.getElementById('dtClose').onclick=function(){box.classList.remove('open')};
+form.onsubmit=function(e){e.preventDefault();var t=input.value.trim();if(!t)return;input.value='';ask(t)};
+})();
+</script>
 </body>
 </html>
