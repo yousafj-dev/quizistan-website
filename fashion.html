@@ -865,5 +865,118 @@ menu.forEach(function(m,i){
 render();renderBag();
 })();
 </script>
+<!-- mc-sidebar-hero-2026-12-31 -->
+<style>
+.mcburger{background:var(--ink);color:var(--cream);border:0;border-radius:50%;width:42px;height:42px;font-size:19px;line-height:1;box-shadow:var(--shadow-sm);flex:0 0 auto}
+.mcburger:active{transform:scale(.94)}
+.mcheadleft{display:flex;align-items:center;gap:14px;min-width:0}
+.mcside{position:fixed;inset:0;z-index:95;visibility:hidden}
+.mcside.open{visibility:visible}
+.mcsidebg{position:absolute;inset:0;background:rgba(26,22,17,.52);opacity:0;transition:opacity .3s}
+.mcside.open .mcsidebg{opacity:1}
+.mcsidepanel{position:absolute;left:0;top:0;height:100%;width:min(340px,88vw);background:linear-gradient(180deg,#fffdf8,#f6f1e8);box-shadow:24px 0 50px -18px rgba(43,32,18,.4);transform:translateX(-105%);transition:transform .35s cubic-bezier(.22,.9,.24,1);overflow-y:auto;padding:22px 20px 30px}
+.mcside.open .mcsidepanel{transform:none}
+.mcprofile{display:flex;align-items:center;gap:14px;padding:18px;border-radius:22px;color:var(--cream);background:radial-gradient(220px 140px at 85% 0%,rgba(165,42,48,.85),transparent 65%),linear-gradient(135deg,#1a1611,#3a2c1c 60%,#7c1d22);box-shadow:var(--shadow-sm)}
+.mcavatar{width:58px;height:58px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-size:28px;font-weight:700;background:rgba(246,241,232,.16);border:2px solid rgba(246,241,232,.55)}
+.mcprofile b{font-family:var(--serif);font-size:24px;display:block;line-height:1.1}
+.mcprofile small{letter-spacing:.22em;font-size:9px;color:#e8dcc4}
+.mcsignin{width:100%;margin-top:12px;border:1px solid var(--accent);color:var(--accent);background:transparent;border-radius:999px;padding:13px;letter-spacing:.2em;font-size:11px}
+.mcsignin:active{background:var(--accent);color:#fff}
+.mcside h4{letter-spacing:.3em;font-size:10px;color:var(--accent);margin:26px 4px 10px}
+.mcsidelink{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:transparent;padding:15px 6px;font-size:13px;letter-spacing:.18em;color:var(--ink)}
+.mcsidelink span{color:var(--accent)}
+.mcsidelink:active{background:var(--cream2)}
+.mcsidefoot{margin-top:24px;color:var(--muted);font-size:12px;line-height:1.7;padding:0 4px}
+/* layered hero, samples style */
+.mchero{position:relative;overflow:hidden;margin:18px auto 6px;width:calc(100% - 32px);max-width:1568px;border-radius:32px;color:var(--cream);box-shadow:var(--shadow);background:radial-gradient(640px 420px at 82% 18%,rgba(165,42,48,.9),transparent 62%),radial-gradient(520px 380px at 8% 95%,rgba(201,177,140,.5),transparent 60%),linear-gradient(120deg,#171208,#3a2c1c 52%,#7c1d22)}
+.mchero:before{content:"MY CHOICE";position:absolute;top:8px;left:0;right:0;text-align:center;font-family:var(--serif);font-style:italic;font-weight:700;font-size:clamp(52px,10vw,140px);letter-spacing:.08em;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(246,241,232,.22);pointer-events:none;white-space:nowrap}
+.mcheroin{position:relative;z-index:2;display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center;padding:52px clamp(20px,5vw,64px) 44px}
+.mchero small{letter-spacing:.34em;font-size:10px;color:#e8dcc4}
+.mchero h1{font-family:var(--serif);font-weight:600;font-size:clamp(44px,7.5vw,92px);line-height:.98;margin:12px 0}
+.mchero h1 em{color:#e9b7a0}
+.mchero p{color:#efe7d8;line-height:1.7;max-width:520px}
+.mcherocta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.mcherocta button{border-radius:999px;padding:15px 28px;letter-spacing:.18em;font-size:11px;border:1px solid rgba(246,241,232,.6);transition:transform .2s}
+.mcherocta button:active{transform:scale(.96)}
+.mcshopnow{background:var(--cream);color:var(--ink);border-color:var(--cream)!important;box-shadow:0 14px 30px -10px rgba(0,0,0,.5)}
+.mcsalebtn{background:transparent;color:var(--cream)}
+.mcheroart{position:relative;justify-self:center;width:min(340px,78vw)}
+.mcheroart img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top;border-radius:170px 170px 24px 24px;border:2px solid rgba(246,241,232,.5);box-shadow:20px 20px 0 rgba(23,18,8,.55)}
+.mcbadge{position:absolute;background:rgba(255,253,248,.94);color:var(--ink);border-radius:16px;padding:10px 14px;box-shadow:var(--shadow-sm);font-size:11px;letter-spacing:.14em;animation:mcf 4s ease-in-out infinite}
+.mcbadge b{display:block;font-family:var(--serif);font-size:19px;letter-spacing:0;color:var(--accent)}
+.mcbadge1{left:-18px;top:14%}
+.mcbadge2{right:-14px;bottom:10%;animation-delay:1.4s}
+@keyframes mcf{50%{transform:translateY(-10px)}}
+@media(max-width:760px){.mcheroin{grid-template-columns:1fr;padding-top:64px}.mcheroart{width:min(270px,74vw)}.season{display:none}.mcbadge1{left:-6px}.mcbadge2{right:-6px}}
+@media(prefers-reduced-motion:reduce){.mcbadge{animation:none}.mcsidepanel,.mcsidebg{transition:none}}
+</style>
+<div class="mcside" id="mcSide" role="dialog" aria-modal="true" aria-label="Menu and profile">
+<div class="mcsidebg" id="mcSideBg"></div>
+<aside class="mcsidepanel">
+<button class="mcclose" id="mcSideClose" aria-label="Close menu">×</button>
+<small style="letter-spacing:.3em;color:var(--accent)">MY CHOICE</small>
+<div class="mcprofile" style="margin-top:14px">
+<div class="mcavatar" aria-hidden="true">G</div>
+<div><small>PROFILE</small><b>Guest</b><small style="letter-spacing:.08em;font-size:11px">Sign in karke apna profile banayen</small></div>
+</div>
+<button class="mcsignin" id="mcSignIn">SIGN IN</button>
+<h4>MENU</h4>
+<div id="mcSideLinks"></div>
+<p class="mcsidefoot">Autumn / Winter 2026<br>The Rail Collection<br>Qeematain sample hain.</p>
+</aside>
+</div>
+<script>
+(function(){
+var header=document.querySelector("header");
+var left=document.createElement("div");left.className="mcheadleft";
+var burger=document.createElement("button");burger.className="mcburger";burger.id="mcBurger";
+burger.setAttribute("aria-label","Open menu");burger.textContent="☰";
+var logo=header.querySelector(".logo");
+header.insertBefore(left,logo);left.appendChild(burger);left.appendChild(logo);
+
+var side=document.getElementById("mcSide");
+function openSide(){side.classList.add("open");document.body.style.overflow="hidden";}
+function closeSide(){side.classList.remove("open");document.body.style.overflow="";}
+burger.onclick=openSide;
+document.getElementById("mcSideClose").onclick=closeSide;
+document.getElementById("mcSideBg").onclick=closeSide;
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeSide();});
+document.getElementById("mcSignIn").onclick=function(){toast("Sign in jald aa raha hai, abhi Guest ke tor par shopping karen");};
+
+var labels=["HOME","NEW COLLECTION","WOMEN","MEN","SALE","SIZE GUIDE","ORDER / CONTACT","BAG"];
+var box=document.getElementById("mcSideLinks");
+labels.forEach(function(label,i){
+ var b=document.createElement("button");b.className="mcsidelink";
+ b.innerHTML=label+" <span>→</span>";
+ b.onclick=function(){
+  closeSide();
+  var navBtns=document.querySelectorAll("#mcNav button");
+  if(navBtns[i])navBtns[i].click();
+ };
+ box.appendChild(b);
+});
+
+/* layered hero before the existing look hero */
+var hero=document.createElement("section");hero.className="mchero";hero.id="mcHero";
+hero.innerHTML='<div class="mcheroin"><div><small>AUTUMN / WINTER 2026 · NEW COLLECTION</small>'+
+'<h1>Pehnaawa jo<br><em>aap ki pehchan</em><br>ban jaye</h1>'+
+'<p>Women aur Men ke liye nayi collection — coat, dress, blazer aur roz ke pieces. Size aur rang chunein, bag me dalen, order karen.</p>'+
+'<div class="mcherocta"><button class="mcshopnow" id="mcShopNow">SHOP NOW →</button>'+
+'<button class="mcsalebtn" id="mcHeroSale">SALE DEKHEIN</button></div></div>'+
+'<div class="mcheroart"><img id="mcHeroImg" alt="My Choice new collection">'+
+'<div class="mcbadge mcbadge1"><b>New</b>AW26 COLLECTION</div>'+
+'<div class="mcbadge mcbadge2"><b>Sale</b>CHUNE HUE PIECES</div></div></div>';
+var oldHero=document.querySelector(".hero");
+oldHero.parentNode.insertBefore(hero,oldHero);
+try{
+ if(typeof looks!=="undefined"&&looks[0]&&looks[0].model)
+  document.getElementById("mcHeroImg").src=looks[0].model;
+}catch(e){}
+function navClick(i){var n=document.querySelectorAll("#mcNav button");if(n[i])n[i].click();}
+document.getElementById("mcShopNow").onclick=function(){navClick(1);};
+document.getElementById("mcHeroSale").onclick=function(){navClick(4);};
+})();
+</script>
+
 </body>
 </html>
