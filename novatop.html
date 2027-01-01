@@ -792,6 +792,115 @@ html.motion .rv.in{animation:revealIn .7s cubic-bezier(.22,1,.36,1) var(--rd,0ms
   .hero img.bg,.hcard,.slide.on>*,.hero-search,.hero-stats,.announce button,.hero .pill::before,.vip .pill::before{animation:none!important}
   html.motion .rv{opacity:1!important;translate:none!important;scale:none!important}
 }
+
+/* ===== GAME LOGOS — Play Store style app icon + currency mini-logo ===== */
+.game .art img,.passcard .part>img,.ghero .art>img{filter:none}
+.logoplate{padding:34px 14px 13px;gap:13px;align-items:center;background:linear-gradient(0deg,rgba(4,4,4,.94) 46%,rgba(4,4,4,.45) 80%,transparent)}
+.logoplate img.appicon,.passcard .logoplate img.appicon,.ghero .logoplate img.appicon{position:static;width:62px;height:62px;flex:0 0 62px;object-fit:cover;border-radius:15px;border:2px solid rgba(255,255,255,.85);box-shadow:0 10px 24px rgba(0,0,0,.65);filter:none}
+.logoplate.sm img.appicon{width:50px;height:50px;flex-basis:50px;border-radius:12px}
+.ghero .logoplate img.appicon{width:72px;height:72px;flex-basis:72px;border-radius:17px}
+.game:hover .appicon{transform:scale(1.06)}
+.appicon{transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.curchip{display:inline-flex;align-items:center;gap:6px;margin-top:6px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);color:#fff;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:4px 10px 4px 5px;border-radius:999px}
+.curic{display:inline-grid;place-items:center;width:19px;height:19px;flex:0 0 19px}
+.curic svg,.game .art .curic svg,.passcard .curic svg,.ghero .curic svg{width:19px;height:19px;display:block;flex:0 0 19px}
+.pack .amt{display:flex;align-items:center;justify-content:center;gap:7px}
+.pack .amt .curic{width:24px;height:24px;flex-basis:24px}
+.pack .amt .curic svg{width:24px;height:24px;flex-basis:24px}
+.hcard img,.rcard img,.sug img{border-radius:14px;border:1px solid rgba(255,255,255,.3);filter:none}
+.sug img{border-radius:10px}
+@media(max-width:640px){
+  .logoplate{padding:28px 11px 11px;gap:10px}
+  .logoplate img.appicon{width:52px;height:52px;flex-basis:52px;border-radius:13px}
+  .logoplate.sm img.appicon{width:44px;height:44px;flex-basis:44px;border-radius:11px}
+  .ghero .logoplate img.appicon{width:62px;height:62px;flex-basis:62px}
+  .game .art{height:150px}
+  .curchip{font-size:10px;padding:3px 9px 3px 4px;margin-top:5px}
+  .curic{width:17px;height:17px;flex-basis:17px}.curic svg,.game .art .curic svg,.passcard .curic svg,.ghero .curic svg{width:17px;height:17px;flex-basis:17px}
+}
+@media(prefers-reduced-motion:reduce){.appicon{transition:none}}
+
+/* ===== ADMIN CONSOLE — professional sidebar panel ===== */
+.admin-sec{padding-top:22px}
+.admin-shell{display:grid;grid-template-columns:248px 1fr;gap:18px;align-items:start}
+.admin-side{position:sticky;top:84px;background:#0d0d0d;border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:18px 14px;display:flex;flex-direction:column;gap:16px}
+.admin-brand{display:flex;align-items:center;gap:10px;padding:2px 6px 14px;border-bottom:1px solid rgba(255,255,255,.1)}
+.admin-brand .mark{width:38px;height:38px;border-radius:10px;background:#2e5bff;display:grid;place-items:center;flex:0 0 38px}
+.admin-brand b{display:block;white-space:nowrap;font-size:16px;line-height:1.1;text-transform:uppercase;letter-spacing:-.01em}
+.admin-brand small{white-space:nowrap;color:var(--muted);font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase}
+.admin-brand .badge{margin-left:auto}
+.admin-nav{display:grid;gap:4px}
+.admin-nav button{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:none;border:0;color:var(--muted);font-weight:700;font-size:14px;padding:12px 12px;border-radius:11px;min-height:46px;transition:background .18s,color .18s}
+.admin-nav button svg{width:20px;height:20px;flex:0 0 20px}
+.admin-nav button:hover{background:rgba(255,255,255,.06);color:#fff}
+.admin-nav button.on{background:#2e5bff;color:#fff;box-shadow:0 10px 24px rgba(46,91,255,.35)}
+.admin-nav button em{margin-left:auto;font-style:normal;font-family:var(--mono);font-size:11px;background:rgba(255,255,255,.12);padding:2px 8px;border-radius:999px}
+.admin-nav button.on em{background:rgba(255,255,255,.25)}
+.admin-sidefoot{border-top:1px solid rgba(255,255,255,.1);padding-top:14px;display:grid;gap:12px}
+.admin-sidefoot .btn{width:100%}
+.admin-me{display:flex;align-items:center;gap:10px;padding:2px 6px}
+.admin-me .av{width:36px;height:36px;border-radius:50%;background:linear-gradient(145deg,#2e5bff,#1d3fae);display:grid;place-items:center;font-weight:900;flex:0 0 36px}
+.admin-me b{display:block;font-size:13.5px;line-height:1.15}
+.admin-me small{color:var(--muted);font-size:11.5px}
+.dotlive{margin-left:auto;width:9px;height:9px;border-radius:50%;background:#2fe6a8;box-shadow:0 0 0 4px rgba(47,230,168,.18)}
+.admin-main{min-width:0}
+.admin-top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.admin-crumb{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
+.admin-top h2{font-size:clamp(28px,4vw,40px);text-transform:uppercase;line-height:1;margin-top:4px}
+.admin-search{display:flex;align-items:center;gap:9px;background:#111;border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:0 16px;color:var(--muted);min-width:min(320px,100%)}
+.admin-search input{flex:1;min-width:0;background:none;border:0;outline:0;padding:13px 0;font-size:14px;color:var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.kpi{background:#111;border:1px solid rgba(255,255,255,.11);border-radius:16px;padding:18px;position:relative;overflow:hidden}
+.kpi::after{content:"";position:absolute;inset:auto -30px -46px auto;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle,rgba(46,91,255,.32),transparent 68%)}
+.kpi .kic{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:rgba(46,91,255,.16);border:1px solid rgba(46,91,255,.45);color:#8fb0ff;margin-bottom:12px}
+.kpi .kic svg{width:21px;height:21px}
+.kpi .klab{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.kpi b{display:block;font-size:27px;font-weight:900;letter-spacing:-.02em;line-height:1.15;margin:3px 0 2px}
+.kpi small{color:var(--faint);font-size:12.5px}
+.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.apanel{background:#111;border:1px solid rgba(255,255,255,.11);border-radius:16px;padding:20px}
+.apanel.wide{grid-column:1/-1}
+.apanel-h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.apanel-h h3{font-size:17px;text-transform:uppercase;letter-spacing:-.01em}
+.alink{background:none;border:0;color:#8fb0ff;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:8px 4px;min-height:36px}
+.statline{display:flex;align-items:center;gap:12px;padding:9px 0;font-size:13.5px;color:var(--muted)}
+.statline>span:first-child{flex:0 0 118px}
+.statline b{color:#fff;font-family:var(--mono);font-size:13px}
+.bar{flex:1;height:9px;border-radius:99px;background:rgba(255,255,255,.09);overflow:hidden;display:block}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#2e5bff,#8fb0ff);transition:width .5s ease}
+.qa{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:12px}
+.arows{display:grid}
+#view-admin .adminrow{display:flex;align-items:center;gap:13px;padding:12px 8px;border-bottom:1px solid rgba(255,255,255,.07);flex-wrap:wrap;border-radius:10px}
+#view-admin .adminrow:last-child{border-bottom:0}
+#view-admin .adminrow:hover{background:rgba(255,255,255,.035)}
+.athumb{width:46px;height:46px;flex:0 0 46px;border-radius:12px;object-fit:cover;border:1px solid rgba(255,255,255,.25)}
+.athumb.codeic,.athumb.uav{display:grid;place-items:center;background:rgba(46,91,255,.16);border:1px solid rgba(46,91,255,.45);color:#8fb0ff;font-weight:900;font-size:17px}
+#view-admin .adminrow .grow{flex:1;min-width:170px}
+#view-admin .adminrow .grow b{font-size:15px}
+#view-admin .adminrow .grow span{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:12.5px;margin-top:2px}
+#view-admin .adminrow .grow .curic{width:16px;height:16px;flex-basis:16px}
+#view-admin .adminrow .grow .curic svg{width:16px;height:16px;flex-basis:16px}
+.amtcell{font-family:var(--mono);color:#fff;white-space:nowrap}
+.ubar{margin-top:7px;max-width:230px}
+#view-admin .adminrow .inp{flex:0 0 118px;padding:10px 12px;min-height:44px;border-radius:11px}
+@media(max-width:960px){
+  .admin-shell{grid-template-columns:1fr}
+  .admin-side{position:static}
+  .admin-nav{grid-template-columns:repeat(3,1fr)}
+  .admin-nav button{justify-content:center;padding:11px 6px;font-size:12.5px;gap:7px}
+  .admin-nav button em{display:none}
+  .admin-sidefoot{grid-template-columns:1fr 1fr;align-items:center}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .admin-grid{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+  .admin-nav{grid-template-columns:repeat(2,1fr)}
+  .admin-nav button svg{width:17px;height:17px;flex-basis:17px}
+  .kpi{padding:15px}.kpi b{font-size:22px}
+  .apanel{padding:16px}
+  .statline>span:first-child{flex-basis:96px}
+  #view-admin .adminrow .grow{min-width:130px}
+}
 </style>
 </head>
 <body>
@@ -1153,18 +1262,35 @@ html.motion .rv.in{animation:revealIn .7s cubic-bezier(.22,1,.36,1) var(--rd,0ms
 
 <!-- ============ ADMIN ============ -->
 <div class="view" id="view-admin">
-  <section>
-    <div class="shead"><div><h2>Admin panel</h2><p data-i18n="admin_s">Demo console — changes apply to this session's storefront instantly.</p></div>
-      <span class="badge b-pend">DEMO</span></div>
-    <div class="trust" style="grid-template-columns:repeat(4,1fr)" id="adminStats"></div>
-    <div class="tabs" id="adminTabs" style="margin-top:18px">
-      <button data-at="games" class="on" onclick="adminTab('games')" data-i18n="ad_games">Games</button>
-      <button data-at="packs" onclick="adminTab('packs')" data-i18n="ad_packs">Packs &amp; prices</button>
-      <button data-at="codes" onclick="adminTab('codes')" data-i18n="ad_codes">Codes</button>
-      <button data-at="orders" onclick="adminTab('orders')" data-i18n="ad_orders">Orders</button>
-      <button data-at="users" onclick="adminTab('users')" data-i18n="ad_users">Users</button>
+  <section class="admin-sec">
+    <div class="admin-shell">
+      <aside class="admin-side">
+        <div class="admin-brand"><span class="mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2l2.4 6.2L21 9l-5 4.4 1.5 6.6L12 16.4 6.5 20 8 13.4 3 9l6.6-.8L12 2z" fill="#fff"/></svg></span>
+          <span><b>NovaTop</b><small>Admin Console</small></span><span class="badge b-pend">DEMO</span></div>
+        <nav class="admin-nav" id="adminTabs" aria-label="Admin sections">
+          <button data-at="overview" class="on" onclick="adminTab('overview')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg><span data-i18n="ad_overview">Overview</span></button>
+          <button data-at="games" onclick="adminTab('games')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9h12a4 4 0 0 1 4 4v1a3 3 0 0 1-5.4 1.8L15 14H9l-1.6 1.8A3 3 0 0 1 2 14v-1a4 4 0 0 1 4-4z"/><path d="M7 12v3M5.5 13.5h3"/><circle cx="16" cy="12.5" r=".6" fill="currentColor"/><circle cx="18.5" cy="15" r=".6" fill="currentColor"/></svg><span data-i18n="ad_games">Games</span><em id="cntGames"></em></button>
+          <button data-at="packs" onclick="adminTab('packs')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="9" cy="7" r="2" fill="currentColor" stroke="none"/><circle cx="15" cy="12" r="2" fill="currentColor" stroke="none"/><circle cx="8" cy="17" r="2" fill="currentColor" stroke="none"/></svg><span data-i18n="ad_packs">Packs &amp; prices</span></button>
+          <button data-at="codes" onclick="adminTab('codes')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9V5a2 2 0 0 1 2-2h4l12 12-6 6L3 9z"/><circle cx="8" cy="8" r="1.6"/></svg><span data-i18n="ad_codes">Codes</span><em id="cntCodes"></em></button>
+          <button data-at="orders" onclick="adminTab('orders')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h2l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h7.9a1.5 1.5 0 0 0 1.5-1.2L21 8H6"/><circle cx="10" cy="21" r="1.3"/><circle cx="18" cy="21" r="1.3"/></svg><span data-i18n="ad_orders">Orders</span><em id="cntOrders"></em></button>
+          <button data-at="users" onclick="adminTab('users')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5M16 5.2a3.5 3.5 0 0 1 0 5.9M18.5 15.4c1.6.7 2.7 2.2 3.1 4.6"/></svg><span data-i18n="ad_users">Users</span><em id="cntUsers"></em></button>
+        </nav>
+        <div class="admin-sidefoot">
+          <button class="btn btn-ghost btn-sm" onclick="go('home')">← Storefront</button>
+          <div class="admin-me"><span class="av">A</span><span><b>Admin</b><small>Demo console</small></span><span class="dotlive"></span></div>
+        </div>
+      </aside>
+      <div class="admin-main">
+        <div class="admin-top">
+          <div><p class="admin-crumb">NovaTop / <span id="adminCrumb">Overview</span></p>
+          <h2 id="adminTitle">Overview</h2></div>
+          <label class="admin-search"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="adminSearch" type="search" placeholder="Search games, orders, users…" oninput="adminFilter(this.value)" aria-label="Search admin"></label>
+        </div>
+        <div class="kpis" id="adminStats"></div>
+        <div id="adminBody"></div>
+      </div>
     </div>
-    <div id="adminBody"></div>
   </section>
 </div>
 
@@ -1206,7 +1332,7 @@ html.motion .rv.in{animation:revealIn .7s cubic-bezier(.22,1,.36,1) var(--rd,0ms
         <button class="flink" onclick="openPolicy('refund')" data-i18n="pol_refund">Refund Policy</button>
       </div>
     </div>
-    <p class="copy" data-i18n="copy">© 2027 NovaTop. All game names belong to their respective owners; artwork shown is original NovaTop demo art. NovaTop is not affiliated with or endorsed by any game publisher. Demo prices in sandbox mode. We never ask for your game or social media password.</p>
+    <p class="copy" data-i18n="copy">© 2027 NovaTop. All game names and logos belong to their respective owners. NovaTop is not affiliated with or endorsed by any game publisher. Demo prices in sandbox mode. We never ask for your game or social media password.</p>
   </div>
 </footer>
 
@@ -1319,7 +1445,7 @@ var GAMES = [
   desc:'Google Play balance code email par. Kisi bhi Android game ya app me istemal karo.',
   packs:[{a:0,p:549,l:'Rs 500 Gift Card'},{a:0,p:1049,l:'Rs 1,000 Gift Card'},{a:0,p:2549,l:'Rs 2,500 Gift Card',h:1},{a:0,p:5049,l:'Rs 5,000 Gift Card'},{a:0,p:9999,l:'Rs 10,000 Gift Card'}]}
 ];
-GAMES.forEach(function(g){ g.img='assets/'+g.id+'.webp'; g.base=g.packs[0].p; });
+GAMES.forEach(function(g){ g.img='assets/'+g.id+'.webp'; g.icon='assets/icons/'+g.id+'.jpg'; g.base=g.packs[0].p; });
 /* logo lockup shown on every card: short wordmark + emblem, in each game's colour */
 var LOGOS={
  'pubg-mobile':{w:'PUBG',s:'Mobile',m:'P',c:'#2e5bff'},
@@ -1381,13 +1507,47 @@ function logoIcon(g){
   if(!inner)return esc((LOGOS[g.id]||{}).m||g.name.charAt(0));
   return '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">'+inner+'</svg>';
 }
+/* small currency logo (UC coin, diamond, Robux, V-Bucks...) shown next to
+   the currency name on every card and pack */
+function curIcon(g){
+  var coin=function(txt,fill,ring){return '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="'+fill+'"/><circle cx="12" cy="12" r="7.6" fill="none" stroke="'+ring+'" stroke-width="1.6"/><text x="12" y="15.4" text-anchor="middle" font-family="Archivo,sans-serif" font-size="'+(txt.length>1?7.5:10)+'" font-weight="900" fill="#3a2400">'+txt+'</text></svg>';};
+  var gem=function(fill,line){return '<svg viewBox="0 0 24 24"><path d="M7 3h10l4 6-9 12L3 9l4-6z" fill="'+fill+'"/><path d="M3 9h18M12 21L8.5 9 12 3l3.5 6L12 21z" fill="none" stroke="'+line+'" stroke-width="1.2"/></svg>';};
+  var M={
+   'pubg-mobile':coin('UC','#f5b921','#ffe08a'),
+   'free-fire':gem('#35c4ff','#0b5e8a'),
+   'mobile-legends':gem('#7b8cff','#2b3a9e'),
+   'roblox':'<svg viewBox="0 0 24 24"><g transform="rotate(16 12 12)"><rect x="4.5" y="4.5" width="15" height="15" rx="2.5" fill="#c9ccd4"/><rect x="9.8" y="9.8" width="4.4" height="4.4" rx=".8" fill="#14161c"/></g></svg>',
+   'fortnite':'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#8b5cf6"/><circle cx="12" cy="12" r="7.6" fill="none" stroke="#d6c2ff" stroke-width="1.6"/><path d="M7.4 7.4 12 17l4.6-9.6h-3.1L12 11.2l-1.5-3.8H7.4z" fill="#fff"/></svg>',
+   'cod-mobile':coin('CP','#f5b921','#ffe08a'),
+   'genshin-impact':'<svg viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2L12 2z" fill="#57e6c9"/><circle cx="12" cy="12" r="2.1" fill="#0a4a3e"/></svg>',
+   'valorant':'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#1c1e26"/><path d="M5.5 7h3.6L12 13l2.9-6h3.6L12 19 5.5 7z" fill="#ff4655"/></svg>',
+   'clash-of-clans':gem('#c86bff','#5e1e9e'),
+   'clash-royale':gem('#3fb6ff','#0b4a7a'),
+   'brawl-stars':gem('#3fe08a','#0a6e3c'),
+   'ea-fc':coin('FC','#19c37d','#b8ffd9'),
+   'efootball':coin('e','#f5b921','#ffe08a'),
+   'gta-online':coin('$','#3fae5a','#c9ffd6'),
+   'league-of-legends':coin('RP','#c8aa6e','#ffe9b8'),
+   'minecraft':coin('M','#f5b921','#ffe08a'),
+   'apex-legends':'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#26262e"/><path d="M12 5l6 13h-3.2L12 11.6 9.2 18H6l6-13z" fill="#ff6b4a"/></svg>',
+   'honor-of-kings':coin('H','#f5b921','#ffe08a'),
+   'delta-force':coin('D','#b9c0cc','#ffffff'),
+   'blood-strike':coin('G','#f5b921','#ffe08a'),
+   'steam-wallet':'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#1b3a5c"/><circle cx="10" cy="14.5" r="4.6" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M13.4 11.2 18 6.6" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="18" cy="6.6" r="2" fill="#fff"/></svg>',
+   'playstation-card':'<svg viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="5" fill="#0070d1"/><text x="12" y="16.5" text-anchor="middle" font-family="Archivo,sans-serif" font-size="10" font-weight="900" fill="#fff">PS</text></svg>',
+   'xbox-card':'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#107c10"/><path d="M6.8 6.8c2.4 2.8 8 2.8 10.4 0-1.4 3.4-1.4 7 0 10.4-2.4-2.8-8-2.8-10.4 0 1.4-3.4 1.4-7 0-10.4z" fill="#fff"/></svg>',
+   'google-play-card':'<svg viewBox="0 0 24 24"><path d="M6 3.5v17L20 12 6 3.5z" fill="#00d2ff"/><path d="M6 3.5 15.5 12 6 20.5V3.5z" fill="#00f076" opacity=".85"/></svg>'
+  };
+  return '<span class="curic" aria-hidden="true">'+(M[g.id]||coin(g.cur.charAt(0),'#f5b921','#ffe08a'))+'</span>';
+}
 function logoPlate(g,sm){
   var L=LOGOS[g.id]||{m:g.name.charAt(0),c:'#2e5bff'};
-  /* full game name + what you are buying (UC, Diamonds, Robux...) so the card
-     is recognised at a glance and the name is never cut short */
+  /* Play Store style: the game's own app-icon logo, big and clear, over the
+     game photo — with the small currency logo (UC / Diamonds / coins) below */
   return '<span class="logoplate'+(sm?' sm':'')+'" style="--lc:'+L.c+'">'+
-    '<span class="lemblem">'+logoIcon(g)+'</span>'+
-    '<span class="ltext"><span class="lword">'+esc(g.name)+'</span><span class="lsub">'+esc(g.cur)+'</span></span></span>';
+    '<img class="appicon" src="'+g.icon+'" alt="'+esc(g.name)+' logo" loading="lazy" decoding="async" width="256" height="256">'+
+    '<span class="ltext"><span class="lword">'+esc(g.name)+'</span>'+
+    '<span class="curchip">'+curIcon(g)+esc(g.cur)+'</span></span></span>';
 }
 var CATS=[
  {id:'all',en:'All games',ur:'Sab games'},
@@ -1449,7 +1609,7 @@ var state = {
     {name:'Usman Tariq', email:'usman@example.com', pts:480, orders:5, tier:'Bronze'},
     {name:'Ayesha Malik', email:'ayesha@example.com', pts:1980, orders:19, tier:'Silver'}
   ],
-  orderSeq:100246, adminTab:'games', authMode:'login', favs:{}, recent:[], qty:1
+  orderSeq:100246, adminTab:'overview', authMode:'login', favs:{}, recent:[], qty:1
 };
 
 var I18N = {
@@ -1483,11 +1643,11 @@ sup_t:'Support',sup_s:'Track an order or message our team. Replies usually withi
 track_s:'Enter the order ID from your email receipt, e.g. NT-100231.',track_btn:'Track',contact_t:'Contact us',
 contact_s:'Order problem? Include your order ID and Player ID — never your password.',f_topic:'Topic',topic1:'Order not delivered',
 topic2:'Wrong Player ID',topic3:'Payment / refund',topic4:'Something else',f_msg:'Message',send_btn:'Send message',
-admin_s:"Demo console — changes apply to this session's storefront instantly.",ad_games:'Games',ad_packs:'Packs & prices',ad_codes:'Codes',ad_orders:'Orders',ad_users:'Users',
+admin_s:"Demo console — changes apply to this session's storefront instantly.",ad_overview:'Overview',ad_games:'Games',ad_packs:'Packs & prices',ad_codes:'Codes',ad_orders:'Orders',ad_users:'Users',
 pol_privacy:'Privacy Policy',pol_terms:'Terms of Service',pol_refund:'Refund Policy',
 foot_p:'Premium game top-ups with instant delivery and rewards on every purchase. Currently running in sandbox demo mode.',
 foot_shop:'Shop',foot_help:'Help',foot_legal:'Legal',
-copy:'© 2027 NovaTop. All game names belong to their respective owners; artwork shown is original NovaTop demo art. NovaTop is not affiliated with or endorsed by any game publisher. Demo prices in sandbox mode. We never ask for your game or social media password.',
+copy:'© 2027 NovaTop. All game names and logos belong to their respective owners. NovaTop is not affiliated with or endorsed by any game publisher. Demo prices in sandbox mode. We never ask for your game or social media password.',
 from:'from',best:'BEST VALUE',off:'OFF',pay_now:'Pay',sandbox:'(Sandbox)',checking:'Checking…',verified:'Verified player',mock_note:'Demo nickname check — official supplier API connects at launch.',
 pid_err:'Enter a valid Player ID (6–15 digits).',copied:'copied to clipboard',coupon_ok:'Coupon applied:',coupon_bad:'That coupon is not valid.',
 pick_pack:'Choose a pack first.',check_first:'Check your Player ID first so we deliver to the right account.',
@@ -1537,11 +1697,11 @@ sup_t:'Support',sup_s:'Order track karo ya team ko message bhejo. Jawab aam tor 
 track_s:'Email receipt wala order ID likho, maslan NT-100231.',track_btn:'Track karo',contact_t:'Hum se rabta karo',
 contact_s:'Order ka masla hai? Order ID aur Player ID likho — password kabhi nahi.',f_topic:'Topic',topic1:'Order deliver nahi hua',
 topic2:'Ghalat Player ID',topic3:'Payment / refund',topic4:'Kuch aur',f_msg:'Message',send_btn:'Message bhejo',
-admin_s:'Demo console — tabdeeli isi session ki shop par foran lag jati hai.',ad_games:'Games',ad_packs:'Packs aur qeematain',ad_codes:'Codes',ad_orders:'Orders',ad_users:'Users',
+admin_s:'Demo console — tabdeeli isi session ki shop par foran lag jati hai.',ad_overview:'Overview',ad_games:'Games',ad_packs:'Packs aur qeematain',ad_codes:'Codes',ad_orders:'Orders',ad_users:'Users',
 pol_privacy:'Privacy Policy',pol_terms:'Terms of Service',pol_refund:'Refund Policy',
 foot_p:'Premium game top-ups, foran delivery aur har khareed par rewards. Filhal sandbox demo mode me hai.',
 foot_shop:'Shop',foot_help:'Madad',foot_legal:'Qanooni',
-copy:'© 2027 NovaTop. Tamam game naam un ke asal malikon ke hain; artwork original NovaTop demo art hai. NovaTop kisi game publisher se wabasta nahi. Sandbox demo qeematain hain. Hum game ya social media ka password kabhi nahi mangte.',
+copy:'© 2027 NovaTop. Tamam game naam aur logo un ke asal malikon ke hain. NovaTop kisi game publisher se wabasta nahi. Sandbox demo qeematain hain. Hum game ya social media ka password kabhi nahi mangte.',
 from:'se shuru',best:'BEST VALUE',off:'OFF',pay_now:'Pay karo',sandbox:'(Sandbox)',checking:'Check ho raha hai…',verified:'Verified player',mock_note:'Demo nickname check — launch par official supplier API lagegi.',
 pid_err:'Durust Player ID likho (6–15 digits).',copied:'copy ho gaya',coupon_ok:'Coupon lag gaya:',coupon_bad:'Ye coupon durust nahi hai.',
 pick_pack:'Pehle pack chuno.',check_first:'Pehle Player ID check karo taake delivery sahi account par ho.',
@@ -1693,7 +1853,7 @@ function renderHeroCards(){
   var picks=['pubg-mobile','free-fire','roblox'];
   $('heroCards').innerHTML=picks.map(function(id){
     var g=GAMES.filter(function(x){return x.id===id;})[0];
-    return '<button class="hcard" onclick="openGame(\''+g.id+'\')"><img src="'+g.img+'" alt="">'+
+    return '<button class="hcard" onclick="openGame(\''+g.id+'\')"><img src="'+g.icon+'" alt="'+esc(g.name)+' logo">'+
       '<span><b>'+esc(g.name)+'</b><span>'+esc(g.cur)+' · '+esc(g.genre)+'</span>'+
       '<span class="hp">'+t('from')+' '+money(g.base)+'</span></span></button>';
   }).join('');
@@ -1720,7 +1880,7 @@ function renderGames(){
   });
   $('gamesGrid').innerHTML=list.map(function(g){
     return '<button class="game glass" onclick="openGame(\''+g.id+'\')">'+
-      '<div class="art"><img src="'+g.img+'" alt="" loading="lazy" decoding="async" width="640" height="539">'+
+      '<div class="art"><img src="'+g.img+'" alt="'+esc(g.name)+' artwork" loading="lazy" decoding="async" width="640" height="539">'+
       (g.tag?'<span class="tag">'+esc(g.tag)+'</span>':'')+
       logoPlate(g)+
       favBtn(g)+'</div>'+
@@ -1762,7 +1922,7 @@ function renderGamePage(){
     var sel=state.pack&&state.pack.idx===p.idx?' sel':'';
     return '<button class="pack glass'+sel+'" onclick="pickPack('+p.idx+')">'+
       (p.hot?'<span class="hot">'+t('best')+'</span>':'')+
-      '<div class="amt">'+(p.label?esc(p.label):p.amt.toLocaleString())+'</div><div class="cur">'+(p.label?esc(g.name):esc(g.cur))+'</div>'+
+      '<div class="amt">'+(p.label?esc(p.label):curIcon(g)+p.amt.toLocaleString())+'</div><div class="cur">'+(p.label?esc(g.name):esc(g.cur))+'</div>'+
       '<div><span class="pr">'+money(p.price)+'</span>'+(p.off?'<span class="was">'+money(p.full)+'</span>':'')+'</div>'+
       (p.off?'<div class="cur" style="color:var(--good);margin-top:5px">-'+p.off+'% '+t('off')+'</div>':'')+(p.amt?'<div class="per">'+money(Math.round(p.price/p.amt*100))+' / 100 '+esc(g.cur)+'</div>':'')+'</button>';
   }).join('');
@@ -2027,55 +2187,115 @@ function sendSupport(e){
 function adminTab(tab){
   state.adminTab=tab;
   document.querySelectorAll('#adminTabs button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-at')===tab);});
+  var s=$('adminSearch'); if(s)s.value='';
   renderAdmin();
 }
+function adminFilter(q){
+  q=(q||'').trim().toLowerCase();
+  document.querySelectorAll('#adminBody .adminrow').forEach(function(r){
+    r.style.display=(!q||r.textContent.toLowerCase().indexOf(q)>-1)?'':'none';
+  });
+}
+function gameByName(n){ return GAMES.filter(function(g){return g.name===n;})[0]; }
 function renderAdmin(){
   var revenue=state.orders.reduce(function(a,o){return a+o.total;},0);
-  var stats=[[String(GAMES.length),'Games'],[String(state.orders.length),'Orders'],[money(revenue),'Revenue (demo)'],[String(state.users.length),'Users']];
-  $('adminStats').innerHTML=stats.map(function(s){
-    return '<div class="t glass" style="justify-content:center;text-align:center"><div><b class="disp" style="font-size:20px;color:var(--gold2)">'+esc(s[0])+'</b><span>'+esc(s[1])+'</span></div></div>';
+  var live=GAMES.filter(function(g){return g.active;}).length;
+  var delivered=state.orders.filter(function(o){return o.status==='delivered';}).length;
+  var titles={overview:t('ad_overview'),games:t('ad_games'),packs:t('ad_packs'),codes:t('ad_codes'),orders:t('ad_orders'),users:t('ad_users')};
+  $('adminTitle').textContent=titles[state.adminTab]||'Admin';
+  $('adminCrumb').textContent=titles[state.adminTab]||'Admin';
+  $('cntGames').textContent=GAMES.length; $('cntOrders').textContent=state.orders.length;
+  $('cntUsers').textContent=state.users.length;
+  $('cntCodes').textContent=Object.keys(COUPONS).length+Object.keys(GIFT_CODES).length;
+  var kpis=[
+    ['Revenue (demo)',money(revenue),state.orders.length+' orders total','M3 17l6-6 4 4 8-8M15 7h6v6'],
+    ['Live games',live+' / '+GAMES.length,(GAMES.length-live)+' hidden from shop','M6 9h12a4 4 0 0 1 4 4v1a3 3 0 0 1-5.4 1.8L15 14H9l-1.6 1.8A3 3 0 0 1 2 14v-1a4 4 0 0 1 4-4z'],
+    ['Delivered orders',String(delivered),(state.orders.length-delivered)+' still in progress','M4 12.5 9.5 18 20 6.5'],
+    ['Registered users',String(state.users.length),state.users.reduce(function(a,u){return a+u.pts;},0).toLocaleString()+' Nova Points issued','M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z']
+  ];
+  $('adminStats').innerHTML=kpis.map(function(k){
+    return '<div class="kpi"><span class="kic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="'+k[3]+'"/></svg></span>'+
+      '<span class="klab">'+esc(k[0])+'</span><b>'+esc(k[1])+'</b><small>'+esc(k[2])+'</small></div>';
   }).join('');
   var body=$('adminBody'), tab=state.adminTab;
-  if(tab==='games'){
-    body.innerHTML='<div class="stack">'+GAMES.map(function(g){
-      return '<div class="adminrow glass"><div class="grow"><b>'+esc(g.name)+'</b><span>'+esc(g.genre)+' · '+esc(g.cur)+' · '+t('from')+' '+money(g.base)+'</span></div>'+
-        '<span class="badge '+(g.active?'b-done':'b-off')+'">'+(g.active?'Live':'Hidden')+'</span>'+
-        '<button class="btn btn-ghost btn-sm" onclick="adminToggleGame(\''+g.id+'\')">'+(g.active?'Hide':'Show')+'</button></div>';
-    }).join('')+'</div>';
-  } else if(tab==='packs'){
-    body.innerHTML='<div class="panel glass"><h2>'+t('ad_packs')+'</h2><p class="sub">Base pack price (PKR) per game. All pack tiers scale from this price.</p><div class="stack">'+
+  var rowGame=function(g,right){
+    return '<div class="adminrow"><img class="athumb" src="'+g.icon+'" alt="'+esc(g.name)+' logo" loading="lazy">'+
+      '<div class="grow"><b>'+esc(g.name)+'</b><span>'+curIcon(g)+' '+esc(g.cur)+' · '+esc(g.genre)+' · '+t('from')+' '+money(g.base)+'</span></div>'+right+'</div>';
+  };
+  if(tab==='overview'){
+    var byStatus=['delivered','processing','pending'].map(function(st){
+      var n=state.orders.filter(function(o){return o.status===st;}).length;
+      var pct=state.orders.length?Math.round(n/state.orders.length*100):0;
+      return '<div class="statline"><span>'+t('status_'+st)+'</span><span class="bar"><i style="width:'+pct+'%"></i></span><b>'+n+'</b></div>';
+    }).join('');
+    var recent=state.orders.slice(-4).reverse().map(function(o){
+      var g=gameByName(o.game);
+      return '<div class="adminrow">'+(g?'<img class="athumb" src="'+g.icon+'" alt="">':'')+
+        '<div class="grow"><b>'+o.id+' · '+esc(o.game)+'</b><span>'+esc(o.pack)+' · '+esc(o.date)+'</span></div>'+
+        '<b class="amtcell">'+money(o.total)+'</b>'+statusBadge(o.status)+'</div>';
+    }).join('');
+    var top=GAMES.slice(0,5).map(function(g){return rowGame(g,'<span class="badge '+(g.active?'b-done':'b-off')+'">'+(g.active?'Live':'Hidden')+'</span>');}).join('');
+    body.innerHTML='<div class="admin-grid">'+
+      '<div class="apanel"><div class="apanel-h"><h3>Orders by status</h3><button class="alink" onclick="adminTab(\'orders\')">View all →</button></div>'+byStatus+
+      '<div class="statline"><span>Catalogue live</span><span class="bar"><i style="width:'+Math.round(live/GAMES.length*100)+'%"></i></span><b>'+live+'/'+GAMES.length+'</b></div></div>'+
+      '<div class="apanel"><div class="apanel-h"><h3>Quick actions</h3></div><div class="qa">'+
+      '<button class="btn btn-gold btn-sm" onclick="adminTab(\'codes\')">+ New coupon</button>'+
+      '<button class="btn btn-ghost btn-sm" onclick="adminTab(\'packs\')">Edit prices</button>'+
+      '<button class="btn btn-ghost btn-sm" onclick="adminTab(\'games\')">Show / hide games</button>'+
+      '<button class="btn btn-ghost btn-sm" onclick="go(\'home\')">Open storefront</button></div>'+
+      '<p class="hint">Changes apply to this session\'s storefront instantly. Demo data only — no real orders or payments.</p></div>'+
+      '<div class="apanel wide"><div class="apanel-h"><h3>Recent orders</h3><button class="alink" onclick="adminTab(\'orders\')">View all →</button></div><div class="arows">'+recent+'</div></div>'+
+      '<div class="apanel wide"><div class="apanel-h"><h3>Catalogue</h3><button class="alink" onclick="adminTab(\'games\')">Manage →</button></div><div class="arows">'+top+'</div></div>'+
+      '</div>';
+  } else if(tab==='games'){
+    body.innerHTML='<div class="apanel"><div class="apanel-h"><h3>'+t('ad_games')+'</h3><span class="hint">'+live+' live · '+(GAMES.length-live)+' hidden</span></div><div class="arows">'+
       GAMES.map(function(g){
-        return '<div class="adminrow glass"><div class="grow"><b>'+esc(g.name)+'</b><span>'+esc(packLabel(g,packsFor(g)[0]))+' base pack</span></div>'+
+        return rowGame(g,'<span class="badge '+(g.active?'b-done':'b-off')+'">'+(g.active?'Live':'Hidden')+'</span>'+
+        '<button class="btn btn-ghost btn-sm" onclick="adminToggleGame(\''+g.id+'\')">'+(g.active?'Hide':'Show')+'</button>');
+      }).join('')+'</div></div>';
+  } else if(tab==='packs'){
+    body.innerHTML='<div class="apanel"><div class="apanel-h"><h3>'+t('ad_packs')+'</h3><span class="hint">Base pack price (PKR) — all tiers scale from it</span></div><div class="arows">'+
+      GAMES.map(function(g){
+        return rowGame(g,'<span class="hint">'+esc(packLabel(g,packsFor(g)[0]))+'</span>'+
           '<input class="inp" type="number" min="10" step="10" value="'+g.base+'" id="price-'+g.id+'" aria-label="Base price for '+esc(g.name)+'">'+
-          '<button class="btn btn-gold btn-sm" onclick="adminSetPrice(\''+g.id+'\')">Save</button></div>';
+          '<button class="btn btn-gold btn-sm" onclick="adminSetPrice(\''+g.id+'\')">Save</button>');
       }).join('')+'</div></div>';
   } else if(tab==='codes'){
     var rows=Object.keys(COUPONS).map(function(c){
-      return '<div class="adminrow glass"><div class="grow"><b>'+esc(c)+'</b><span>Coupon · -'+COUPONS[c]+'%</span></div>'+
+      return '<div class="adminrow"><span class="athumb codeic">%</span><div class="grow"><b>'+esc(c)+'</b><span>Coupon · -'+COUPONS[c]+'% off</span></div>'+
+        '<span class="badge b-done">Active</span>'+
         '<button class="btn btn-ghost btn-sm" onclick="adminDelCoupon(\''+esc(c)+'\')">'+t('del')+'</button></div>';
     }).join('')+Object.keys(GIFT_CODES).map(function(c){
-      return '<div class="adminrow glass"><div class="grow"><b>'+esc(c)+'</b><span>Gift code · +'+GIFT_CODES[c].pts+' '+t('pts')+(usedCodes[c]?' · used':'')+'</span></div>'+
+      return '<div class="adminrow"><span class="athumb codeic">★</span><div class="grow"><b>'+esc(c)+'</b><span>Gift code · +'+GIFT_CODES[c].pts+' '+t('pts')+'</span></div>'+
         '<span class="badge '+(usedCodes[c]?'b-off':'b-done')+'">'+(usedCodes[c]?'Used':'Active')+'</span></div>';
     }).join('');
-    body.innerHTML='<div class="panel glass"><h2>'+t('ad_codes')+'</h2><p class="sub">Create a new coupon for the storefront.</p>'+
+    body.innerHTML='<div class="apanel"><div class="apanel-h"><h3>'+t('ad_codes')+'</h3><span class="hint">Coupons &amp; gift codes</span></div>'+
       '<div class="inrow" style="margin-bottom:16px"><input class="inp" id="newCode" placeholder="CODE" style="text-transform:uppercase">'+
       '<input class="inp" id="newOff" type="number" min="1" max="90" placeholder="% off" style="flex:0 0 110px">'+
-      '<button class="btn btn-gold" onclick="adminAddCoupon()">Add</button></div>'+
-      '<div class="stack">'+rows+'</div></div>';
+      '<button class="btn btn-gold" onclick="adminAddCoupon()">+ Add coupon</button></div>'+
+      '<div class="arows">'+rows+'</div></div>';
   } else if(tab==='orders'){
-    body.innerHTML='<div class="stack">'+state.orders.map(function(o,i){
-      return '<div class="adminrow glass"><div class="grow"><b>'+o.id+' · '+esc(o.game)+'</b><span>'+esc(o.pack)+' · ID '+esc(o.pid)+' · '+money(o.total)+' · '+esc(o.date)+'</span></div>'+
-        statusBadge(o.status)+
-        '<select class="sel" onchange="adminSetStatus('+i+',this.value)" aria-label="Order status">'+
-        ['pending','processing','delivered'].map(function(s){return '<option value="'+s+'"'+(o.status===s?' selected':'')+'>'+t('status_'+s)+'</option>';}).join('')+
-        '</select></div>';
-    }).join('')+'</div>';
+    body.innerHTML='<div class="apanel"><div class="apanel-h"><h3>'+t('ad_orders')+'</h3><span class="hint">'+state.orders.length+' orders · '+money(revenue)+' revenue (demo)</span></div><div class="arows">'+
+      state.orders.map(function(o,i){
+        var g=gameByName(o.game);
+        return '<div class="adminrow">'+(g?'<img class="athumb" src="'+g.icon+'" alt="">':'')+
+          '<div class="grow"><b>'+o.id+' · '+esc(o.game)+'</b><span>'+esc(o.pack)+' · ID '+esc(o.pid)+' · '+esc(o.date)+'</span></div>'+
+          '<b class="amtcell">'+money(o.total)+'</b>'+statusBadge(o.status)+
+          '<select class="sel" onchange="adminSetStatus('+i+',this.value)" aria-label="Order status">'+
+          ['pending','processing','delivered'].map(function(st){return '<option value="'+st+'"'+(o.status===st?' selected':'')+'>'+t('status_'+st)+'</option>';}).join('')+
+          '</select></div>';
+      }).join('')+'</div></div>';
   } else if(tab==='users'){
-    body.innerHTML='<div class="stack">'+state.users.map(function(u){
-      return '<div class="adminrow glass"><div class="grow"><b>'+esc(u.name)+'</b><span>'+esc(u.email)+'</span></div>'+
-        '<span class="badge b-pend">'+esc(u.tier)+'</span>'+
-        '<span style="color:var(--muted);font-size:13px">'+u.pts.toLocaleString()+' '+t('pts')+' · '+u.orders+' orders</span></div>';
-    }).join('')+'</div>';
+    var maxPts=Math.max.apply(null,state.users.map(function(u){return u.pts;}).concat([1]));
+    body.innerHTML='<div class="apanel"><div class="apanel-h"><h3>'+t('ad_users')+'</h3><span class="hint">'+state.users.length+' registered</span></div><div class="arows">'+
+      state.users.map(function(u){
+        var ini=u.name.split(' ').map(function(w){return w.charAt(0);}).join('').slice(0,2).toUpperCase();
+        return '<div class="adminrow"><span class="athumb uav">'+esc(ini)+'</span>'+
+          '<div class="grow"><b>'+esc(u.name)+'</b><span>'+esc(u.email)+'</span>'+
+          '<span class="bar ubar"><i style="width:'+Math.round(u.pts/maxPts*100)+'%"></i></span></div>'+
+          '<span class="badge b-pend">'+esc(u.tier)+'</span>'+
+          '<span class="hint">'+u.pts.toLocaleString()+' '+t('pts')+' · '+u.orders+' orders</span></div>';
+      }).join('')+'</div></div>';
   }
 }
 function adminToggleGame(id){
@@ -2156,7 +2376,7 @@ function renderRecent(){
   var list=state.recent.map(function(id){return GAMES.filter(function(g){return g.id===id;})[0];}).filter(Boolean);
   sec.style.display=list.length?'block':'none';
   $('recentGrid').innerHTML=list.map(function(g){
-    return '<button class="rcard glass" onclick="openGame(\''+g.id+'\')"><img src="'+g.img+'" alt="" loading="lazy" decoding="async">'+
+    return '<button class="rcard glass" onclick="openGame(\''+g.id+'\')"><img src="'+g.icon+'" alt="'+esc(g.name)+' logo" loading="lazy" decoding="async">'+
       '<span><b>'+esc(g.name)+'</b><span>'+esc(g.cur)+' · '+esc(g.genre)+'</span><span class="rp">'+t('from')+' '+money(g.base)+'</span></span></button>';
   }).join('');
 }
@@ -2181,7 +2401,7 @@ function renderSuggest(v){
   var list=GAMES.filter(function(g){return g.active&&(g.name.toLowerCase().indexOf(q)>-1||g.cur.toLowerCase().indexOf(q)>-1||g.genre.toLowerCase().indexOf(q)>-1);}).slice(0,6);
   if(!list.length){ box.classList.remove('on'); return; }
   box.innerHTML=list.map(function(g){
-    return '<button type="button" class="sug" onclick="openGame(\''+g.id+'\')"><img src="'+g.img+'" alt="">'+
+    return '<button type="button" class="sug" onclick="openGame(\''+g.id+'\')"><img src="'+g.icon+'" alt="'+esc(g.name)+' logo">'+
       '<span><b>'+esc(g.name)+'</b><span>'+esc(g.genre)+' · '+esc(g.cur)+'</span></span>'+
       '<span class="sp">'+t('from')+' '+money(g.base)+'</span></button>';
   }).join('');
