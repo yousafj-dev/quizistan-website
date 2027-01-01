@@ -353,9 +353,113 @@ footer p{color:var(--muted);font-size:14px;line-height:1.65;max-width:340px;marg
   .ghero .logoplate .lsub{display:block}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* ===== PREMIUM UPGRADE — first-client edition ===== */
+::selection{background:rgba(242,193,78,.85);color:#1a1206}
+::-webkit-scrollbar{width:10px}::-webkit-scrollbar-track{background:#060b1c}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#d99a25,#2ea8ff);border-radius:99px;border:2px solid #060b1c}
+:focus-visible{outline:2px solid var(--blue2);outline-offset:2px;border-radius:8px}
+.glass{background:linear-gradient(160deg,rgba(26,38,74,.82),rgba(11,18,40,.88))}
+header{box-shadow:0 12px 34px rgba(0,0,0,.45)}
+.announce{background:linear-gradient(92deg,#d99a25,var(--gold2) 45%,var(--gold));color:#241703;font-weight:800;font-size:13px;text-align:center;padding:9px 14px;display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap}
+.announce button{background:#1a1206;color:var(--gold2);border:0;border-radius:8px;padding:5px 12px;font-weight:800;font-size:12.5px;letter-spacing:.6px;min-height:30px}
+.logo .mark{animation:markGlow 3.2s ease-in-out infinite}
+@keyframes markGlow{0%,100%{box-shadow:0 0 14px rgba(46,168,255,.35)}50%{box-shadow:0 0 26px rgba(242,193,78,.65)}}
+.hero{border-color:rgba(242,193,78,.6);box-shadow:0 30px 80px rgba(0,0,0,.65),inset 0 0 0 1px rgba(255,255,255,.06)}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;z-index:1;pointer-events:none;filter:blur(2px)}
+.hero::before{width:340px;height:340px;right:-70px;top:-120px;background:radial-gradient(circle,rgba(46,168,255,.34),transparent 65%);animation:floaty 7s ease-in-out infinite}
+.hero::after{width:260px;height:260px;left:38%;bottom:-140px;background:radial-gradient(circle,rgba(242,193,78,.3),transparent 65%);animation:floaty 9s ease-in-out infinite reverse}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(22px)}}
+.hero .inner{z-index:2}
+.hero h1 .g{background-size:200% 100%;animation:shineText 3.5s linear infinite}
+@keyframes shineText{to{background-position:200% 0}}
+.btn{position:relative;overflow:hidden}
+.btn-gold::after,.btn-blue::after{content:"";position:absolute;top:0;left:-80%;width:55%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);transition:left .55s ease}
+.btn-gold:hover::after,.btn-blue:hover::after{left:130%}
+.shead h2{position:relative;padding-left:16px}
+.shead h2::before{content:"";position:absolute;left:0;top:12%;height:76%;width:5px;border-radius:99px;background:linear-gradient(180deg,var(--gold2),var(--blue))}
+.game{position:relative}
+.game .art img,.passcard img{transition:transform .55s ease}
+.game:hover .art img,.passcard:hover img{transform:scale(1.09)}
+.game .art::before{content:"";position:absolute;top:0;left:-90%;width:60%;height:100%;z-index:2;background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-18deg);transition:left .6s ease;pointer-events:none}
+.game:hover .art::before{left:140%}
+.game:hover{box-shadow:0 20px 46px rgba(0,0,0,.6),0 0 0 1px rgba(242,193,78,.35)}
+.fav{position:absolute;right:10px;bottom:10px;z-index:3;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(4,8,20,.78);border:1px solid rgba(255,255,255,.35);color:#dbe6ff;transition:transform .18s,color .18s,border-color .18s}
+.fav svg{width:18px;height:18px}
+.fav:hover{transform:scale(1.14)}
+.fav.on{color:#ff5d7a;border-color:rgba(255,93,122,.8);background:rgba(60,8,22,.85)}
+.ticker{margin:18px 0 2px;border:1px solid var(--line);border-radius:14px;background:rgba(8,14,32,.85);overflow:hidden;position:relative}
+.ticker::before,.ticker::after{content:"";position:absolute;top:0;bottom:0;width:56px;z-index:2;pointer-events:none}
+.ticker::before{left:0;background:linear-gradient(90deg,#081026,transparent)}
+.ticker::after{right:0;background:linear-gradient(-90deg,#081026,transparent)}
+.ticker-track{display:flex;gap:0;width:max-content;animation:tick 46s linear infinite;padding:11px 0}
+.ticker:hover .ticker-track{animation-play-state:paused}
+@keyframes tick{to{transform:translateX(-50%)}}
+.tick-item{display:inline-flex;gap:8px;align-items:center;padding:0 20px;font-size:13px;font-weight:700;color:var(--muted);white-space:nowrap}
+.tick-item b{color:var(--ink)} .tick-item .tp{color:var(--gold2);font-weight:800}
+.tick-dot{width:6px;height:6px;border-radius:50%;background:var(--gold);flex:0 0 6px}
+.recentgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.rcard{display:flex;gap:12px;align-items:center;text-align:left;color:var(--ink);padding:10px;width:100%;cursor:pointer;transition:transform .18s,border-color .18s}
+.rcard:hover{transform:translateY(-3px);border-color:rgba(242,193,78,.6)}
+.rcard img{width:64px;height:64px;object-fit:cover;border-radius:13px;flex:0 0 64px}
+.rcard b{display:block;font-size:14.5px}.rcard span{color:var(--muted);font-size:12.5px;display:block;margin-top:2px}
+.rcard .rp{color:var(--gold2);font-weight:800}
+.howgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.how{padding:24px 20px;position:relative;overflow:hidden}
+.how .num{font-family:Sora;font-size:52px;font-weight:800;line-height:1;background:linear-gradient(180deg,rgba(242,193,78,.85),rgba(242,193,78,.08));-webkit-background-clip:text;background-clip:text;color:transparent}
+.how h3{margin:10px 0 6px;font-size:17px}.how p{color:var(--muted);font-size:14px;line-height:1.6}
+.vip{position:relative;overflow:hidden;border-radius:24px;padding:34px 30px;border:1px solid rgba(242,193,78,.6);background:radial-gradient(560px 260px at 90% 0%,rgba(242,193,78,.28),transparent 60%),radial-gradient(480px 240px at 0% 100%,rgba(46,168,255,.3),transparent 60%),linear-gradient(140deg,#101d45,#070e26);box-shadow:var(--shadow);display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.vip h2{font-size:clamp(23px,3.6vw,32px);margin:12px 0 8px}
+.vip p{color:#c9d6f2;line-height:1.6;max-width:560px;font-size:15px}
+.vip .grow{flex:1;min-width:min(320px,100%)}
+.paystrip{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.paybadge{border:1px solid var(--line);background:rgba(255,255,255,.06);border-radius:11px;padding:9px 15px;font-weight:800;font-size:13px;color:#dbe6ff}
+.paystrip span.lbl{color:var(--faint);font-size:12.5px;font-weight:700}
+#dealTimer{font-variant-numeric:tabular-nums}
+.step.done{border-color:rgba(47,230,168,.55)}
+.step.done h2 .n{background:linear-gradient(145deg,#2fe6a8,#159a6c);color:#04241a}
+.qtyrow{display:flex;align-items:center;gap:10px}
+.qtybtn{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font-size:18px;font-weight:800;display:grid;place-items:center}
+.qtyval{font-family:Sora;font-weight:800;min-width:22px;text-align:center}
+.pack .per{color:var(--faint);font-size:11px;font-weight:700;margin-top:5px}
+.hero-search{position:relative}
+#heroSuggest{position:absolute;left:0;right:0;top:calc(100% + 8px);background:rgba(8,14,34,.98);border:1px solid rgba(242,193,78,.45);border-radius:15px;overflow:hidden;display:none;z-index:20;box-shadow:var(--shadow)}
+#heroSuggest.on{display:block}
+.sug{display:flex;gap:11px;align-items:center;width:100%;text-align:left;background:none;border:0;color:var(--ink);padding:10px 13px;min-height:56px}
+.sug:hover{background:rgba(242,193,78,.1)}
+.sug img{width:42px;height:42px;object-fit:cover;border-radius:9px;flex:0 0 42px}
+.sug b{display:block;font-size:14px}.sug span{color:var(--muted);font-size:12px}
+.sug .sp{margin-left:auto;color:var(--gold2);font-weight:800;font-size:13.5px;white-space:nowrap}
+.buybar{display:none;position:fixed;left:12px;right:12px;bottom:calc(88px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:69;background:rgba(8,14,34,.96);border:1px solid rgba(242,193,78,.6);border-radius:18px;padding:10px 12px;box-shadow:var(--shadow);align-items:center;gap:12px}
+.buybar .bt{flex:1;min-width:0}
+.buybar .bt b{display:block;font-family:Sora;font-size:17px;color:var(--gold2)}
+.buybar .bt span{color:var(--muted);font-size:12px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#backTop{position:fixed;right:16px;bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:68;width:48px;height:48px;border-radius:50%;border:1px solid rgba(242,193,78,.6);background:rgba(8,14,34,.94);color:var(--gold2);display:none;place-items:center;box-shadow:var(--shadow)}
+#backTop.on{display:grid}
+.confetti{position:absolute;top:-12px;width:9px;height:15px;border-radius:2px;pointer-events:none;animation:confFall linear forwards;z-index:5}
+@keyframes confFall{to{transform:translateY(105vh) rotate(720deg);opacity:.15}}
+.modal{position:relative;overflow:hidden}
+body.in-game #backTop{display:none!important}
+@media(max-width:640px){.pack .was{display:block;margin:2px 0 0}.pack .amt{font-size:17px}}
+@media(max-width:960px){body.in-game .buybar.on{display:flex}}
+@media(max-width:640px){
+  .recentgrid{grid-template-columns:repeat(3,1fr);gap:9px}
+  .rcard{flex-direction:column;align-items:flex-start;gap:8px;padding:8px}
+  .rcard img{width:100%;height:56px;flex-basis:56px}
+  .rcard b{font-size:12px;line-height:1.3}.rcard span{font-size:11px}
+  .howgrid{grid-template-columns:1fr}
+  .how{display:flex;gap:16px;align-items:flex-start;padding:18px}
+  .how .num{font-size:40px}.how h3{margin-top:2px}
+  .fav{width:28px;height:28px;right:7px;bottom:7px}.fav svg{width:14px;height:14px}
+  .vip{padding:26px 20px}.vip .btn{width:100%}
+  .announce{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){.ticker-track,.hero::before,.hero::after,.logo .mark,.hero h1 .g{animation:none!important}.confetti{display:none}}
+
 </style>
 </head>
 <body>
+<div class="announce"><span data-i18n="announce">First order par 20% OFF — coupon</span><button onclick="copyCode('FIRST20')">FIRST20 ⧉</button><span data-i18n="announce2">· Sandbox demo</span></div>
 <header>
   <div class="wrap hbar">
     <button class="logo" onclick="go('home')" aria-label="NovaTop home">
@@ -419,6 +523,7 @@ footer p{color:var(--muted);font-size:14px;line-height:1.65;max-width:340px;marg
       <form class="hero-search" onsubmit="return heroSearchGo(event)">
         <input id="heroSearch" type="search" placeholder="Search UC, Diamonds, Robux, V-Bucks…" data-i18n-ph="hero_search_ph" oninput="heroSearchSync(this.value)" aria-label="Search games">
         <button class="btn btn-gold btn-sm" type="submit" style="min-height:46px" data-i18n="hero_search_btn">Find top-up</button>
+        <div id="heroSuggest"></div>
       </form>
       <div class="hero-stats">
         <div><b>24</b><span data-i18n="hs1">Games, passes &amp; cards</span></div>
@@ -441,6 +546,11 @@ footer p{color:var(--muted);font-size:14px;line-height:1.65;max-width:340px;marg
     <div class="t glass"><span class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 0-9 9"/><path d="M21 3v6h-6"/></svg></span><div><b data-i18n="tr4t">Easy refunds</b><span data-i18n="tr4s">Failed delivery? Automatic refund</span></div></div>
   </div>
 
+  <div class="ticker" aria-hidden="true"><div class="ticker-track" id="tickerTrack"></div></div>
+  <section id="recentSec" style="display:none">
+    <div class="shead"><div><h2 data-i18n="recent_t">Recently viewed</h2><p data-i18n="recent_s">Pick up right where you left off.</p></div></div>
+    <div class="recentgrid" id="recentGrid"></div>
+  </section>
   <section id="gamesSec">
     <div class="shead">
       <div><h2 data-i18n="pop_t">All games &amp; top-ups</h2><p data-i18n="pop_s">UC, Diamonds, Robux, V-Bucks, CP, Gems, Coins, passes aur gift cards — game chuno, ID likho, pack lo.</p></div>
@@ -460,7 +570,29 @@ footer p{color:var(--muted);font-size:14px;line-height:1.65;max-width:340px;marg
   </section>
 
   <section>
-    <div class="shead"><div><h2 data-i18n="deals_t">Today's deals</h2><p data-i18n="deals_s">Tap a code to copy it, then paste it at checkout.</p></div></div>
+    <div class="shead"><div><h2 data-i18n="how_t">How NovaTop works</h2><p data-i18n="how_s">Three steps. No password, no waiting, no tension.</p></div></div>
+    <div class="howgrid">
+      <div class="how glass"><div class="num">01</div><div><h3 data-i18n="how1t">Game aur pack chuno</h3><p data-i18n="how1s">24 games, passes aur gift cards me se apna pack select karo — har pack par saaf qeemat aur discount nazar aata hai.</p></div></div>
+      <div class="how glass"><div class="num">02</div><div><h3 data-i18n="how2t">Player ID check karo</h3><p data-i18n="how2s">Sirf Player ID likho, nickname confirm karo. Password kabhi nahi manga jata — account hamesha mehfooz.</p></div></div>
+      <div class="how glass"><div class="num">03</div><div><h3 data-i18n="how3t">Seconds me delivery</h3><p data-i18n="how3s">Payment ke baad coins seedha account me, email receipt ke saath — aur har order par Nova Points bhi.</p></div></div>
+    </div>
+  </section>
+  <section>
+    <div class="vip">
+      <div class="grow">
+        <span class="pill" data-i18n="vip_pill">NOVATOP GOLD · VIP</span>
+        <h2 data-i18n="vip_t">Har khareed par double points, hamesha.</h2>
+        <p data-i18n="vip_s">Gold members ko 2× Nova Points, member-only deals aur priority support milta hai. Points ko discount coupons me badlo aur har top-up sasta karo.</p>
+        <div class="paystrip">
+          <span class="lbl" data-i18n="paystrip_lbl">Launch par payment methods (abhi sandbox):</span>
+          <span class="paybadge">Card</span><span class="paybadge">Easypaisa</span><span class="paybadge">JazzCash</span><span class="paybadge">Raast</span><span class="paybadge">Bank Transfer</span>
+        </div>
+      </div>
+      <button class="btn btn-gold" onclick="go('rewards')" data-i18n="vip_btn">Gold benefits dekho</button>
+    </div>
+  </section>
+  <section>
+    <div class="shead"><div><h2 data-i18n="deals_t">Today's deals</h2><p data-i18n="deals_s">Tap a code to copy it, then paste it at checkout.</p></div><span class="pill" id="dealTimer">--:--:--</span></div>
     <div class="deals">
       <div class="deal glass"><div class="off">20% OFF</div><h3 data-i18n="d1t">First order bonus</h3><p data-i18n="d1s">New to NovaTop? Take 20% off your very first top-up, any game.</p><button class="code" onclick="copyCode('FIRST20')">FIRST20 ⧉</button></div>
       <div class="deal glass"><div class="off">10% OFF</div><h3 data-i18n="d2t">Weekend saver</h3><p data-i18n="d2s">A standing 10% off for everyone, every day of the week.</p><button class="code" onclick="copyCode('NOVA10')">NOVA10 ⧉</button></div>
@@ -487,7 +619,7 @@ footer p{color:var(--muted);font-size:14px;line-height:1.65;max-width:340px;marg
   </div>
   <div class="steps">
     <div>
-      <div class="step glass">
+      <div class="step glass" id="step1">
         <h2><span class="n">1</span><span data-i18n="st1">Enter your Player ID</span></h2>
         <div class="field">
           <label for="playerId" id="pidLabel">Player ID</label>
@@ -505,11 +637,11 @@ footer p{color:var(--muted);font-size:14px;line-height:1.65;max-width:340px;marg
           <div id="savedIds" style="margin-top:12px"></div>
         </div>
       </div>
-      <div class="step glass">
+      <div class="step glass" id="step2">
         <h2><span class="n">2</span><span data-i18n="st2">Choose a pack</span></h2>
         <div class="packs" id="packsGrid"></div>
       </div>
-      <div class="step glass">
+      <div class="step glass" id="step3">
         <h2><span class="n">3</span><span data-i18n="st3">Payment method</span></h2>
         <div class="pay" id="payList"></div>
         <p class="hint" data-i18n="pay_hint">Sandbox test mode: no real money moves and no card details are stored. A licensed payment gateway plugs in here at launch.</p>
@@ -521,6 +653,7 @@ footer p{color:var(--muted);font-size:14px;line-height:1.65;max-width:340px;marg
       <div class="srow"><span data-i18n="sum_pack">Pack</span><b id="sumPack">—</b></div>
       <div class="srow"><span data-i18n="sum_pid">Player ID</span><b id="sumPid">—</b></div>
       <div class="srow"><span data-i18n="sum_pay">Payment</span><b id="sumPay">—</b></div>
+      <div class="srow"><span data-i18n="sum_qty">Quantity</span><span class="qtyrow"><button class="qtybtn" onclick="setQty(-1)" aria-label="Decrease quantity">−</button><span class="qtyval" id="qtyVal">1</span><button class="qtybtn" onclick="setQty(1)" aria-label="Increase quantity">+</button></span></div>
       <div class="coupon">
         <input class="inp" id="couponInp" placeholder="Coupon code" data-i18n-ph="coupon_ph" autocomplete="off">
         <button class="btn btn-ghost btn-sm" style="min-height:46px" onclick="applyCoupon()" data-i18n="apply">Apply</button>
@@ -528,6 +661,7 @@ footer p{color:var(--muted);font-size:14px;line-height:1.65;max-width:340px;marg
       <div class="msg" id="couponMsg"></div>
       <div class="srow"><span data-i18n="sum_sub">Subtotal</span><b id="sumSub">—</b></div>
       <div class="srow" id="sumDiscRow" style="display:none"><span data-i18n="sum_disc">Discount</span><b class="disc" id="sumDisc">—</b></div>
+      <div class="srow" id="sumSaveRow" style="display:none"><span data-i18n="sum_save">You save</span><b class="disc" id="sumSave">—</b></div>
       <div class="srow"><span data-i18n="sum_pts">Points you'll earn</span><b id="sumPts" style="color:var(--gold2)">—</b></div>
       <div class="srow total"><span data-i18n="sum_total">Total</span><b id="sumTotal">—</b></div>
       <button class="btn btn-gold" id="payBtn" style="width:100%;margin-top:16px" onclick="payNow()"></button>
@@ -748,6 +882,11 @@ footer p{color:var(--muted);font-size:14px;line-height:1.65;max-width:340px;marg
   <button data-nav="profile" onclick="goProfile()"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-5.5 8-5.5s6.5 1.5 8 5.5"/></svg><span data-i18n="nav_profile">Profile</span></button>
 </nav>
 
+<div class="buybar" id="buyBar">
+  <div class="bt"><b id="buyBarTotal">—</b><span id="buyBarSub">—</span></div>
+  <button class="btn btn-gold" onclick="payNow()" id="buyBarBtn">Pay</button>
+</div>
+<button id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <div class="overlay" id="overlay">
   <div class="modal glass" id="modalBox" role="dialog" aria-modal="true"></div>
 </div>
@@ -887,7 +1026,8 @@ var CATS=[
  {id:'sports',en:'Sports',ur:'Sports'},
  {id:'strategy',en:'Strategy',ur:'Strategy'},
  {id:'casual',en:'Sandbox & Casual',ur:'Sandbox & Casual'},
- {id:'cards',en:'Gift Cards',ur:'Gift Cards'}
+ {id:'cards',en:'Gift Cards',ur:'Gift Cards'},
+ {id:'fav',en:'♥ Favorites',ur:'♥ Favorites'}
 ];
 var PASSES=[
  {game:'pubg-mobile',title:'PUBG Royal Pass',price:1499},
@@ -937,7 +1077,7 @@ var state = {
     {name:'Usman Tariq', email:'usman@example.com', pts:480, orders:5, tier:'Bronze'},
     {name:'Ayesha Malik', email:'ayesha@example.com', pts:1980, orders:19, tier:'Silver'}
   ],
-  orderSeq:100246, adminTab:'games', authMode:'login'
+  orderSeq:100246, adminTab:'games', authMode:'login', favs:{}, recent:[], qty:1
 };
 
 var I18N = {
@@ -1117,6 +1257,7 @@ function go(view){
     b.classList.toggle('on',b.getAttribute('data-nav')===view);
   });
   window.scrollTo(0,0);
+  document.body.classList.toggle('in-game',view==='game');
   if(view==='profile')renderProfile();
   if(view==='rewards')renderRewards();
   if(view==='admin')renderAdmin();
@@ -1170,7 +1311,7 @@ function renderCats(){
   }).join('');
 }
 function setCat(id){ state.cat=id; renderCats(); renderGames(); }
-function heroSearchSync(v){ $('searchInp').value=v; renderGames(); }
+function heroSearchSync(v){ $('searchInp').value=v; renderGames(); renderSuggest(v); }
 function heroSearchGo(e){
   e.preventDefault();
   $('gamesSec').scrollIntoView({behavior:'smooth'});
@@ -1194,10 +1335,15 @@ function renderPasses(){
       '<div class="row" style="display:flex;justify-content:space-between;align-items:center"><span class="from">'+t('from')+'</span><span class="price">'+money(ps.price)+'</span></div></div></button>';
   }).join('');
 }
+function favBtn(g){
+  var on=state.favs[g.id]?' on':'';
+  return '<span class="fav'+on+'" role="button" aria-label="Favorite '+esc(g.name)+'" onclick="event.stopPropagation();toggleFav(\''+g.id+'\')">'+
+    '<svg viewBox="0 0 24 24" fill="'+(on?'currentColor':'none')+'" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 20.5S3.5 15 3.5 9.3A4.6 4.6 0 0 1 12 6a4.6 4.6 0 0 1 8.5 3.3c0 5.7-8.5 11.2-8.5 11.2z"/></svg></span>';
+}
 function renderGames(){
   var q=($('searchInp').value||'').trim().toLowerCase();
   var list=GAMES.filter(function(g){
-    return g.active && (state.cat==='all'||g.cat===state.cat) &&
+    return g.active && (state.cat==='all'||(state.cat==='fav'?state.favs[g.id]:g.cat===state.cat)) &&
       (!q || g.name.toLowerCase().indexOf(q)>-1 || g.genre.toLowerCase().indexOf(q)>-1 || g.cur.toLowerCase().indexOf(q)>-1);
   });
   $('gamesGrid').innerHTML=list.map(function(g){
@@ -1205,11 +1351,12 @@ function renderGames(){
       '<div class="art"><img src="'+g.img+'" alt="'+esc(g.name)+' artwork" loading="lazy" decoding="async" width="640" height="539">'+
       (g.tag?'<span class="tag">'+esc(g.tag)+'</span>':'')+
       logoPlate(g)+
-      '<span class="curbadge">'+esc(g.cur)+'</span></div>'+
+      '<span class="curbadge">'+esc(g.cur)+'</span>'+favBtn(g)+'</div>'+
       '<div class="body"><h3>'+esc(g.name)+'</h3><div class="meta">'+esc(g.genre)+' · '+esc(g.cur)+'</div>'+
       '<div class="row"><span><span class="from">'+t('from')+'</span> <span class="price">'+money(g.base)+'</span></span>'+
       '<span class="topup">'+t('topup')+' →</span></div></div></button>';
   }).join('');
+  $('gamesEmpty').textContent=state.cat==='fav'?t('no_fav'):t('no_games');
   $('gamesEmpty').style.display=list.length?'none':'block';
   $('gamesGrid').style.display=list.length?'grid':'none';
 }
@@ -1222,7 +1369,8 @@ function renderFaq(){
 /* ---------- game page ---------- */
 function openGame(id){
   state.game=GAMES.filter(function(g){return g.id===id;})[0];
-  state.pack=null; state.coupon=null; state.nick=null;
+  state.pack=null; state.coupon=null; state.nick=null; state.qty=1;
+  state.recent=[id].concat(state.recent.filter(function(x){return x!==id;})).slice(0,3); renderRecent();
   $('playerId').value=''; $('couponInp').value='';
   $('pidMsg').textContent=''; $('couponMsg').textContent='';
   $('nickBox').classList.remove('on');
@@ -1244,7 +1392,7 @@ function renderGamePage(){
       (p.hot?'<span class="hot">'+t('best')+'</span>':'')+
       '<div class="amt">'+(p.label?esc(p.label):p.amt.toLocaleString())+'</div><div class="cur">'+(p.label?esc(g.name):esc(g.cur))+'</div>'+
       '<div><span class="pr">'+money(p.price)+'</span>'+(p.off?'<span class="was">'+money(p.full)+'</span>':'')+'</div>'+
-      (p.off?'<div class="cur" style="color:var(--good);margin-top:5px">-'+p.off+'% '+t('off')+'</div>':'')+'</button>';
+      (p.off?'<div class="cur" style="color:var(--good);margin-top:5px">-'+p.off+'% '+t('off')+'</div>':'')+(p.amt?'<div class="per">'+money(Math.round(p.price/p.amt*100))+' / 100 '+esc(g.cur)+'</div>':'')+'</button>';
   }).join('');
   $('payList').innerHTML=PAY_METHODS.map(function(m){
     return '<button class="payopt glass'+(state.pay===m.id?' sel':'')+'" onclick="pickPay(\''+m.id+'\')">'+
@@ -1299,7 +1447,7 @@ function applyCoupon(){
 }
 function totals(){
   if(!state.pack)return null;
-  var sub=state.pack.price;
+  var sub=state.pack.price*state.qty;
   var disc=state.coupon?Math.round(sub*state.coupon.off/100):0;
   var total=sub-disc;
   var pts=Math.round(total/10*ptsMultiplier());
@@ -1319,6 +1467,17 @@ function renderSummary(){
   $('sumPts').textContent=tt?('+'+tt.pts.toLocaleString()+' '+t('pts')):'—';
   $('sumTotal').textContent=tt?money(tt.total):'—';
   $('payBtn').textContent=t('pay_now')+(tt?' '+money(tt.total):'')+' '+t('sandbox');
+  $('qtyVal').textContent=state.qty;
+  var save=tt?((state.pack.full-state.pack.price)*state.qty+tt.disc):0;
+  $('sumSaveRow').style.display=save>0?'flex':'none';
+  if(save>0)$('sumSave').textContent=money(save);
+  $('step1').classList.toggle('done',!!state.nick);
+  $('step2').classList.toggle('done',!!state.pack);
+  $('step3').classList.toggle('done',!!state.pack);
+  var bb=$('buyBar'); bb.classList.toggle('on',!!tt);
+  if(tt){ $('buyBarTotal').textContent=money(tt.total);
+    $('buyBarSub').textContent=g.name+' · '+packLabel(g,state.pack)+(state.qty>1?' × '+state.qty:'')+' · +'+tt.pts.toLocaleString()+' '+t('pts');
+    $('buyBarBtn').textContent=t('pay_now')+' '+t('sandbox'); }
 }
 function payNow(){
   if(!state.pack){ toast(t('pick_pack')); return; }
@@ -1327,7 +1486,7 @@ function payNow(){
   showModal('<div class="spin"></div><h2>'+t('processing')+'</h2><p>'+t('processing_s')+'</p>');
   setTimeout(function(){
     var oid='NT-'+(state.orderSeq++);
-    var order={id:oid,game:g.name,pack:packLabel(g,state.pack),pid:state.pid,
+    var order={id:oid,game:g.name,pack:packLabel(g,state.pack)+(state.qty>1?' × '+state.qty:''),pid:state.pid,
       total:tt.total,cur:CURRENCIES[state.country].cur,status:'processing',
       date:new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}),pts:tt.pts};
     state.orders.unshift(order);
@@ -1348,6 +1507,7 @@ function payNow(){
       '<button class="btn btn-gold" style="flex:1" onclick="closeModal();goProfile()">'+t('view_orders')+'</button>'+
       '<button class="btn btn-ghost" style="flex:1" onclick="closeModal();go(\'home\')">'+t('keep_shopping')+'</button></div>'
     );
+    confetti();
     setTimeout(function(){ order.status='delivered'; },45000);
   },1600);
 }
@@ -1411,7 +1571,7 @@ function orderCard(o){
   return '<div class="ocard glass"><div class="top"><h3>'+esc(o.game)+' — '+esc(o.pack)+'</h3>'+statusBadge(o.status)+'</div>'+
     '<div class="meta">'+o.id+' · '+esc(o.date)+' · '+t('sum_pid')+' '+esc(o.pid)+'<br>'+
     t('sum_total')+': <b style="color:var(--gold2)">'+money(o.total)+'</b> · +'+o.pts.toLocaleString()+' '+t('pts')+'</div>'+
-    orderTimeline(o.status)+'</div>';
+    orderTimeline(o.status)+'<button class="btn btn-ghost btn-sm" style="margin-top:14px" onclick="reorder(\''+esc(o.game)+'\',\''+esc(o.pack)+'\')">'+t('buy_again')+'</button></div>';
 }
 function renderProfile(){
   if(!state.user){ go('auth'); return; }
@@ -1580,5 +1740,132 @@ renderAuthBtn();
 heroGo(0);
 policyTab('privacy');
 </script>
+
+<script>
+/* ===== PREMIUM FEATURES ===== */
+Object.assign(I18N.en,{announce:'20% OFF your first order — coupon',announce2:'· Sandbox demo',
+ recent_t:'Recently viewed',recent_s:'Pick up right where you left off.',
+ how_t:'How NovaTop works',how_s:'Three steps. No password, no waiting, no tension.',
+ how1t:'Pick a game & pack',how1s:'Choose from 24 games, passes and gift cards — every pack shows a clear price and discount.',
+ how2t:'Check your Player ID',how2s:'Enter only your Player ID and confirm the nickname. We never ask for your password — your account stays safe.',
+ how3t:'Delivered in seconds',how3s:'Coins land straight in your account after payment, with an email receipt — plus Nova Points on every order.',
+ vip_pill:'NOVATOP GOLD · VIP',vip_t:'Double points on every purchase, always.',
+ vip_s:'Gold members earn 2× Nova Points, get member-only deals and priority support. Turn points into discount coupons and make every top-up cheaper.',
+ vip_btn:'See Gold benefits',paystrip_lbl:'Payment methods at launch (sandbox now):',
+ sum_qty:'Quantity',sum_save:'You save',buy_again:'Buy again',fav_add:'Added to favorites',fav_del:'Removed from favorites',
+ deals_end:'Deals refresh in',no_fav:'No favorites yet. Tap the heart on any game to save it here.'});
+Object.assign(I18N.ur,{announce:'Pehle order par 20% OFF — coupon',announce2:'· Sandbox demo',
+ recent_t:'Haal hi me dekha gaya',recent_s:'Jahan chhoda tha, wahin se shuru karo.',
+ how_t:'NovaTop kaise kaam karta hai',how_s:'Teen steps. Password nahi, intezaar nahi, tension nahi.',
+ how1t:'Game aur pack chuno',how1s:'24 games, passes aur gift cards me se pack chuno — har pack par saaf qeemat aur discount.',
+ how2t:'Player ID check karo',how2s:'Sirf Player ID likho aur nickname confirm karo. Password kabhi nahi manga jata — account mehfooz.',
+ how3t:'Seconds me delivery',how3s:'Payment ke baad coins seedha account me, email receipt ke saath — aur har order par Nova Points.',
+ vip_pill:'NOVATOP GOLD · VIP',vip_t:'Har khareed par double points, hamesha.',
+ vip_s:'Gold members ko 2× Nova Points, member-only deals aur priority support milta hai. Points ko coupon me badlo, har top-up sasta karo.',
+ vip_btn:'Gold benefits dekho',paystrip_lbl:'Launch par payment methods (abhi sandbox):',
+ sum_qty:'Quantity',sum_save:'Aap ki bachat',buy_again:'Dobara khareedo',fav_add:'Favorites me add ho gaya',fav_del:'Favorites se hata diya',
+ deals_end:'Deals refresh honay me',no_fav:'Abhi koi favorite nahi. Kisi game par dil (heart) dabao.'});
+
+function favBtn(g){
+  var on=state.favs[g.id]?' on':'';
+  return '<span class="fav'+on+'" role="button" aria-label="Favorite '+esc(g.name)+'" onclick="event.stopPropagation();toggleFav(\''+g.id+'\')">'+
+    '<svg viewBox="0 0 24 24" fill="'+(on?'currentColor':'none')+'" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 20.5S3.5 15 3.5 9.3A4.6 4.6 0 0 1 12 6a4.6 4.6 0 0 1 8.5 3.3c0 5.7-8.5 11.2-8.5 11.2z"/></svg></span>';
+}
+function toggleFav(id){
+  state.favs[id]=!state.favs[id];
+  var g=GAMES.filter(function(x){return x.id===id;})[0];
+  toast(g.name+' — '+t(state.favs[id]?'fav_add':'fav_del'));
+  renderGames();
+  if(state.cat==='fav'&&!Object.keys(state.favs).some(function(k){return state.favs[k];}))
+    $('gamesEmpty').textContent=t('no_fav');
+}
+function renderRecent(){
+  var sec=$('recentSec'); if(!sec)return;
+  var list=state.recent.map(function(id){return GAMES.filter(function(g){return g.id===id;})[0];}).filter(Boolean);
+  sec.style.display=list.length?'block':'none';
+  $('recentGrid').innerHTML=list.map(function(g){
+    return '<button class="rcard glass" onclick="openGame(\''+g.id+'\')"><img src="'+g.img+'" alt="'+esc(g.name)+' artwork" loading="lazy" decoding="async">'+
+      '<span><b>'+esc(g.name)+'</b><span>'+esc(g.cur)+' · '+esc(g.genre)+'</span><span class="rp">'+t('from')+' '+money(g.base)+'</span></span></button>';
+  }).join('');
+}
+function reorder(gameName,packLbl){
+  var g=GAMES.filter(function(x){return x.name===gameName;})[0];
+  if(!g)return;
+  openGame(g.id);
+  var base=packLbl.replace(/\s*×\s*\d+$/,'');
+  var pk=packsFor(g).filter(function(p){return packLabel(g,p)===base;})[0];
+  if(pk)pickPack(pk.idx);
+  var mine=state.savedIds.filter(function(s){return s.game===g.name;})[0];
+  if(mine){ $('playerId').value=mine.pid; checkPid(); }
+  toast(t('buy_again')+': '+g.name);
+}
+function setQty(d){
+  state.qty=Math.max(1,Math.min(10,state.qty+d));
+  renderSummary();
+}
+function renderSuggest(v){
+  var box=$('heroSuggest'), q=(v||'').trim().toLowerCase();
+  if(!q){ box.classList.remove('on'); box.innerHTML=''; return; }
+  var list=GAMES.filter(function(g){return g.active&&(g.name.toLowerCase().indexOf(q)>-1||g.cur.toLowerCase().indexOf(q)>-1||g.genre.toLowerCase().indexOf(q)>-1);}).slice(0,6);
+  if(!list.length){ box.classList.remove('on'); return; }
+  box.innerHTML=list.map(function(g){
+    return '<button type="button" class="sug" onclick="openGame(\''+g.id+'\')"><img src="'+g.img+'" alt="">'+
+      '<span><b>'+esc(g.name)+'</b><span>'+esc(g.genre)+' · '+esc(g.cur)+'</span></span>'+
+      '<span class="sp">'+t('from')+' '+money(g.base)+'</span></button>';
+  }).join('');
+  box.classList.add('on');
+}
+document.addEventListener('click',function(e){
+  var box=$('heroSuggest');
+  if(box&&!e.target.closest('.hero-search'))box.classList.remove('on');
+});
+document.addEventListener('keydown',function(e){ if(e.key==='Escape')closeModal(); });
+window.addEventListener('scroll',function(){
+  $('backTop').classList.toggle('on',window.scrollY>700);
+},{passive:true});
+function confetti(){
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var box=$('modalBox'), colors=['#f2c14e','#ffdf8e','#2ea8ff','#6fd3ff','#2fe6a8','#ff5d7a'];
+  for(var i=0;i<70;i++){
+    var c=document.createElement('span'); c.className='confetti';
+    c.style.left=(Math.random()*100)+'%';
+    c.style.background=colors[i%colors.length];
+    c.style.animationDuration=(1.6+Math.random()*1.8)+'s';
+    c.style.animationDelay=(Math.random()*0.5)+'s';
+    c.style.transform='rotate('+(Math.random()*360)+'deg)';
+    box.appendChild(c);
+    (function(el){setTimeout(function(){el.remove();},4200);})(c);
+  }
+}
+function buildTicker(){
+  var items=GAMES.filter(function(g){return g.active;}).map(function(g){
+    return '<span class="tick-item"><span class="tick-dot"></span><b>'+esc(g.name)+'</b> '+esc(g.cur)+' <span class="tp">'+t('from')+' '+money(g.base)+'</span></span>';
+  }).join('');
+  $('tickerTrack').innerHTML=items+items;
+}
+function dealCountdown(){
+  var now=new Date(), end=new Date(now); end.setHours(23,59,59,999);
+  var d=Math.max(0,end-now), h=Math.floor(d/3.6e6), m=Math.floor(d%3.6e6/6e4), sec=Math.floor(d%6e4/1e3);
+  var pad=function(n){return (n<10?'0':'')+n;};
+  $('dealTimer').textContent='⏱ '+t('deals_end')+' '+pad(h)+':'+pad(m)+':'+pad(sec);
+}
+function animateCounters(){
+  document.querySelectorAll('.hero-stats b').forEach(function(el){
+    var m=el.textContent.match(/^(\d+)(.*)$/); if(!m)return;
+    var target=+m[1], suffix=m[2], t0=null;
+    function step(ts){ if(!t0)t0=ts; var p=Math.min(1,(ts-t0)/1100);
+      el.textContent=Math.round(target*p)+suffix;
+      if(p<1)requestAnimationFrame(step); }
+    requestAnimationFrame(step);
+  });
+}
+/* refresh dynamic pieces when language / currency changes */
+var _setLang=setLang; setLang=function(l){ _setLang(l); buildTicker(); renderRecent(); dealCountdown(); };
+var _setCountry=setCountry; setCountry=function(c){ _setCountry(c); buildTicker(); renderRecent(); };
+setLang(state.lang);
+buildTicker(); renderRecent(); dealCountdown(); animateCounters();
+setInterval(dealCountdown,1000);
+</script>
+
 </body>
 </html>
