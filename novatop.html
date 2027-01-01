@@ -905,6 +905,66 @@ html.motion .rv.in{animation:revealIn .7s cubic-bezier(.22,1,.36,1) var(--rd,0ms
   .statline>span:first-child{flex-basis:96px}
   #view-admin .adminrow .grow{min-width:130px}
 }
+
+/* ===== MIDASBUY-STYLE CARDS — bari character photo, ribbon, neeche naam =====
+   Photo hi card hai: portrait character artwork poori jagah leti hai, neeche
+   currency ribbon (UC / Diamonds / coins), aur photo ke neeche game ka naam.
+   Background aur portfolio wala kala/neela style waisa hi rakha hai. */
+.grid{grid-template-columns:repeat(4,1fr);gap:26px 18px}
+.game,.passcard{background:transparent;border:0;overflow:visible;box-shadow:none}
+.game::after,.passcard::after{display:none}
+.game:hover,.passcard:hover{transform:translateY(-5px);border-color:transparent;box-shadow:none}
+.game .art{height:auto;aspect-ratio:4/5;border-radius:20px;border:1px solid rgba(255,255,255,.16);box-shadow:0 18px 38px rgba(0,0,0,.5)}
+.game:hover .art,.passcard:hover .part{border-color:#2e5bff}
+.game .art img{object-position:50% 26%}
+.game .art::after{background:linear-gradient(0deg,rgba(4,4,4,.42),transparent 36%)}
+.passcard .part{position:relative;aspect-ratio:4/5;border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.16);box-shadow:0 18px 38px rgba(0,0,0,.5);transition:border-color .2s}
+.passcard .part>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 26%}
+.passcard .part::after{background:linear-gradient(0deg,rgba(4,4,4,.42),transparent 36%)}
+/* chhota Play-Store wala app logo, photo ke upar kone me */
+.game .art img.appbadge,.passcard .part img.appbadge,.ghero .art img.appbadge{position:absolute;inset:auto;top:12px;left:12px;z-index:3;width:46px;height:46px;flex:0 0 46px;object-fit:cover;border-radius:13px;border:2px solid rgba(255,255,255,.85);box-shadow:0 10px 24px rgba(0,0,0,.65)}
+.game .art .lemblem.appicon-fb,.passcard .part .lemblem.appicon-fb,.ghero .art .lemblem.appicon-fb{position:absolute;top:12px;left:12px;z-index:3;width:46px;height:46px;flex:0 0 46px;border-radius:13px;font-size:20px}
+/* photo ke neeche wali patti — currency ka chhota logo + naam */
+.ribbon{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 10px;background:linear-gradient(92deg,#1d3fae,#2e5bff 55%,#5b83ff);color:#ffffff;font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;text-align:center}
+.ribbon .curic{width:19px;height:19px;flex-basis:19px;filter:drop-shadow(0 2px 5px rgba(0,0,0,.45))}
+.ribbon .curic svg{width:19px;height:19px;flex-basis:19px}
+/* naam photo ke neeche, saaf aur bara */
+.game .body{padding:14px 4px 2px}
+.game h3{font-size:19px;line-height:1.15}
+.game .meta{font-size:13px;margin:4px 0 9px}
+.game .price{font-size:16.5px}
+.passcard .body{padding:14px 4px 2px}
+.passcard h3{font-size:17.5px;line-height:1.2}
+.passcard p{margin:5px 0 10px}
+/* game page par bhi wahi bari photo */
+.ghero .art{width:210px;height:262px;flex:0 0 210px;border-radius:20px;border:1px solid rgba(255,255,255,.16)}
+.ghero .art>img{object-position:50% 26%}
+.ghero .art::after{background:linear-gradient(0deg,rgba(4,4,4,.42),transparent 36%)}
+@media(max-width:960px){
+  .grid{grid-template-columns:repeat(3,1fr);gap:22px 14px}
+  .game h3{font-size:17px}
+}
+@media(max-width:640px){
+  .grid{grid-template-columns:repeat(2,1fr);gap:22px 12px}
+  .game .art{height:auto;aspect-ratio:4/5;border-radius:17px}
+  .passcard .part{border-radius:17px}
+  .game .art img.appbadge,.passcard .part img.appbadge{top:9px;left:9px;width:38px;height:38px;flex-basis:38px;border-radius:11px}
+  .game .art .lemblem.appicon-fb,.passcard .part .lemblem.appicon-fb{top:9px;left:9px;width:38px;height:38px;flex-basis:38px;border-radius:11px;font-size:17px}
+  .ribbon{padding:8px 6px;font-size:10px;letter-spacing:.1em;gap:6px}
+  .ribbon .curic{width:16px;height:16px;flex-basis:16px}
+  .ribbon .curic svg{width:16px;height:16px;flex-basis:16px}
+  .game .body{padding:11px 2px 2px}
+  .game h3{font-size:16px;min-height:0}
+  .game .meta{font-size:12px;margin:3px 0 7px}
+  .game .price{font-size:14.5px}
+  .game .topup{font-size:11px}
+  .passgrid{grid-template-columns:repeat(2,1fr);gap:20px 12px}
+  .passcard img{height:100%}
+  .passcard .body{padding:11px 2px 2px}
+  .passcard h3{font-size:15px}
+  .ghero .art{width:170px;height:212px;flex-basis:170px}
+  .ghero .art img.appbadge{width:42px;height:42px;flex-basis:42px}
+}
 </style>
 </head>
 <body>
@@ -1565,6 +1625,15 @@ function logoPlate(g,sm){
     '<span class="ltext"><span class="lword">'+esc(g.name)+'</span>'+
     '<span class="curchip">'+curIcon(g)+esc(g.cur)+'</span></span></span>';
 }
+/* Midasbuy-style card: bari character photo, upar kone me chhota app logo,
+   photo ke neeche currency ribbon — game ka naam photo ke neeche alag se */
+function appBadge(g){
+  var L=LOGOS[g.id]||{m:g.name.charAt(0),c:'#2e5bff'};
+  return '<img class="appicon appbadge" src="'+g.icon+'" data-fb="'+g.img+'" data-m="'+esc(L.m)+'" data-c="'+L.c+'" onerror="imgErr(this)" alt="'+esc(g.name)+' logo" loading="lazy" decoding="async" width="256" height="256">';
+}
+function ribbon(g){
+  return '<span class="ribbon">'+curIcon(g)+esc((g.tag?g.tag+' · ':'')+g.cur)+'</span>';
+}
 var CATS=[
  {id:'all',en:'All games',ur:'Sab games'},
  {id:'battle',en:'Battle Royale',ur:'Battle Royale'},
@@ -1878,7 +1947,7 @@ function renderPasses(){
   $('passGrid').innerHTML=PASSES.map(function(ps){
     var g=GAMES.filter(function(x){return x.id===ps.game;})[0];
     return '<button class="passcard glass" onclick="openGame(\''+g.id+'\')">'+
-      '<div class="part"><img src="'+g.img+'" data-fb="'+g.icon+'" onerror="imgErr(this)" alt="" loading="lazy" decoding="async" width="640" height="539">'+logoPlate(g,true)+'</div>'+
+      '<div class="part"><img src="'+g.img+'" data-fb="'+g.icon+'" onerror="imgErr(this)" alt="" loading="lazy" decoding="async" width="640" height="539">'+appBadge(g)+ribbon(g)+'</div>'+
       '<div class="body"><h3>'+esc(ps.title)+'</h3><p>'+t('pass_sub')+'</p>'+
       '<div class="row" style="display:flex;justify-content:space-between;align-items:center"><span class="from">'+t('from')+'</span><span class="price">'+money(ps.price)+'</span></div></div></button>';
   }).join('');
@@ -1897,9 +1966,9 @@ function renderGames(){
   $('gamesGrid').innerHTML=list.map(function(g){
     return '<button class="game glass" onclick="openGame(\''+g.id+'\')">'+
       '<div class="art"><img src="'+g.img+'" data-fb="'+g.icon+'" onerror="imgErr(this)" alt="'+esc(g.name)+' artwork" loading="lazy" decoding="async" width="640" height="539">'+
-      (g.tag?'<span class="tag">'+esc(g.tag)+'</span>':'')+
-      logoPlate(g)+
-      favBtn(g)+'</div>'+
+      appBadge(g)+
+      favBtn(g)+
+      ribbon(g)+'</div>'+
       '<div class="body"><h3>'+esc(g.name)+'</h3><div class="meta">'+esc(g.genre)+'</div>'+
       '<div class="row"><span><span class="from">'+t('from')+'</span> <span class="price">'+money(g.base)+'</span></span>'+
       '<span class="topup">'+t('topup')+' →</span></div></div></button>';
@@ -1926,7 +1995,7 @@ function openGame(id){
 }
 function renderGamePage(){
   var g=state.game; if(!g)return;
-  $('gArt').innerHTML='<img src="'+g.img+'" data-fb="'+g.icon+'" onerror="imgErr(this)" alt="" decoding="async">'+logoPlate(g);
+  $('gArt').innerHTML='<img src="'+g.img+'" data-fb="'+g.icon+'" onerror="imgErr(this)" alt="" decoding="async">'+appBadge(g)+ribbon(g);
   $('pidLabel').textContent=g.idLabel;
   $('pidHint').textContent=t('pid_hint');
   $('playerId').placeholder=g.idType==='num'?'e.g. 512345678':g.idLabel;
