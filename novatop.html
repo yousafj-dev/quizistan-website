@@ -698,6 +698,100 @@ footer a:hover,footer button.flink:hover{color:#2e5bff}
   .hero .inner{padding-top:18px}
 }
 
+/* ===== MOTION EFFECTS — background colours untouched ===== */
+@keyframes riseIn{from{opacity:0;translate:0 22px}to{opacity:1;translate:0 0}}
+@keyframes kenburns{from{scale:1.06}to{scale:1.14}}
+@keyframes floatCard{from{translate:0 0}to{translate:0 -9px}}
+@keyframes pulseDot{0%{box-shadow:0 0 0 0 rgba(46,91,255,.55)}70%{box-shadow:0 0 0 9px rgba(46,91,255,0)}100%{box-shadow:0 0 0 0 rgba(46,91,255,0)}}
+@keyframes ringPulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.45)}70%{box-shadow:0 0 0 8px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+@keyframes modalIn{from{opacity:0;scale:.92;translate:0 16px}to{opacity:1;scale:1;translate:0 0}}
+@keyframes ovIn{from{opacity:0}to{opacity:1}}
+@keyframes viewIn{from{opacity:0;translate:0 14px}to{opacity:1;translate:0 0}}
+@keyframes heartPop{0%{scale:1}40%{scale:1.5;rotate:-10deg}100%{scale:1;rotate:0deg}}
+@keyframes ripOut{to{scale:1;opacity:0}}
+
+/* scroll progress + header reacts to scroll */
+#scrollProg{position:fixed;top:0;left:0;height:3px;width:100%;z-index:95;background:linear-gradient(90deg,#2e5bff,#8fb0ff);transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
+header{transition:background .3s ease,box-shadow .3s ease}
+.hbar{transition:padding .3s ease}
+header.scrolled{background:rgba(7,7,7,.96);box-shadow:0 14px 34px rgba(0,0,0,.5)}
+header.scrolled .hbar{padding:8px 0}
+.logo .mark svg{transition:rotate .55s cubic-bezier(.34,1.56,.64,1)}
+.logo:hover .mark svg{rotate:72deg}
+.announce button{animation:ringPulse 2.6s ease-out infinite}
+nav.main button{transition:color .2s ease}
+.langbtn button,.sel{transition:background .25s ease,color .25s ease,border-color .25s ease}
+
+/* hero: slow zoom + parallax (JS), staggered entrance, floating side cards */
+.hero img.bg{animation:kenburns 16s ease-in-out infinite alternate;will-change:scale,translate}
+.slide.on>*{animation:riseIn .65s cubic-bezier(.22,1,.36,1) both}
+.slide.on>*:nth-child(2){animation-delay:.08s}
+.slide.on>*:nth-child(3){animation-delay:.16s}
+.slide.on>*:nth-child(4){animation-delay:.24s}
+.hero-search{animation:riseIn .7s cubic-bezier(.22,1,.36,1) .34s both}
+.hero-stats{animation:riseIn .7s cubic-bezier(.22,1,.36,1) .44s both}
+.hero-stats>div{transition:translate .3s ease}
+.hero-stats>div:hover{translate:0 -3px}
+.hero .pill::before,.vip .pill::before{content:"";width:7px;height:7px;border-radius:50%;background:#2e5bff;flex:0 0 7px;animation:pulseDot 2s ease-out infinite}
+.hcard{animation:riseIn .7s cubic-bezier(.22,1,.36,1) both,floatCard 4.6s ease-in-out infinite alternate}
+.hcard:nth-child(1){animation-delay:.5s,.5s}
+.hcard:nth-child(2){animation-delay:.65s,1.4s}
+.hcard:nth-child(3){animation-delay:.8s,2.3s}
+.dots button{transition:transform .35s ease}
+.dots button.on{transform:scaleX(1.18);transform-origin:left center}
+
+/* scroll reveal: elements stay visible until the observer fires, then animate in.
+   (No hidden resting state, so nothing is ever unreachable if JS/scroll stalls.) */
+@keyframes revealIn{from{opacity:0;translate:0 26px;scale:.985}to{opacity:1;translate:0 0;scale:1}}
+html.motion .rv.in{animation:revealIn .7s cubic-bezier(.22,1,.36,1) var(--rd,0ms) both}
+
+/* cards: 3D tilt (JS, fine pointers) + cursor-follow glow */
+.grid,.passgrid{perspective:1100px}
+.game,.passcard{position:relative;will-change:transform}
+.game::after,.passcard::after,.deal::after,.how::after,.vip::after{content:"";position:absolute;inset:0;border-radius:inherit;z-index:4;pointer-events:none;opacity:0;transition:opacity .35s ease;background:radial-gradient(250px circle at var(--mx,50%) var(--my,50%),rgba(46,91,255,.17),transparent 65%)}
+.game:hover::after,.passcard:hover::after,.deal:hover::after,.how:hover::after,.vip:hover::after{opacity:1}
+.game .lemblem{transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+.game:hover .lemblem{transform:scale(1.1) rotate(-4deg)}
+.fav.pop svg{animation:heartPop .45s cubic-bezier(.34,1.56,.64,1)}
+.trust .ic{transition:transform .3s cubic-bezier(.34,1.56,.64,1),border-color .3s ease}
+.trust .t:hover .ic{transform:translateY(-3px) rotate(-6deg);border-color:#2e5bff}
+.rcard img{transition:transform .45s ease}
+.rcard:hover img{transform:scale(1.07)}
+.paybadge{transition:transform .25s ease,border-color .25s ease}
+.paybadge:hover{transform:translateY(-3px);border-color:#2e5bff}
+
+/* tactile presses + ripple */
+.btn:active{transform:scale(.96)}
+.code,.cats button,.tabs button,.announce button{position:relative;overflow:hidden}
+.cats button,.tabs button{transition:background .25s ease,color .25s ease,border-color .25s ease,transform .15s ease}
+.cats button:active,.tabs button:active,.code:active{transform:scale(.95)}
+.code{transition:transform .2s ease,border-color .2s ease}
+.code:hover{transform:translateY(-2px);border-color:#2e5bff}
+.pack:active,.payopt:active{transform:scale(.97)}
+.payopt{transition:border-color .16s ease,background .16s ease,transform .15s ease}
+.rip{position:absolute;border-radius:50%;background:rgba(255,255,255,.35);pointer-events:none;scale:0;animation:ripOut .6s ease-out forwards}
+
+/* view / modal / faq / nav transitions */
+.view.on{animation:viewIn .5s cubic-bezier(.22,1,.36,1)}
+.overlay.on{animation:ovIn .3s ease}
+.modal{animation:modalIn .45s cubic-bezier(.34,1.4,.64,1) both}
+.faq summary::after{transition:rotate .3s ease}
+.faq details[open] summary::after{rotate:180deg}
+.faq details[open] .a{animation:riseIn .35s ease both}
+.bnav button{transition:background .25s ease,color .25s ease}
+.bnav button svg{transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.bnav button.on svg{transform:translateY(-2px) scale(1.14)}
+#backTop{transition:transform .25s ease,border-color .25s ease}
+#backTop:hover{transform:translateY(-3px);border-color:#2e5bff}
+.buybar.on{animation:riseIn .4s cubic-bezier(.22,1,.36,1) both}
+.nick.on{animation:riseIn .4s cubic-bezier(.22,1,.36,1) both}
+.progress i{transition:width .8s cubic-bezier(.22,1,.36,1)}
+
+@media print{html.motion .rv{opacity:1!important;translate:none!important;scale:none!important}#scrollProg{display:none}}
+@media(prefers-reduced-motion:reduce){
+  .hero img.bg,.hcard,.slide.on>*,.hero-search,.hero-stats,.announce button,.hero .pill::before,.vip .pill::before{animation:none!important}
+  html.motion .rv{opacity:1!important;translate:none!important;scale:none!important}
+}
 </style>
 </head>
 <body>
@@ -2143,6 +2237,128 @@ var _setCountry=setCountry; setCountry=function(c){ _setCountry(c); buildTicker(
 setLang(state.lang);
 buildTicker(); renderRecent(); dealCountdown(); animateCounters();
 setInterval(dealCountdown,1000);
+</script>
+
+<script>
+/* ===== MOTION EFFECTS ===== */
+(function(){
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var finePointer=window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  /* scroll progress bar */
+  var prog=document.createElement('div'); prog.id='scrollProg'; prog.setAttribute('aria-hidden','true');
+  document.body.appendChild(prog);
+  var header=document.querySelector('header');
+  var heroImg=document.querySelector('.hero img.bg');
+  var ticking=false;
+  function onScroll(){
+    var y=window.scrollY||0;
+    var max=document.documentElement.scrollHeight-window.innerHeight;
+    prog.style.transform='scaleX('+(max>0?Math.min(1,y/max):0)+')';
+    if(header)header.classList.toggle('scrolled',y>24);
+    if(heroImg&&!reduced&&y<720)heroImg.style.translate='0 '+Math.min(14,y*0.06)+'px';
+    ticking=false;
+  }
+  window.addEventListener('scroll',function(){
+    if(!ticking){ ticking=true; requestAnimationFrame(onScroll); }
+  },{passive:true});
+  onScroll();
+
+  if(reduced)return;
+  document.documentElement.classList.add('motion');
+
+  /* scroll reveal with stagger; re-scans when lists re-render */
+  var SEL='.shead,.trust .t,.game,.passcard,.deal,.how,.vip,.faq details,.rcard,.tier,.step,.summary,.panel,.ghero,.ocard';
+  var settled=false;
+  setTimeout(function(){ settled=true; },1500);
+  var io=('IntersectionObserver' in window)?new IntersectionObserver(function(entries){
+    var shown=entries.filter(function(e){return e.isIntersecting;});
+    shown.forEach(function(e,i){
+      var el=e.target;
+      el.style.setProperty('--rd',Math.min(i*60,300)+'ms');
+      el.classList.add('in');
+      io.unobserve(el);
+    });
+  },{rootMargin:'0px 0px 18% 0px',threshold:0.05}):null;
+  function scan(){
+    if(!io)return;
+    var stagger=0;
+    document.querySelectorAll(SEL).forEach(function(el){
+      if(el.getAttribute('data-rv'))return;
+      el.setAttribute('data-rv','1');
+      var r=el.getBoundingClientRect();
+      var inView=r.top<window.innerHeight&&r.bottom>0;
+      if(settled&&inView)return; /* search / filter re-renders appear instantly */
+      el.classList.add('rv');
+      if(inView){ /* first paint: animate straight away, staggered */
+        el.style.setProperty('--rd',Math.min(stagger++*60,300)+'ms');
+        el.classList.add('in');
+      }else{
+        io.observe(el);
+      }
+    });
+  }
+  scan();
+  var scanTimer=null;
+  new MutationObserver(function(){
+    clearTimeout(scanTimer);
+    scanTimer=setTimeout(scan,110);
+  }).observe(document.body,{childList:true,subtree:true});
+
+  /* cursor-follow glow on cards + gentle 3D tilt on game cards (desktop) */
+  if(finePointer){
+    var cur=null, rafPending=false, lastEv=null;
+    function reset(el){ if(el)el.style.transform=''; }
+    function applyMove(){
+      rafPending=false;
+      var ev=lastEv; if(!ev)return;
+      var card=ev.target.closest?ev.target.closest('.game,.passcard,.deal,.how,.vip'):null;
+      if(cur&&cur!==card)reset(cur);
+      cur=card;
+      if(!card)return;
+      var r=card.getBoundingClientRect();
+      var x=(ev.clientX-r.left)/r.width, y=(ev.clientY-r.top)/r.height;
+      card.style.setProperty('--mx',(x*100)+'%');
+      card.style.setProperty('--my',(y*100)+'%');
+      if(card.classList.contains('game')||card.classList.contains('passcard')){
+        card.style.transform='translateY(-4px) rotateX('+((0.5-y)*7).toFixed(2)+'deg) rotateY('+((x-0.5)*9).toFixed(2)+'deg)';
+      }
+    }
+    document.addEventListener('pointermove',function(ev){
+      lastEv=ev;
+      if(!rafPending){ rafPending=true; requestAnimationFrame(applyMove); }
+    },{passive:true});
+    document.documentElement.addEventListener('pointerleave',function(){ reset(cur); cur=null; });
+  }
+
+  /* button ripple */
+  document.addEventListener('click',function(ev){
+    var btn=ev.target.closest?ev.target.closest('.btn,.code,.cats button,.tabs button,.announce button'):null;
+    if(!btn)return;
+    var r=btn.getBoundingClientRect();
+    var d=Math.max(r.width,r.height)*2.2;
+    var s=document.createElement('span'); s.className='rip';
+    s.style.width=s.style.height=d+'px';
+    s.style.left=(ev.clientX-r.left-d/2)+'px';
+    s.style.top=(ev.clientY-r.top-d/2)+'px';
+    btn.appendChild(s);
+    setTimeout(function(){ s.remove(); },650);
+  });
+
+  /* heart pop on the exact card that was favourited */
+  if(typeof toggleFav==='function'){
+    var _toggleFav=toggleFav;
+    toggleFav=function(id){
+      _toggleFav(id);
+      document.querySelectorAll('.fav.on').forEach(function(f){
+        var oc=f.getAttribute('onclick')||'';
+        if(oc.indexOf("'"+id+"'")>-1){
+          f.classList.remove('pop'); void f.offsetWidth; f.classList.add('pop');
+        }
+      });
+    };
+  }
+})();
 </script>
 
 </body>
