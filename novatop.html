@@ -456,6 +456,82 @@ body.in-game #backTop{display:none!important}
 }
 @media(prefers-reduced-motion:reduce){.ticker-track,.hero::before,.hero::after,.logo .mark,.hero h1 .g{animation:none!important}.confetti{display:none}}
 
+/* ===== CLEAN CARDS — full-name logo plate, nothing overlaps ===== */
+/* artwork area keeps a finished look while the photo loads (no giant alt text) */
+.game .art,.passcard .part,.ghero .art{background:linear-gradient(150deg,#182a63,#070e26 72%)}
+.game .art img,.passcard img,.ghero .art img,.rcard img,.hcard img{color:transparent;font-size:0}
+/* one overlay per corner: tag top-left, favourite top-right, logo plate along the bottom.
+   The currency badge that used to fight the tag is gone — currency sits in the plate. */
+.curbadge{display:none}
+.fav{top:10px;bottom:auto;right:10px}
+.logoplate{left:0;right:0;bottom:0;max-width:none;gap:11px;padding:28px 14px 12px;background:linear-gradient(0deg,rgba(3,6,16,.95) 52%,rgba(3,6,16,.55) 82%,transparent)}
+.ltext{flex:1;min-width:0}
+.lword{font-size:19px;letter-spacing:.3px;line-height:1.12;overflow-wrap:break-word}
+.lsub{white-space:normal;letter-spacing:1.8px;line-height:1.3}
+.lemblem{width:44px;height:44px;flex-basis:44px}
+.logoplate.sm{padding:24px 12px 10px;gap:9px}
+.logoplate.sm .lemblem{width:36px;height:36px;flex-basis:36px;font-size:15px}
+.logoplate.sm .lword{font-size:15.5px}
+.ghero .logoplate{padding:32px 14px 12px}
+@media(max-width:960px){
+  .lword{font-size:16.5px}
+  .lemblem{width:38px;height:38px;flex-basis:38px}
+}
+@media(max-width:640px){
+  /* two roomy cards per line on phones: logo, full name and price all fit */
+  .grid{grid-template-columns:repeat(2,1fr);gap:12px}
+  .game .art{height:134px}
+  .logoplate{padding:26px 11px 10px;gap:9px}
+  .lemblem{width:36px;height:36px;flex-basis:36px;border-radius:10px;font-size:15px}
+  .lword{font-size:14.5px;line-height:1.15}
+  .lsub{display:block;font-size:9.5px;letter-spacing:1.6px;margin-top:2px}
+  .tag{top:9px;left:9px;font-size:10px;padding:4px 8px}
+  .fav{top:8px;right:8px;bottom:auto;width:32px;height:32px}
+  .game .body{padding:12px 13px 14px}
+  .game h3{font-size:15px;min-height:0;line-height:1.3}
+  .game .meta{display:block;font-size:12px;margin:3px 0 9px}
+  .game .row{flex-direction:row;align-items:center;gap:8px;margin-top:0}
+  .game .from{display:none}
+  .game .price{font-size:15px;white-space:nowrap}
+  .game .topup{font-size:12.5px;white-space:nowrap}
+  .passgrid{grid-template-columns:repeat(2,1fr);gap:12px}
+  .passcard img{height:120px}
+  .passcard p{display:block}
+  .logoplate.sm{padding:24px 10px 9px}
+  .logoplate.sm .lword{font-size:13.5px}
+  .logoplate.sm .lemblem{width:32px;height:32px;flex-basis:32px}
+  .ghero .art{height:172px}
+  .ghero .logoplate .lemblem{width:44px;height:44px;flex-basis:44px;font-size:18px}
+  .ghero .logoplate .lword{font-size:21px}
+}
+@media(max-width:380px){
+  .grid{gap:10px}
+  .game .art{height:124px}
+  .lword{font-size:13.5px}
+  .game .body{padding:11px 11px 13px}
+}
+
+/* emblem icon sizing inside the logo plate */
+.lemblem{color:#0a0f22}
+.lemblem svg{width:27px;height:27px;display:block}
+.logoplate.sm .lemblem svg{width:22px;height:22px}
+@media(max-width:640px){
+  .lemblem svg{width:22px;height:22px}
+  .logoplate.sm .lemblem svg{width:19px;height:19px}
+  .ghero .logoplate .lemblem svg{width:27px;height:27px}
+}
+
+/* icon sizes must beat the old ".game .art svg" 64px rule */
+.logoplate .lemblem svg{width:27px;height:27px}
+.logoplate.sm .lemblem svg{width:22px;height:22px}
+.game .art .fav svg{width:16px;height:16px}
+@media(max-width:640px){
+  .logoplate .lemblem svg{width:22px;height:22px}
+  .logoplate.sm .lemblem svg{width:19px;height:19px}
+  .ghero .logoplate .lemblem svg{width:27px;height:27px}
+  .game .art .fav svg{width:15px;height:15px}
+}
+
 </style>
 </head>
 <body>
@@ -1011,11 +1087,47 @@ var LOGOS={
  'xbox-card':{w:'Xbox',s:'Gift Card',m:'X',c:'#52e05c'},
  'google-play-card':{w:'Google Play',s:'Gift Card',m:'G',c:'#ffd34d'}
 };
+
+/* recognisable emblem for each game/currency, drawn as simple original marks:
+   helmet, flame, gem, tilted square, V-coin, crosshair, crown, cube, shapes... */
+var LOGO_ICONS={
+ 'pubg-mobile':'<path d="M5 16.5V13a7 7 0 0 1 14 0v3.5l-2.2 4H7.2L5 16.5z"/><rect x="8" y="11.6" width="8" height="3.1" rx="1.2" fill="#fff" opacity=".9"/>',
+ 'free-fire':'<path d="M12 2.5c.8 3.4 4.9 5.4 4.9 9.6a4.9 4.9 0 1 1-9.8 0c0-1.9.9-3.4 2-4.9.4 1.1 1.1 1.9 2.1 2.3C10.7 7 11.1 4.6 12 2.5z"/>',
+ 'mobile-legends':'<path d="M7 3.5h10l3.5 5L12 20.5 3.5 8.5 7 3.5z"/><path d="M3.5 8.5h17M12 20.5L8.6 8.5 12 3.5l3.4 5L12 20.5z" fill="none" stroke="#fff" stroke-width="1.1" opacity=".75"/>',
+ 'roblox':'<g transform="rotate(16 12 12)"><rect x="4.8" y="4.8" width="14.4" height="14.4" rx="2.4"/><rect x="10" y="10" width="4" height="4" rx=".8" fill="#fff" opacity=".92"/></g>',
+ 'fortnite':'<circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M7.6 7.2 12 17l4.4-9.8h-3L12 11l-1.4-3.8h-3z"/>',
+ 'cod-mobile':'<circle cx="12" cy="12" r="6.4" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 2.8v5M12 16.2v5M2.8 12h5M16.2 12h5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="12" r="1.7"/>',
+ 'genshin-impact':'<path d="M12 2l2.1 7.9L22 12l-7.9 2.1L12 22l-2.1-7.9L2 12l7.9-2.1L12 2z"/><circle cx="12" cy="12" r="2" fill="#fff" opacity=".9"/>',
+ 'valorant':'<path d="M3.5 5h5.2L12 12.4 15.3 5h5.2L12 20.5 3.5 5z"/>',
+ 'clash-of-clans':'<path d="M3.5 18.5 2.6 7.8l5.6 3.6L12 5l3.8 6.4 5.6-3.6-.9 10.7h-17z"/><rect x="3.5" y="19.6" width="17" height="1.9" rx=".9"/>',
+ 'clash-royale':'<path d="M6 21V9.5L4.5 9V4.8h4v2.4h7V4.8h4V9L18 9.5V21h-4.4v-4.6a1.6 1.6 0 1 0-3.2 0V21H6z"/>',
+ 'brawl-stars':'<path d="M12 2.6l2.8 5.9 6.5.9-4.7 4.5 1.1 6.4L12 17.2l-5.7 3.1 1.1-6.4L2.7 9.4l6.5-.9L12 2.6z"/>',
+ 'ea-fc':'<circle cx="12" cy="12" r="8.8" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 8.2l3 2.2-1.1 3.5h-3.8L9 10.4l3-2.2z"/><path d="M12 8.2V3.6M15 10.4l4.2-1.4M13.9 13.9l2.6 3.6M10.1 13.9l-2.6 3.6M9 10.4 4.8 9" stroke="currentColor" stroke-width="1.7"/>',
+ 'efootball':'<circle cx="12" cy="12" r="8.8" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M4.5 15.5c4.5 1.8 10.5.4 14.6-4.2-1.2 4.8-4.9 8-9.4 8-2 0-3.8-.7-5.2-1.8v-2z"/><circle cx="9" cy="8.4" r="1.8"/>',
+ 'gta-online':'<circle cx="12" cy="12" r="8.8" fill="none" stroke="currentColor" stroke-width="2.2"/><text x="12" y="16.6" text-anchor="middle" font-family="Sora,Manrope,sans-serif" font-size="12.5" font-weight="800" fill="currentColor">$</text>',
+ 'league-of-legends':'<path d="M12 2.5 17.5 9 12 21.5 6.5 9 12 2.5z"/><path d="M6.5 9h11M12 2.5V21.5" stroke="#fff" stroke-width="1.1" opacity=".7"/>',
+ 'minecraft':'<path d="M12 2.8 20 7v10l-8 4.2L4 17V7l8-4.2z"/><path d="M4 7l8 4.2L20 7M12 11.2v10" fill="none" stroke="#fff" stroke-width="1.3" opacity=".8"/>',
+ 'apex-legends':'<path d="M12 3.5 20.5 20h-4.3L12 10.8 7.8 20H3.5L12 3.5z"/>',
+ 'honor-of-kings':'<path d="M5 4h3.4v6.2h7.2V4H19v16h-3.4v-6.4H8.4V20H5V4z"/>',
+ 'delta-force':'<path d="M12 4 21 20H3L12 4zm0 6.4L7.6 17h8.8L12 10.4z" fill-rule="evenodd"/>',
+ 'blood-strike':'<path d="M12 2.8c3.2 4.4 6.4 8 6.4 11.4a6.4 6.4 0 1 1-12.8 0C5.6 10.8 8.8 7.2 12 2.8z"/><circle cx="9.6" cy="14.6" r="1.7" fill="#fff" opacity=".85"/>',
+ 'steam-wallet':'<circle cx="10" cy="14" r="6.4" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="10" cy="14" r="2"/><path d="M14.6 9.4 19 5" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><circle cx="19" cy="5" r="2.5"/>',
+ 'playstation-card':'<path d="M7 3.8 10.4 9H3.6L7 3.8z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><circle cx="17" cy="6.6" r="2.9" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M4.8 14.8l4.4 4.4M9.2 14.8l-4.4 4.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="14.2" y="14.2" width="5.6" height="5.6" fill="none" stroke="currentColor" stroke-width="1.9"/>',
+ 'xbox-card':'<circle cx="12" cy="12" r="8.8" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M6.8 6.8c2.4 2.8 8 2.8 10.4 0-1.4 3.4-1.4 7 0 10.4-2.4-2.8-8-2.8-10.4 0 1.4-3.4 1.4-7 0-10.4z"/>',
+ 'google-play-card':'<path d="M6.5 3.8v16.4L19.5 12 6.5 3.8z"/>'
+};
+function logoIcon(g){
+  var inner=LOGO_ICONS[g.id];
+  if(!inner)return esc((LOGOS[g.id]||{}).m||g.name.charAt(0));
+  return '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">'+inner+'</svg>';
+}
 function logoPlate(g,sm){
-  var L=LOGOS[g.id]||{w:g.name,s:g.cur,m:g.name.charAt(0),c:'#f2c14e'};
+  var L=LOGOS[g.id]||{m:g.name.charAt(0),c:'#f2c14e'};
+  /* full game name + what you are buying (UC, Diamonds, Robux...) so the card
+     is recognised at a glance and the name is never cut short */
   return '<span class="logoplate'+(sm?' sm':'')+'" style="--lc:'+L.c+'">'+
-    '<span class="lemblem">'+esc(L.m)+'</span>'+
-    '<span><span class="lword">'+esc(L.w)+'</span><span class="lsub">'+esc(L.s)+'</span></span></span>';
+    '<span class="lemblem">'+logoIcon(g)+'</span>'+
+    '<span class="ltext"><span class="lword">'+esc(g.name)+'</span><span class="lsub">'+esc(g.cur)+'</span></span></span>';
 }
 var CATS=[
  {id:'all',en:'All games',ur:'Sab games'},
@@ -1321,7 +1433,7 @@ function renderHeroCards(){
   var picks=['pubg-mobile','free-fire','roblox'];
   $('heroCards').innerHTML=picks.map(function(id){
     var g=GAMES.filter(function(x){return x.id===id;})[0];
-    return '<button class="hcard" onclick="openGame(\''+g.id+'\')"><img src="'+g.img+'" alt="'+esc(g.name)+' artwork">'+
+    return '<button class="hcard" onclick="openGame(\''+g.id+'\')"><img src="'+g.img+'" alt="">'+
       '<span><b>'+esc(g.name)+'</b><span>'+esc(g.cur)+' · '+esc(g.genre)+'</span>'+
       '<span class="hp">'+t('from')+' '+money(g.base)+'</span></span></button>';
   }).join('');
@@ -1330,7 +1442,7 @@ function renderPasses(){
   $('passGrid').innerHTML=PASSES.map(function(ps){
     var g=GAMES.filter(function(x){return x.id===ps.game;})[0];
     return '<button class="passcard glass" onclick="openGame(\''+g.id+'\')">'+
-      '<div class="part"><img src="'+g.img+'" alt="'+esc(ps.title)+' artwork" loading="lazy" decoding="async" width="640" height="539">'+logoPlate(g,true)+'</div>'+
+      '<div class="part"><img src="'+g.img+'" alt="" loading="lazy" decoding="async" width="640" height="539">'+logoPlate(g,true)+'</div>'+
       '<div class="body"><h3>'+esc(ps.title)+'</h3><p>'+t('pass_sub')+'</p>'+
       '<div class="row" style="display:flex;justify-content:space-between;align-items:center"><span class="from">'+t('from')+'</span><span class="price">'+money(ps.price)+'</span></div></div></button>';
   }).join('');
@@ -1348,11 +1460,11 @@ function renderGames(){
   });
   $('gamesGrid').innerHTML=list.map(function(g){
     return '<button class="game glass" onclick="openGame(\''+g.id+'\')">'+
-      '<div class="art"><img src="'+g.img+'" alt="'+esc(g.name)+' artwork" loading="lazy" decoding="async" width="640" height="539">'+
+      '<div class="art"><img src="'+g.img+'" alt="" loading="lazy" decoding="async" width="640" height="539">'+
       (g.tag?'<span class="tag">'+esc(g.tag)+'</span>':'')+
       logoPlate(g)+
-      '<span class="curbadge">'+esc(g.cur)+'</span>'+favBtn(g)+'</div>'+
-      '<div class="body"><h3>'+esc(g.name)+'</h3><div class="meta">'+esc(g.genre)+' · '+esc(g.cur)+'</div>'+
+      favBtn(g)+'</div>'+
+      '<div class="body"><h3>'+esc(g.name)+'</h3><div class="meta">'+esc(g.genre)+'</div>'+
       '<div class="row"><span><span class="from">'+t('from')+'</span> <span class="price">'+money(g.base)+'</span></span>'+
       '<span class="topup">'+t('topup')+' →</span></div></div></button>';
   }).join('');
@@ -1378,7 +1490,7 @@ function openGame(id){
 }
 function renderGamePage(){
   var g=state.game; if(!g)return;
-  $('gArt').innerHTML='<img src="'+g.img+'" alt="'+esc(g.name)+' artwork" decoding="async">'+logoPlate(g);
+  $('gArt').innerHTML='<img src="'+g.img+'" alt="" decoding="async">'+logoPlate(g);
   $('pidLabel').textContent=g.idLabel;
   $('pidHint').textContent=t('pid_hint');
   $('playerId').placeholder=g.idType==='num'?'e.g. 512345678':g.idLabel;
@@ -1784,7 +1896,7 @@ function renderRecent(){
   var list=state.recent.map(function(id){return GAMES.filter(function(g){return g.id===id;})[0];}).filter(Boolean);
   sec.style.display=list.length?'block':'none';
   $('recentGrid').innerHTML=list.map(function(g){
-    return '<button class="rcard glass" onclick="openGame(\''+g.id+'\')"><img src="'+g.img+'" alt="'+esc(g.name)+' artwork" loading="lazy" decoding="async">'+
+    return '<button class="rcard glass" onclick="openGame(\''+g.id+'\')"><img src="'+g.img+'" alt="" loading="lazy" decoding="async">'+
       '<span><b>'+esc(g.name)+'</b><span>'+esc(g.cur)+' · '+esc(g.genre)+'</span><span class="rp">'+t('from')+' '+money(g.base)+'</span></span></button>';
   }).join('');
 }
