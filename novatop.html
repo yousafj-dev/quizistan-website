@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="theme-color" content="#04061a">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" href="data:,">
 <title>NovaTop — UC, Diamonds, Robux, V-Bucks & Game Top-Ups</title>
@@ -1688,10 +1689,331 @@ footer a:hover,footer button.flink:hover{color:#141414}
 .chat-in input:focus{border-color:#0066ff;box-shadow:0 0 0 3px rgba(0,102,255,.16);background:#ffffff}
 #chatSend{background:#141414;color:#ffffff}
 #chatSend:hover{background:#0066ff}
+
+/* ============================================================
+   NOVATOP ULTRA PREMIUM — dark navy / electric purple / cyan
+   PDF redesign brief ke hisaab se. Saari functionality waisi hi.
+   ============================================================ */
+:root{
+  color-scheme:dark;
+  --bg:#04061a;--bg2:#070b26;
+  --panel:rgba(255,255,255,.045);--panel2:rgba(255,255,255,.085);
+  --line:rgba(148,163,255,.17);--ink:#f2f5ff;--muted:#a7b0d4;--faint:#7c86ab;
+  --gold:#8b5cf6;--gold2:#c4b5fd;--blue:#2563eb;--blue2:#22d3ee;
+  --good:#2fe6a8;--bad:#ff6b7a;
+  --shadow:0 22px 55px rgba(1,3,18,.55);
+  --grad:linear-gradient(92deg,#7c3aed,#2563eb 55%,#06b6d4);
+}
+html{background:#04061a}
+body{
+  background:
+    radial-gradient(1100px 540px at 88% -8%,rgba(124,58,237,.30),transparent 60%),
+    radial-gradient(900px 500px at -12% 4%,rgba(6,182,212,.18),transparent 55%),
+    radial-gradient(800px 600px at 50% 115%,rgba(37,99,235,.16),transparent 60%),
+    linear-gradient(180deg,#070b26,#04061a 420px);
+  background-attachment:fixed;
+  color:var(--ink);
+}
+::selection{background:#7c3aed;color:#fff}
+::-webkit-scrollbar-track{background:#070b26}
+::-webkit-scrollbar-thumb{background:#2b3568;border-color:#070b26}
+:focus-visible{outline:2px solid #22d3ee;outline-offset:2px}
+#scrollProg{background:var(--grad)}
+.glass{background:var(--panel);border:1px solid var(--line);box-shadow:0 14px 38px rgba(1,3,18,.42);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+section[id]{scroll-margin-top:98px}
+
+/* announcement + header */
+.announce{background:var(--grad);color:#fff;position:relative}
+.announce button{background:rgba(4,6,26,.55);color:#fff;border:1px solid rgba(255,255,255,.35)}
+.announce .ann-x{position:absolute;right:10px;top:50%;translate:0 -50%;width:30px;height:30px;min-height:30px;border-radius:50%;padding:0;font-size:15px;line-height:1}
+header{background:rgba(5,8,32,.82);border-bottom:1px solid var(--line)}
+header.scrolled{background:rgba(5,8,32,.94);box-shadow:0 14px 36px rgba(1,3,18,.55)}
+.logo{color:#fff}
+.logo .mark{background:var(--grad);border:1px solid rgba(196,181,253,.6);color:#fff;box-shadow:0 0 22px rgba(124,58,237,.55)}
+.logo .mark svg path{fill:#fff}
+.logo em{background:linear-gradient(90deg,#c4b5fd,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+nav.main button{color:var(--muted)}
+nav.main button:hover{color:#fff;background:var(--panel2)}
+nav.main button.on{color:#22d3ee}
+@media(max-width:1240px){nav.main .nav-extra{display:none}}
+.sel{background:rgba(255,255,255,.06);border-color:var(--line);color:#fff}
+.sel option{background:#0a0f33;color:#fff}
+.langbtn{background:rgba(255,255,255,.06);border-color:var(--line)}
+.langbtn button{color:var(--muted)}
+.langbtn button.on{background:var(--grad);color:#fff}
+
+/* buttons */
+.btn-gold{background:var(--grad);color:#fff;box-shadow:0 12px 30px rgba(124,58,237,.42)}
+.btn-gold:hover{background:var(--grad);box-shadow:0 16px 40px rgba(37,99,235,.55)}
+.btn-blue{background:linear-gradient(92deg,#2563eb,#06b6d4);color:#fff;box-shadow:0 12px 30px rgba(6,182,212,.35)}
+.btn-blue:hover{background:linear-gradient(92deg,#1d4ed8,#0891b2)}
+.btn-ghost{background:rgba(255,255,255,.06);border:1px solid var(--line);color:#fff;backdrop-filter:blur(10px)}
+.btn-ghost:hover{background:rgba(255,255,255,.13);color:#fff;border-color:rgba(34,211,238,.55)}
+
+/* hero */
+.hero{border:1px solid rgba(148,163,255,.35);border-radius:28px;box-shadow:0 30px 70px rgba(1,3,18,.65),0 0 60px rgba(124,58,237,.22);color:#fff}
+.hero .veil{background:linear-gradient(90deg,rgba(4,6,26,.92) 0%,rgba(10,10,48,.62) 54%,rgba(20,8,60,.10) 100%),linear-gradient(0deg,rgba(4,6,26,.78),transparent 55%)}
+.hero h1{color:#fff;text-transform:uppercase;letter-spacing:-.5px}
+.hero h1 .g{background:linear-gradient(90deg,#22d3ee,#38bdf8);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;-webkit-text-stroke:0}
+.hero h1 .b{background:linear-gradient(90deg,#c4b5fd,#e879f9);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;-webkit-text-stroke:0}
+.hero p{color:#dbe4ff}
+.pill{background:rgba(124,58,237,.18);border:1px solid rgba(167,139,250,.55);color:#ddd6fe}
+.hero .pill{background:rgba(4,6,26,.55);border:1px solid rgba(34,211,238,.55);color:#a5f3fc}
+.hero .pill::before{background:#22d3ee}
+.hero-search{background:rgba(5,8,32,.78);border:1px solid rgba(148,163,255,.4);box-shadow:0 18px 44px rgba(1,3,18,.55);backdrop-filter:blur(14px)}
+.hero-search input{color:#fff}
+.hero-search input::placeholder,.search input::placeholder{color:#7c86ab}
+#heroSuggest{background:#0a0f33;border:1px solid var(--line);box-shadow:var(--shadow)}
+.sug{color:#fff}.sug:hover,.sug.active{background:rgba(124,58,237,.22);box-shadow:none}
+.sug span{color:var(--muted)}.sug .sp{color:#22d3ee}
+.hero-stats b{color:#22d3ee}.hero-stats span{color:#c7d2fe}
+.dots button{background:linear-gradient(rgba(255,255,255,.35),rgba(255,255,255,.35)) center/100% 3px no-repeat}
+.dots button.on{background:linear-gradient(90deg,#7c3aed,#22d3ee) center/100% 3px no-repeat}
+.hcard{background:rgba(7,11,38,.82);border:1px solid rgba(148,163,255,.35);box-shadow:0 18px 44px rgba(1,3,18,.6);color:#fff;backdrop-filter:blur(12px)}
+.hcard:hover{border-color:#22d3ee}
+.hcard span{color:var(--muted)}.hcard .hp{color:#22d3ee}
+
+/* trust + ticker */
+.trustmsg{text-align:center;color:var(--muted);font-weight:700;font-size:14px;letter-spacing:.2px;padding:14px 10px 2px}
+.trustmsg b{color:#22d3ee}
+.trust .ic{background:rgba(124,58,237,.16);border:1px solid rgba(167,139,250,.45);color:#c4b5fd}
+.trust .t:hover{border-color:rgba(34,211,238,.5)}
+.trust .t:hover .ic{border-color:#22d3ee;color:#22d3ee}
+.trust b{color:#fff}
+.ticker{background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.tick-item{color:var(--muted)}.tick-item b{color:#fff}.tick-item .tp{color:#22d3ee}.tick-dot{background:#22d3ee}
+
+/* sections + catalogue */
+.shead{border-top:1px solid var(--line)}
+.shead h2{color:#fff}
+.shead h2::after{background:var(--grad)}
+.shead p{color:var(--muted)}
+.search{background:var(--panel)}
+.search input{color:#fff}.search svg{stroke:#7c86ab}
+.cats button,.tabs button{background:rgba(255,255,255,.05);border:1px solid var(--line);color:#c7d2fe}
+.cats button:hover,.tabs button:hover{border-color:#22d3ee;color:#fff}
+.cats button.on,.tabs button.on{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 10px 26px rgba(124,58,237,.4)}
+@media(min-width:641px){
+  .cats{background:rgba(5,8,32,.9);border:1px solid var(--line)}
+  .cats.stuck{background:rgba(5,8,32,.96);box-shadow:0 16px 38px rgba(1,3,18,.6)}
+}
+.gcount{color:var(--muted)}.gcount b{color:#fff}
+.sortsel:hover{border-color:#22d3ee}
+.game,.passcard{background:transparent;border:0;box-shadow:none}
+.game::after,.passcard::after,.deal::after,.how::after,.vip::after{background:radial-gradient(250px circle at var(--mx,50%) var(--my,50%),rgba(34,211,238,.14),transparent 65%)}
+.game .art,.passcard .part,.ghero .art{background:linear-gradient(120deg,#0d1440,#131b52 45%,#0d1440 70%);border-color:var(--line);box-shadow:0 16px 38px rgba(1,3,18,.55)}
+.game:hover .art,.passcard:hover .part{border-color:rgba(34,211,238,.65);box-shadow:0 22px 48px rgba(1,3,18,.65),0 0 34px rgba(124,58,237,.35)}
+.game .art::after,.passcard .part::after,.ghero .art::after{background:linear-gradient(0deg,rgba(4,6,26,.45),transparent 38%)}
+.logoplate{background:linear-gradient(0deg,rgba(4,6,26,.95) 46%,rgba(10,12,52,.45) 80%,transparent)}
+.tag{background:rgba(4,6,26,.78);border:1px solid rgba(34,211,238,.5);color:#a5f3fc}
+.fav{background:rgba(4,6,26,.72);border-color:var(--line);color:#fff}
+.fav.on{background:rgba(224,49,79,.25);border-color:rgba(255,107,122,.6);color:#ff8fa0}
+.ribbon{background:linear-gradient(92deg,#7c3aed,#db2777);color:#fff;box-shadow:0 8px 22px rgba(219,39,119,.4)}
+.game h3,.passcard h3,.rcard b{color:#fff}
+.game .meta,.passcard p{color:var(--muted)}
+.price{color:#22d3ee}
+.game .topup{color:#a5f3fc;border:1px solid rgba(34,211,238,.45);background:rgba(6,182,212,.12)}
+.game:hover .topup{background:var(--grad);color:#fff;border-color:transparent}
+.rcard:hover{border-color:rgba(34,211,238,.55)}
+.rcard span{color:var(--muted)}.rcard .rp{color:#22d3ee}
+.empty{color:var(--muted)}
+
+/* deals / how / vip / faq */
+.deal:hover,.how:hover{border-color:rgba(34,211,238,.5)}
+.deal .off{background:linear-gradient(90deg,#c4b5fd,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.deal p,.how p{color:var(--muted)}
+.code{background:rgba(4,6,26,.6);border:1px dashed rgba(34,211,238,.55);color:#a5f3fc}
+.code:hover{border-color:#22d3ee}
+.how .num{-webkit-text-stroke-color:#22d3ee;color:transparent}
+.vip{border:1px solid rgba(167,139,250,.45);background:linear-gradient(140deg,rgba(124,58,237,.24),rgba(7,11,38,.9) 55%,rgba(6,182,212,.16));box-shadow:0 20px 50px rgba(1,3,18,.55)}
+.vip h2{color:#fff}.vip p{color:#c7d2fe}
+.vip .pill{background:rgba(4,6,26,.5);border:1px solid rgba(196,181,253,.55);color:#ddd6fe}
+.vip .pill::before{background:#e879f9}
+.paybadge{background:rgba(255,255,255,.06);border-color:var(--line);color:#dbe4ff}
+.paybadge:hover{border-color:#22d3ee}
+.paystrip span.lbl{color:var(--muted)}
+.faq summary{color:#fff}.faq summary:hover{color:#22d3ee}
+.faq summary::after{color:#22d3ee}
+.faq details[open]{border-color:rgba(34,211,238,.45)}
+.faq .a{color:var(--muted)}
+
+/* game page / checkout */
+.crumb{color:var(--muted)}.crumb:hover{color:#22d3ee}
+.ghero h1{color:#fff}.ghero p{color:var(--muted)}
+.ghero .pill{background:rgba(124,58,237,.18);border:1px solid rgba(167,139,250,.55);color:#ddd6fe}
+.step h2,.summary h2,.panel h2{color:#fff}
+.step h2 .n{background:var(--grad);color:#fff}
+.step.done{border-color:rgba(47,230,168,.5)}
+.step.done h2 .n{background:#0a9d6c;color:#fff}
+.field label{color:#dbe4ff}
+.inp{background:rgba(4,6,26,.55);border-color:var(--line);color:#fff}
+.inp::placeholder{color:#7c86ab}
+.inp:focus{border-color:#22d3ee;box-shadow:0 0 0 3px rgba(34,211,238,.2);background:rgba(4,6,26,.8)}
+.hint{color:var(--faint)}
+.nick{background:rgba(47,230,168,.12);border-color:rgba(47,230,168,.45)}
+.nick .av{background:var(--grad);color:#fff}
+.nick span{color:var(--muted)}
+.pack{background:rgba(255,255,255,.04)}
+.pack.sel{border-color:#22d3ee;background:rgba(6,182,212,.13);box-shadow:0 0 0 1px #22d3ee,0 14px 30px rgba(6,182,212,.22)}
+.pack .amt{color:#fff}.pack .cur{color:var(--muted)}.pack .pr{color:#22d3ee}
+.pack .was{color:var(--faint)}.pack .per{color:var(--faint)}
+.pack .hot{background:linear-gradient(92deg,#7c3aed,#db2777);color:#fff}
+.pack.sel::after{background:#06b6d4;color:#fff;box-shadow:0 6px 16px rgba(6,182,212,.45)}
+.payopt{background:rgba(255,255,255,.04);color:#fff}
+.payopt span{color:var(--muted)}
+.payopt .ic{background:rgba(124,58,237,.16);border-color:rgba(167,139,250,.45);color:#c4b5fd}
+.payopt:hover{border-color:rgba(34,211,238,.5)}
+.payopt.sel{border-color:#22d3ee;background:rgba(6,182,212,.12);box-shadow:0 0 0 1px #22d3ee}
+.payopt.sel .radio{border-color:#22d3ee}
+.payopt.sel .radio::after{background:#22d3ee}
+.srow{color:var(--muted)}.srow b{color:#fff}
+.srow.total{border-top-color:var(--line);color:#fff}
+.srow.total b{color:#22d3ee}
+.srow .disc{color:#2fe6a8}
+.msg.ok{color:#2fe6a8}.msg.err{color:#ff8fa0}
+.secure{color:var(--faint)}.secure svg{color:#2fe6a8}
+.qtybtn{background:rgba(255,255,255,.06);border-color:var(--line);color:#fff}
+.clearx{background:rgba(255,255,255,.06);border-color:var(--line);color:#dbe4ff}
+.clearx:hover{background:#e0314f;color:#fff}
+
+/* profile / rewards / badges */
+.b-done{background:rgba(47,230,168,.14);color:#2fe6a8;border-color:rgba(47,230,168,.45)}
+.b-proc{background:rgba(56,189,248,.14);color:#38bdf8;border-color:rgba(56,189,248,.45)}
+.b-pend{background:rgba(255,197,49,.14);color:#ffc531;border-color:rgba(255,197,49,.45)}
+.b-off{background:rgba(255,107,122,.14);color:#ff8fa0;border-color:rgba(255,107,122,.45)}
+.ocard h3{color:#fff}.ocard .meta{color:var(--muted)}
+.timeline .st{color:var(--faint)}
+.timeline .st::before{background:#131b52;border-color:var(--line)}
+.timeline .st::after{background:var(--line)}
+.timeline .st.done{color:#2fe6a8}
+.timeline .st.done::before{background:#0a9d6c;border-color:#0a9d6c}
+.timeline .st.done::after{background:#0a9d6c}
+.bigpts{background:linear-gradient(90deg,#c4b5fd,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.progress{background:rgba(255,255,255,.1)}
+.progress i{background:var(--grad)}
+.tier.on{border-color:#22d3ee;box-shadow:0 0 0 1px #22d3ee,0 16px 38px rgba(6,182,212,.22)}
+.tier h3{color:#fff}.tier p{color:var(--muted)}
+.policy{color:#c7d2fe}.policy h3{color:#fff}
+.panel .sub{color:var(--muted)}
+
+/* footer + fixed bars */
+footer{background:rgba(4,6,26,.72);border-top:1px solid var(--line)}
+footer h4{color:var(--faint)}
+footer p{color:var(--muted)}
+footer a,footer button.flink{color:var(--muted)}
+footer a:hover,footer button.flink:hover{color:#22d3ee}
+.copy{color:var(--faint);border-top-color:var(--line)}
+.bnav{background:rgba(5,8,32,.94);border-color:var(--line);box-shadow:0 18px 44px rgba(1,3,18,.65);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.bnav button{color:var(--muted)}
+.bnav button.on{background:var(--grad);color:#fff}
+.bnav button.on::after{background:#fff}
+.overlay{background:rgba(2,3,14,.72)}
+.modal{background:#0a0f33;border:1px solid var(--line);color:#fff}
+.modal h2{color:#fff}.modal p{color:var(--muted)}
+.modal .ring{background:rgba(47,230,168,.14);border-color:#2fe6a8;color:#2fe6a8}
+#toast{background:#0a0f33;border-color:rgba(34,211,238,.5);color:#fff}
+#toast.on::before{color:#22d3ee}
+.buybar{background:rgba(5,8,32,.95);border-color:var(--line);box-shadow:0 18px 44px rgba(1,3,18,.65)}
+.buybar .bt b{color:#22d3ee}.buybar .bt span{color:var(--muted)}
+#backTop{background:rgba(10,15,51,.92);border-color:var(--line);color:#fff;box-shadow:0 14px 32px rgba(1,3,18,.6)}
+#backTop:hover{border-color:#22d3ee}
+.spin{border-color:rgba(255,255,255,.15);border-top-color:#22d3ee}
+
+/* admin */
+.admin-side{background:rgba(255,255,255,.045);border-color:var(--line);box-shadow:0 14px 38px rgba(1,3,18,.42)}
+.admin-brand{border-bottom-color:var(--line)}
+.admin-brand .mark{background:var(--grad);color:#fff}
+.admin-brand b{color:#fff}.admin-brand small{color:var(--faint)}
+.admin-nav button{color:var(--muted)}
+.admin-nav button:hover{background:rgba(255,255,255,.07);color:#fff}
+.admin-nav button.on{background:var(--grad);color:#fff;box-shadow:0 12px 28px rgba(124,58,237,.4)}
+.admin-nav button em{background:rgba(255,255,255,.1);color:#dbe4ff}
+.admin-nav button.on em{background:rgba(255,255,255,.22);color:#fff}
+.admin-sidefoot{border-top-color:var(--line)}
+.admin-me b{color:#fff}.admin-me small{color:var(--faint)}
+.admin-me .av{background:var(--grad);color:#fff}
+.admin-crumb{color:var(--faint)}
+.admin-top h2{color:#fff}
+.admin-search{background:rgba(255,255,255,.05);border-color:var(--line);color:var(--muted)}
+.admin-search input{color:#fff}
+.kpi,.apanel{background:rgba(255,255,255,.045);border-color:var(--line);box-shadow:0 14px 38px rgba(1,3,18,.42)}
+.kpi::after{background:radial-gradient(circle,rgba(124,58,237,.28),transparent 68%)}
+.kpi .kic{background:rgba(124,58,237,.16);border-color:rgba(167,139,250,.45);color:#c4b5fd}
+.kpi .klab{color:var(--muted)}.kpi b{color:#fff}.kpi small{color:var(--faint)}
+.apanel-h h3{color:#fff}
+.alink{color:#22d3ee}
+.statline{color:var(--muted)}.statline b{color:#fff}
+.bar{background:rgba(255,255,255,.1)}
+.bar i{background:var(--grad)}
+#view-admin .adminrow{border-bottom-color:rgba(148,163,255,.12);color:#fff}
+#view-admin .adminrow:hover{background:rgba(255,255,255,.05)}
+#view-admin .adminrow .grow span{color:var(--muted)}
+.athumb{border-color:var(--line)}
+.athumb.codeic,.athumb.uav{background:rgba(124,58,237,.18);border-color:rgba(167,139,250,.45);color:#c4b5fd}
+.amtcell{color:#22d3ee}
+
+/* chatbot — dark panel, gradient Support pill */
+.chat-mascot img{background:#0a0f33;border-color:rgba(196,181,253,.75);box-shadow:0 18px 44px rgba(1,3,18,.65),0 0 34px rgba(232,121,249,.4)}
+.chat-support{background:var(--grad);color:#fff;border-color:rgba(255,255,255,.4);box-shadow:0 14px 32px rgba(124,58,237,.5)}
+#chatFab .cdot{border-color:#04061a}
+#chatTeaser{background:#0a0f33;border-color:var(--line);color:#fff;box-shadow:0 16px 40px rgba(1,3,18,.6)}
+#chatPanel{background:#070b26;border-color:rgba(148,163,255,.35);box-shadow:0 34px 90px rgba(1,3,18,.75);color:#fff}
+.chat-head{background:rgba(255,255,255,.045);border-bottom-color:var(--line)}
+.chat-ava{background:#0a0f33}
+.chat-ava img{border-color:var(--line)}
+.chat-ava i{border-color:#070b26}
+.chat-head b{color:#fff}.chat-head small{color:var(--faint)}
+.chat-x{border-color:var(--line);color:#fff}
+.chat-x:hover{background:rgba(255,255,255,.1)}
+.cmsg.bot{background:rgba(255,255,255,.07);border-color:var(--line);color:#e6ebff}
+.cmsg.me{background:var(--grad);color:#fff}
+.cmsg .cprice{color:#22d3ee}
+.cmsg.me .cprice{color:#fff}
+.cpack{background:rgba(255,255,255,.05);border-color:var(--line)}
+.cact{border-color:rgba(34,211,238,.5);background:rgba(6,182,212,.13);color:#a5f3fc}
+.cact:hover{background:#06b6d4;color:#fff}
+.ctyping{background:rgba(255,255,255,.07);border-color:var(--line)}
+.ctyping i{background:#22d3ee}
+.cchip{border-color:var(--line);color:#dbe4ff;background:rgba(255,255,255,.05)}
+.cchip:hover{border-color:#22d3ee;color:#fff;background:rgba(255,255,255,.1)}
+.chat-in{background:#070b26;border-top-color:var(--line)}
+.chat-in input{background:rgba(4,6,26,.6);border-color:var(--line);color:#fff}
+.chat-in input::placeholder{color:#7c86ab}
+.chat-in input:focus{border-color:#22d3ee;box-shadow:0 0 0 3px rgba(34,211,238,.2);background:rgba(4,6,26,.85)}
+#chatSend{background:var(--grad);color:#fff}
+#chatSend:hover{background:linear-gradient(92deg,#2563eb,#06b6d4)}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+}
+
+
+/* premium polish fixes */
+#authBtn{white-space:nowrap;flex:0 0 auto}
+.langbtn{flex:0 0 auto}
+.hright .sel{max-width:172px}
+@media(max-width:1560px){nav.main .nav-extra{display:none}}
+.hero-search{position:relative;z-index:6}
+.hero .inner{z-index:4}
+@media(max-width:640px){
+  .announce{flex-wrap:wrap;white-space:normal;overflow:visible;padding:9px 48px 9px 12px;font-size:11px;line-height:1.35}
+  .announce button{flex:0 0 auto}
+  .announce span:last-of-type{display:inline}
+  .hero .cta .btn{flex:1 1 auto;padding-left:14px;padding-right:14px;white-space:nowrap}
+  .hero-cards{display:none}
+}
+.hero h1>span:not(.g):not(.b){color:#fff;-webkit-text-fill-color:#fff;background:none}.hero p{color:#e6ebff}
+@media(max-width:640px){
+  .hero-search{flex-wrap:wrap}
+  .hero-search input{flex:1 1 100%}
+  .hero-search .btn{flex:1 1 100%}
+  .hero .cta .btn{font-size:13px;letter-spacing:.03em}
+}
 </style>
 </head>
 <body>
-<div class="announce"><span data-i18n="announce">First order par 20% OFF — coupon</span><button onclick="copyCode('FIRST20')">FIRST20 ⧉</button><span data-i18n="announce2">· Sandbox demo</span></div>
+<div class="announce" id="announceBar"><span data-i18n="announce">First order par 20% OFF — coupon</span><button onclick="copyCode('FIRST20')">FIRST20 ⧉</button><span data-i18n="announce2">· Sandbox demo</span><button class="ann-x" aria-label="Dismiss announcement" onclick="document.getElementById('announceBar').style.display='none'">×</button></div>
 <header>
   <div class="wrap hbar">
     <button class="logo" onclick="go('home')" aria-label="NovaTop home">
@@ -1700,6 +2022,9 @@ footer a:hover,footer button.flink:hover{color:#141414}
     </button>
     <nav class="main" id="mainNav">
       <button data-nav="home" onclick="go('home')" data-i18n="nav_home">Home</button>
+      <button class="nav-extra" onclick="goSection('gamesSec')" data-i18n="nav_games">Games</button>
+      <button class="nav-extra" onclick="goSection('dealsSec')" data-i18n="nav_deals">Deals</button>
+      <button class="nav-extra" onclick="goSection('howSec')" data-i18n="nav_how">How It Works</button>
       <button data-nav="redeem" onclick="go('redeem')" data-i18n="nav_redeem">Redeem</button>
       <button data-nav="rewards" onclick="go('rewards')" data-i18n="nav_rewards">Rewards</button>
       <button data-nav="support" onclick="go('support')" data-i18n="nav_support">Support</button>
@@ -1733,11 +2058,11 @@ footer a:hover,footer button.flink:hover{color:#141414}
     <div class="inner">
       <div class="slide on">
         <span class="pill" data-i18n="hero_pill1">SANDBOX DEMO · UP TO 20% OFF</span>
-        <h1><span data-i18n="hero_h1a">Top up in</span> <span class="g" data-i18n="hero_h1b">seconds,</span><br><span data-i18n="hero_h1c">play like a</span> <span class="b" data-i18n="hero_h1d">legend.</span></h1>
-        <p data-i18n="hero_p1">PUBG UC, Free Fire Diamonds, Robux, V-Bucks, passes aur gift cards — sab popular online games ke coins ek hi jagah, seedha aap ki Player ID par. Password kabhi nahi.</p>
+        <h1><span data-i18n="hero_h1a">Power up your</span> <span class="g" data-i18n="hero_h1b">game.</span><br><span data-i18n="hero_h1c">Unlock your</span> <span class="b" data-i18n="hero_h1d">legend.</span></h1>
+        <p data-i18n="hero_p1">Your destination for game top-ups, exclusive deals and rewards — UC, Diamonds, Robux, V-Bucks, passes and gift cards, straight to your Player ID. Never your password.</p>
         <div class="cta">
-          <button class="btn btn-gold" onclick="document.getElementById('gamesSec').scrollIntoView({behavior:'smooth'})" data-i18n="hero_cta1">Browse games</button>
-          <button class="btn btn-ghost" onclick="go('redeem')" data-i18n="hero_cta2">Redeem a code</button>
+          <button class="btn btn-gold" onclick="document.getElementById('gamesSec').scrollIntoView({behavior:'smooth'})" data-i18n="hero_cta1">Explore Games</button>
+          <button class="btn btn-ghost" onclick="goSection('dealsSec')" data-i18n="hero_cta2">View Best Deals</button>
         </div>
       </div>
       <div class="slide">
@@ -1778,6 +2103,7 @@ footer a:hover,footer button.flink:hover{color:#141414}
     <div class="t glass"><span class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 0-9 9"/><path d="M21 3v6h-6"/></svg></span><div><b data-i18n="tr4t">Easy refunds</b><span data-i18n="tr4s">Failed delivery? Automatic refund</span></div></div>
   </div>
 
+  <p class="trustmsg" data-i18n="trust_msg">Clear pricing. Secure checkout. Support when you need it.</p>
   <div class="ticker" aria-hidden="true"><div class="ticker-track" id="tickerTrack"></div></div>
   <section id="recentSec" style="display:none">
     <div class="shead"><div><h2 data-i18n="recent_t">Recently viewed</h2><p data-i18n="recent_s">Pick up right where you left off.</p></div></div>
@@ -1813,7 +2139,7 @@ footer a:hover,footer button.flink:hover{color:#141414}
     <div class="passgrid" id="passGrid"></div>
   </section>
 
-  <section>
+  <section id="howSec">
     <div class="shead"><div><h2 data-i18n="how_t">How NovaTop works</h2><p data-i18n="how_s">Three steps. No password, no waiting, no tension.</p></div></div>
     <div class="howgrid">
       <div class="how glass"><div class="num">01</div><div><h3 data-i18n="how1t">Game aur pack chuno</h3><p data-i18n="how1s">24 games, passes aur gift cards me se apna pack select karo — har pack par saaf qeemat aur discount nazar aata hai.</p></div></div>
@@ -1835,7 +2161,7 @@ footer a:hover,footer button.flink:hover{color:#141414}
       <button class="btn btn-gold" onclick="go('rewards')" data-i18n="vip_btn">Gold benefits dekho</button>
     </div>
   </section>
-  <section>
+  <section id="dealsSec">
     <div class="shead"><div><h2 data-i18n="deals_t">Today's deals</h2><p data-i18n="deals_s">Tap a code to copy it, then paste it at checkout.</p></div><span class="pill" id="dealTimer">--:--:--</span></div>
     <div class="deals">
       <div class="deal glass"><div class="off">20% OFF</div><h3 data-i18n="d1t">First order bonus</h3><p data-i18n="d1s">New to NovaTop? Take 20% off your very first top-up, any game.</p><button class="code" onclick="copyCode('FIRST20')">FIRST20 ⧉</button></div>
@@ -2454,10 +2780,10 @@ var state = {
 };
 
 var I18N = {
-en:{nav_home:'Home',nav_redeem:'Redeem',nav_rewards:'Rewards',nav_support:'Support',nav_profile:'Profile',login:'Log in',signup:'Sign up',logout:'Log out',
-hero_pill1:'SANDBOX DEMO · UP TO 20% OFF',hero_h1a:'Top up in',hero_h1b:'seconds,',hero_h1c:'play like a',hero_h1d:'legend.',
-hero_p1:'PUBG UC, Free Fire Diamonds, Robux, V-Bucks, passes aur gift cards — sab popular online games ke coins ek hi jagah, seedha aap ki Player ID par. Password kabhi nahi.',
-hero_cta1:'Browse games',hero_cta2:'Redeem a code',hero_pill2:'NOVATOP REWARDS',hero_h2a:'Every purchase',hero_h2b:'earns points.',
+en:{nav_home:'Home',nav_games:'Games',nav_deals:'Deals',nav_how:'How It Works',trust_msg:'Clear pricing. Secure checkout. Support when you need it.',nav_redeem:'Redeem',nav_rewards:'Rewards',nav_support:'Support',nav_profile:'Profile',login:'Log in',signup:'Sign up',logout:'Log out',
+hero_pill1:'SANDBOX DEMO · UP TO 20% OFF',hero_h1a:'Power up your',hero_h1b:'game.',hero_h1c:'Unlock your',hero_h1d:'legend.',
+hero_p1:'Your destination for game top-ups, exclusive deals and rewards — UC, Diamonds, Robux, V-Bucks, passes and gift cards, straight to your Player ID. Never your password.',
+hero_cta1:'Explore Games',hero_cta2:'View Best Deals',hero_pill2:'NOVATOP REWARDS',hero_h2a:'Every purchase',hero_h2b:'earns points.',
 hero_p2:'Collect Nova Points on every order and turn them into discount coupons. Gold members earn double.',hero_cta3:'See rewards',
 hero_pill3:'FIRST ORDER BONUS',hero_h3a:'Get',hero_h3b:'your first top-up.',hero_p3:'Use coupon',hero_p3b:'at checkout. New players also get 100 welcome points.',hero_cta4:'Copy FIRST20',
 tr1t:'Instant delivery',tr1s:'Most orders land in under a minute',tr2t:'Safe by design',tr2s:'Player ID only — never your password',
@@ -2508,10 +2834,10 @@ tier_bronze:'Bronze',tier_silver:'Silver',tier_gold:'Gold',
 tier_b_s:'1× points on every purchase',tier_s_s:'1.5× points + member-only deals',tier_g_s:'2× points + priority support',
 lifetime:'lifetime pts',to_next:'pts to',top_tier:'You are at the top tier. Enjoy double points!',
 exchange:'Exchange',for_coupon:'coupon',your_coupon:'Your coupon code is ready to use at checkout.',hero_search_ph:'Search UC, Diamonds, Robux, V-Bucks…',hero_search_btn:'Find top-up',hs1:'Games, passes & cards',hs2:'Typical delivery',hs3:'Gold member points',passes_t:'Passes, cards & subscriptions',passes_s:'Royal Pass, Booyah Pass, weekly passes, gift cards — everything in one place.',pass_sub:'Tap to open packs and passes for this game.',topup:'Top up',games_count:'items'},
-ur:{nav_home:'Home',nav_redeem:'Redeem',nav_rewards:'Rewards',nav_support:'Support',nav_profile:'Profile',login:'Log in',signup:'Sign up',logout:'Log out',
-hero_pill1:'SANDBOX DEMO · 20% TAK OFF',hero_h1a:'Seconds me',hero_h1b:'top-up,',hero_h1c:'khelo',hero_h1d:'legend ki tarah.',
+ur:{nav_home:'Home',nav_games:'Games',nav_deals:'Deals',nav_how:'Tareeqa',trust_msg:'Saaf qeemat. Mehfooz checkout. Jab zaroorat ho, support hazir.',nav_redeem:'Redeem',nav_rewards:'Rewards',nav_support:'Support',nav_profile:'Profile',login:'Log in',signup:'Sign up',logout:'Log out',
+hero_pill1:'SANDBOX DEMO · 20% TAK OFF',hero_h1a:'Apni game ko',hero_h1b:'power do.',hero_h1c:'Apni legend',hero_h1d:'unlock karo.',
 hero_p1:'PUBG UC, Free Fire Diamonds, Robux, V-Bucks, passes aur gift cards — sab games ke coins ek hi jagah, seedha Player ID par. Password kabhi nahi.',
-hero_cta1:'Games dekho',hero_cta2:'Code redeem karo',hero_pill2:'NOVATOP REWARDS',hero_h2a:'Har khareed par',hero_h2b:'points milte hain.',
+hero_cta1:'Games explore karo',hero_cta2:'Best deals dekho',hero_pill2:'NOVATOP REWARDS',hero_h2a:'Har khareed par',hero_h2b:'points milte hain.',
 hero_p2:'Har order par Nova Points jama karo aur discount coupon me badlo. Gold members ko double points.',hero_cta3:'Rewards dekho',
 hero_pill3:'PEHLE ORDER KA BONUS',hero_h3a:'Pehle top-up par',hero_h3b:'discount lo.',hero_p3:'Checkout par coupon',hero_p3b:'lagao. Naye players ko 100 welcome points bhi.',hero_cta4:'FIRST20 copy karo',
 tr1t:'Foran delivery',tr1s:'Zyada tar orders ek minute se kam me',tr2t:'Mehfooz tareeqa',tr2s:'Sirf Player ID — password kabhi nahi',
@@ -3983,5 +4309,8 @@ setInterval(dealCountdown,1000);
 })();
 </script>
 
+<script>
+function goSection(id){go('home');setTimeout(function(){var e=document.getElementById(id);if(e)e.scrollIntoView({behavior:'smooth',block:'start'});},70);}
+</script>
 </body>
 </html>
